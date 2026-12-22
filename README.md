@@ -36,10 +36,10 @@ python3 -m http.server 8000
 
 ## Publishing the apps
 
-The files in `apps/` are copies of each app's `showcase/<name>.html`. The app repositories are private, cloned inside this folder and ignored by this one, so GitHub Pages only serves what is in `apps/`. Don't edit the copies: change the app in its own repository, then copy it over, commit and push.
+The files in `apps/` are copies of each app's `showcase/<name>.html`. The app repositories are private, cloned into `projects/` and ignored by this one, so GitHub Pages only serves what is in `apps/`. Don't edit the copies: change the app in its own repository, then copy it over, commit and push.
 
 ```sh
-for app in tropatyme pesobryde jettolaggo; do cp "$app/showcase/$app.html" apps/; done
+for app in tropatyme pesobryde jettolaggo; do cp "projects/$app/showcase/$app.html" apps/; done
 ```
 
 ## Updating content
