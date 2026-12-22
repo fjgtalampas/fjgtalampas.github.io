@@ -4,8 +4,9 @@ Personal site for Francis Jason Talampas, hosted on GitHub Pages. It is plain HT
 
 | Page | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Link hub: profile plus social accounts |
+| [`index.html`](index.html) | Link hub: apps, then professional profile, then social accounts |
 | [`profile.html`](profile.html) | Professional profile: impact, experience, capabilities, credentials |
+| [`apps/`](apps/) | Single-file apps: TropaTyme, PesoBryde, JettoLaggo (published copies) |
 | [`404.html`](404.html) | Not-found page served by GitHub Pages |
 
 ## Layout
@@ -26,6 +27,14 @@ favicon.ico, robots.txt, sitemap.xml kept in the root, where browsers and crawle
 ```sh
 python3 -m http.server 8000
 # open http://localhost:8000
+```
+
+## Publishing the apps
+
+The files in `apps/` are copies of each app's `showcase/<name>.html`. The app repositories are private, cloned inside this folder and ignored by this one, so GitHub Pages only serves what is in `apps/`. Don't edit the copies: change the app in its own repository, then copy it over, commit and push.
+
+```sh
+for app in tropatyme pesobryde jettolaggo; do cp "$app/showcase/$app.html" apps/; done
 ```
 
 ## Updating content

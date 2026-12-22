@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Chrome on Android: follow the phone's own text-size setting. Every size here is in rem, so the page reflows instead of overflowing. -->
+<meta name="text-scale" content="scale">
+<meta name="description" content="Currency converter: type an amount and see what it is worth in 24 other currencies, starting from Philippine pesos.">
+<meta name="theme-color" content="#f2f1eb">
+<!-- Standalone page only. Leave this tag out if you paste the app into another page: a pasted page keeps its own policy.
+     Allows only this page's own inline code, inline images and the four rate hosts. Nothing else can load or be contacted. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.frankfurter.dev https://cdn.jsdelivr.net https://*.currency-api.pages.dev https://open.er-api.com; base-uri 'none'; form-action 'none'">
+<!-- Standalone page only: the tab icon, the home-screen icon, and the marker that lets the script set the page's language and title.
+     Leave these out if you paste the app into another page; the host page's own icons and title then apply.
+     Offline reopening needs a service worker, which must be a separate file on the same site, so this one-file page has none.
+     A host that provides one can switch it on by adding  <meta name="pesobryde-offline" content="path/to/sw.js">  here,
+     and, if it keeps this policy, worker-src 'self' to it. The script registers it only over HTTPS. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f766e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='40' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M120 206h272l-78 -78'/%3E%3Cpath d='M392 306h-272l78 78'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAC0oAMABAAAAAEAAAC0AAAAAFbVlnkAAAGdaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6UGl4ZWxYRGltZW5zaW9uPjUxMjwvZXhpZjpQaXhlbFhEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOlBpeGVsWURpbWVuc2lvbj41MTI8L2V4aWY6UGl4ZWxZRGltZW5zaW9uPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KuC9IVwAADJ5JREFUeAHtnWtwVdUVx1feD6h5kfAOgRKEpFKkRZ1CYcp0bKd8oGOLAQQC1ud06rf6ud/bbx3HCioJ0FC0dcYPdorTgRHR6VRFqk0IhGdAxLyxEJLcPLrWudywCfea3HPu46x9/ptBdu6555y9/uvnzt5rvzKKXnxhjJCggCUKZFpiB8yAAo4CABogWKUAgLbKnTAGQIMBqxQA0Fa5E8YAaDBglQIA2ip3whgADQasUgBAW+VOGAOgwYBVCgBoq9wJYwA0GLBKAQBtlTthDIAGA1YpAKCtcieMAdBgwCoFALRV7oQxABoMWKUAgLbKnTAGQIMBqxQA0Fa5E8YAaDBglQIA2ip3whgADQasUgBAW+VOGAOgwYBVCgBoq9wJYwA0GLBKAQBtlTthDIAGA1YpAKCtcieMAdBgwCoFALRV7oQxABoMWKUAgLbKnTAGQIMBqxQA0Fa5E8YAaDBglQIA2ip3whgADQasUgBAW+VOGAOgwYBVCgBoq9wJYwA0GLBKAQBtlTthDIAGA1YpAKCtcieMAdBgwCoFALQCd46NjZH8RZpcAQA9uUZp+YbgOzgcoqHhYcrKzKTsrCwaHh2lW6EQjQLumD7JjnkFF9KmwAiDK2lD7XJ6/MHvU82sOZTNUJ/v7qR3mj+nN09+QjcHBymHIUe6W4GMohdfwO+yuzVJ608jXPsW5uTQH36+ibateoQyopTm+Pmz9NyhA3Suq5PyslEnmRKhyWGqkea8U7Mw0L/f+EvaHgNmKeKaRYvpjV3PUnV5BTdLhtNcan+9HkD7yB/SXl6/ZKkD82TFqpk1m/6y8xlaDKjvkgpA3yVH+n/4xYqVlJERraFxb9kE6kMMtdTUA9yBRCIC0D6hQJobudwe/g53AONJ4Zr6aVpSMRPNDxYOQMdDTwq+m8nRjHiTREEO1Ydr6qC3qeNXL1618f0pKSCNjNDICLV1dkzp+xO/tOx2m7q6ItgdRQA9kYw0/jzK8ee3Pz/pugRO82O8pg5mmxpAu8Yn8TdKTPnvPHDyj1PNrh9+p6M4kzuKwQvpAWjX6CT+RoluDHGz49dvNtG/L110/YJI82NJAEN6ANo1Nsm5UYa4v7zeR1v37aGPPEAdiX4ELaQHoJPDpaenSvjual8fbRGo2y+6fpZEPw7u5JBe+azAhPQAtGtcknvjONSNezw1P2olpMdQh4fJ7e8oAujkcunp6RGot3qEWtrUh3ZJnNr+wRcA7Qm55N/sQP11Hz2x71WuqS+4fuGymTL3w/6aGkC7RiR1N+ZmZdMXfb3cUfQGtbSpZUKT1NS2hvQAdOq49PQmp6Z2oh8Mdbv7mjoc/XiGO4p2jigCaE+YpfZmqakl+rG18VWP0Y/w1FMbO4pZ+asf/l1q3ZLctzmT5Cn83+S+KT1Pz8rMor7+fjrc2kKPVC2iecUlrgpSPv1btG7xEjradpo6bvzPWeLl6kE+u8mKJViyaFRmmcmgRBCWJGXwwqzBkRDNLSqh/dt/RQ8tqHKNVcu1L2lzw26eFPUVa5fj+jl+uVE90DJDbVpuLsnE+A01y2lh2YzALB4V20sKC2lOUbEnnlq+ug11h36oVQMt8x4WlZbRy3Xb6Iffrvbk1KDfLDV1HdfU57o6SNrqWpPaTqFMtSzl2mnf9icBcwLok+hH47ZdVFY4nSLbKCTgsSl/hFqgB0eG6dkfrKWV8xekXDRbX7hyXiU9t2adM+NPq40qgZZtsYryC+mx767Uqrtvy/3Y8gepuKBQ7e5MKoGWzVhmTJ9OlSWlvgVDa8EqS0upnLXVut2YSqAFlkyeDO9mQalW0FJVbgkJyh+tSSXQWQxzb/9NusZDwUiJVeAqa9rdf4NEY41JJdCyVKmbgX73dItGzX1d5sOtzdTD2k51sxu/GaMSaBExm4eA/3jsCF3u6/GbpmrLc7m3l146dtTRVqsRioHOpAvd3bTrQANd7OnWqr9vyt3e20NPHmygCz1dqud1qB4pFBpkDscCHi18fvVa+vH9Nc5kHdkgHGlyBWQA5cr1XjpyupVe/uA9riC61M+FUQ+0uE12tnfmNXD89L6CfI6AAOjJcSbnmIvrA7ec2XtyQoBM7tKe9A7aG8qLI+Rvf2iIbg4NGleQnUwB6fzl8wbrtiQrgI44Q2LT3D2P/Ih/A6iA/t8xAXQaTI6tAICOrQ2uKFQAQCt0GoocWwEAHVsbXFGoAIBW6DQUObYCADq2NriiUAEArdBpKHJsBayKQ8ukdBzyHtvZ0a7IwIoTv492UeFnVgAtQ9/DvAK8mBfNFuUXqJ36mGp+RsdG6etbA9R7q9/Z+gFD36n2QJT3yeQk2Yvj+dXraP39S2keb76CyUlRhIrykTM5iTeB/CfPK5fJSZd6etRPTlJdQw/y6alreD+O17bUY31hFGCn8lFRQQHVzp5DG3lx7FNNjfTBhXOqoVbbKZRmxsLSGfT6lp2AeSrkTvKdKp6Cu/eJnfzbrsyZvTjJ1317WTHQfFrU2h/R/BJ3mxX61iNpLNh8XkX/m7XrGeiRNJbC26tVAi2RjNLCafSTpbXerMfd9yjwKC+SKGNttUaLVAIt+3LIllVeNym8x5v4gGbxxo8lDLRorDGpBFqE5oiz80ej6H4us+wZqHWTGdFVJdAyENB54wa1c5gJKbEKyGLZLtYW+3IkVtdvfJoA3ceDAW999uk3fg8X41fgrf+coOsD/WoHp1TW0OKmXF7U+afj79GJK+3xew13RFXgxOVL9MqHxygP+0NH1SepH8pooGxZVX9gL8lm3UjeFHj/XBvt2P8675rUr3rPQPXbGMhoYXXFTOf8vRo+XNJLkn3detmhOVz7ByHJ1g+yF8c7LZ/R306e4BXzQ+ptVz30LdDJQTdtfDbI5r27w1DzTvRu0xU+Mm37/tfoC958JS8rJxBRFJkLI6OuctiSDf8jW3Gsm+xzJ0eTHW1rdY4qkyPL3KS5xcV8otRCOnyqxdmwULbrjYQH7fyXnIlcArLWzRkn+lltp3CiIVLDyNFkmxv2eGpTP8xAy5nYAneIa6/Ifsl2/jtRRf0/WwO0uMJpfnR2OOfueekorqqsoqb6p2gOQz3EZ7kg6VHAKqBFdqmpzyQA6ocqF1LTDoaah4KHuKZG0qGAdUCL7PnjzY/d3Py46toT0p4WqOfy8cOoqV3LmNIbrQRaFLzT/NhDp/ikVLdJoP6z1NT3oaZ2q2Eq77MWaBEx0lGs45DeKQ+DL3KWdlP90+E2NZofqeQz7ndZDXQYao5Tc5u6jqMfzZ6aH1V0EFDHDViqb7Ae6DDU0lG8RluckJ77NrVEPw7uQE2dakjjeV8ggBZB8mVE0Yl+eItTr5LmB0M9m6MfMsKG5C8FAgO0yG6G9Ly2qV/atNWZ8ad1qZK/MExcaQIFtMgWCenVNUhIz33046fLaulntQ84hxYlzh14klcFAge0CDYe0mv0BvXGB1aonmrpFR4/3h9IoMNQ89yPjvAwudvmR3V5hTNDTedyUj/i6L1MgQV6HGoJ6Tk1dfzRD1lQiuQvBQINdATqMzKf2sUsvf9yXFvmeeDcLf9AHXigxRWRkF48HUWJbsgqDyR/KQCgb/tDQnpn45ilt/+jf9GRM62Uy/ch+UcBAG34Ijz3o4Me3/sKHT9/1rhyJysdQIH5t2//1TnkE82NO9r4Iad+kWwyRJTFo9Py8mjTiu/RBo41Lyord0YFZSrqG59+zEu0mp3XYh/qZKjv7ZkAOoZ+sh2WLCCV9XZSc0ubeSAUctYY5vIwOmrmGMKl+WM0AGM4QHZnKrh9qLscdyEJ7eUYYvnoYwA9BWfYsiJ6Cqaq/wo6hepdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hUA0OpdCANMBQC0qQby6hX4P1S6xtUFeJ8MAAAAAElFTkSuQmCC">
+<meta name="pesobryde-standalone" content="">
+<title>PesoBryde – Currency converter</title>
+
+<!-- Standalone page only. Leave this out if you paste the app into another page. -->
+<style>
+  body { margin: 0; background: #f2f1eb; }
+  /* iPhone and iPad: follow Settings > Accessibility > Larger Text. Every size in the app is in rem, so it all scales. */
+  @supports (font: -apple-system-body) and (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
+</style>
+
+<!-- BEGIN PesoBryde style -->
+<style>
+  /* Every rule starts with ".pb-app", so nothing here can leak into a host page.
+     Dense on a desktop window (800 x 600); on touch screens the text and buttons get bigger (UX review F-07). */
+
+  /* ============================================================================================
+     1. TOKENS
+     Layer 1 = palette (raw values). Layer 2 = roles (what components use). Components never use a
+     hex value directly, so a dark theme would only need to redefine layer 2.
+     ============================================================================================ */
+  .pb-app {
+    /* Palette: warm neutrals */
+    --pb-n-0: #ffffff;  --pb-n-50: #fafaf7;  --pb-n-100: #f2f1eb; --pb-n-200: #e4e1d8; --pb-n-300: #cfcbc0;
+    --pb-n-500: #7f7b70; --pb-n-600: #6b685f; --pb-n-700: #5a574f; --pb-n-900: #1f2933;
+    /* Palette: brand and signals */
+    --pb-teal-50: #e6f2ef; --pb-teal-600: #0f766e; --pb-teal-800: #115e59;
+    --pb-amber-700: #b45309; --pb-amber-50: #fcf1d3;
+    --pb-green-700: #15803d; --pb-green-50: #e8f4ea;
+    --pb-red-700: #b91c1c;   --pb-red-50: #fdecec;
+    --pb-blue-700: #1d4ed8;
+
+    /* Roles: surfaces and text */
+    --pb-bg: var(--pb-n-100);        /* page */
+    --pb-surface: var(--pb-n-50);    /* cards */
+    --pb-field: var(--pb-n-0);       /* inputs */
+    --pb-text: var(--pb-n-900);
+    --pb-muted: var(--pb-n-700);     /* helper text */
+    --pb-faint: var(--pb-n-600);     /* placeholders */
+    --pb-line: var(--pb-n-200);      /* hairlines */
+    --pb-edge: var(--pb-n-500);      /* the border of a control: at least 3:1 on every surface */
+    /* Roles: brand and signals */
+    --pb-primary: var(--pb-teal-600);
+    --pb-primary-strong: var(--pb-teal-800);
+    --pb-primary-soft: var(--pb-teal-50);
+    --pb-on-primary: var(--pb-n-0);
+    --pb-success: var(--pb-green-700);
+    --pb-warning: var(--pb-amber-700); --pb-warning-soft: var(--pb-amber-50);
+    --pb-error: var(--pb-red-700);     --pb-error-soft: var(--pb-red-50);
+    --pb-info: var(--pb-blue-700);
+    --pb-focus: var(--pb-teal-800);
+
+    /* Type: system fonts only, sizes in rem so the browser's and the phone's text-size settings still work */
+    --pb-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --pb-fs-xs: .75rem;    /* 12: notes and rates on a desktop (13 on touch screens) */
+    --pb-fs-sm: .8125rem;  /* 13: labels, helper text, currency names */
+    --pb-fs-md: .875rem;   /* 14: body (16 on touch screens) */
+    --pb-fs-lg: 1rem;      /* 16: field values (16 also stops phones zooming into fields) */
+    --pb-fs-xl: 1.125rem;  /* 18: page title */
+    --pb-fs-amt: .9375rem; /* 15: converted amounts and codes (17 on touch screens) */
+    --pb-lh: 1.4;
+    --pb-lh-tight: 1.2;
+
+    /* Space (4 px steps), radius, smallest control sizes, motion */
+    --pb-1: .25rem; --pb-2: .5rem; --pb-3: .75rem; --pb-4: 1rem;
+    --pb-r-sm: .375rem; --pb-r-md: .5rem;
+    --pb-target: 2rem;      /* 32 px: buttons (WCAG 2.2 asks for at least 24 px) */
+    --pb-target-sm: 1.75rem;/* 28 px: the small header and status buttons on a desktop */
+    --pb-control: 2.25rem;  /* 36 px: inputs */
+    --pb-gutter: .5rem;
+    --pb-dur: 150ms;
+
+    box-sizing: border-box; container: pb-app / inline-size;
+    width: 100%; max-width: 64rem; margin: 0 auto;
+    padding: var(--pb-2) max(var(--pb-gutter), env(safe-area-inset-right)) var(--pb-4) max(var(--pb-gutter), env(safe-area-inset-left));
+    background: var(--pb-bg); color: var(--pb-text); color-scheme: light; text-align: left;
+    font: 400 var(--pb-fs-md) / var(--pb-lh) var(--pb-font);
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  /* Touch screens: nothing essential below 13 px, body text 16 px, every button at least 44 px tall (F-07) */
+  @media (pointer: coarse) {
+    .pb-app { --pb-fs-xs: .8125rem; --pb-fs-sm: .875rem; --pb-fs-md: 1rem; --pb-fs-amt: 1.0625rem;
+              --pb-target: 2.75rem; --pb-target-sm: 2.75rem; --pb-control: 2.75rem; }
+  }
+  /* Thai tone marks and Vietnamese stacked accents need more line height; Japanese gets Japanese fonts (F-03) */
+  .pb-app:lang(th),
+  .pb-app:lang(vi) { --pb-lh: 1.6; --pb-lh-tight: 1.45; }
+  .pb-app:lang(ja) { --pb-lh: 1.6; --pb-lh-tight: 1.35;
+    --pb-font: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", sans-serif; }
+  @media (prefers-reduced-motion: reduce) { .pb-app { --pb-dur: 0s; } }
+
+  /* ============================================================================================
+     2. BASE
+     ============================================================================================ */
+  .pb-app *,
+  .pb-app *::before,
+  .pb-app *::after { box-sizing: border-box; }
+  .pb-app [hidden] { display: none !important; } /* the one !important: component display rules must never beat the hidden attribute */
+  .pb-app h1,
+  .pb-app h2,
+  .pb-app h3,
+  .pb-app p,
+  .pb-app ul,
+  .pb-app ol { margin: 0; }
+  .pb-app :focus-visible { outline: 3px solid var(--pb-focus); outline-offset: 2px; }
+  .pb-app .pb-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .pb-app .pb-ico { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pb-app .pb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .pb-app a { color: var(--pb-primary-strong); text-underline-offset: .15em; }
+  .pb-app a:hover { text-decoration-thickness: 2px; }
+  .pb-app .pb-small { font-size: var(--pb-fs-xs); color: var(--pb-muted); }
+
+  /* ============================================================================================
+     3. COMPONENTS
+     ============================================================================================ */
+
+  /* Header: one slim bar. Phones see a one-line description under the name (F-15); wide screens see the tagline. */
+  .pb-app .pb-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-3); margin: 0 0 var(--pb-2); padding: var(--pb-2) var(--pb-3); border-radius: var(--pb-r-md); background: var(--pb-primary); color: var(--pb-on-primary); }
+  .pb-app .pb-header > .pb-ico { width: 1.5rem; height: 1.5rem; }
+  .pb-app .pb-brand { display: grid; min-width: 0; }
+  .pb-app .pb-title { font-size: var(--pb-fs-xl); line-height: var(--pb-lh-tight); font-weight: 700; }
+  .pb-app .pb-subtitle { font-size: var(--pb-fs-xs); line-height: 1.25; }
+  .pb-app .pb-tagline { flex: 1 1 10rem; min-width: 0; font-size: var(--pb-fs-xs); line-height: 1.25; white-space: pre-line; }   /* one sentence per line; each may wrap so the buttons stay on the same row */
+  .pb-app .pb-head-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--pb-2); margin-left: auto; }
+  .pb-app .pb-header .pb-button { min-height: var(--pb-target-sm); padding: 2px var(--pb-2); border-color: var(--pb-on-primary); background: transparent; color: var(--pb-on-primary); }
+  .pb-app .pb-header .pb-button:hover { background: var(--pb-primary-strong); }
+  .pb-app .pb-header .pb-icon-btn { min-width: var(--pb-target-sm); padding: 2px; }
+  .pb-app .pb-lang { display: inline-flex; align-items: center; gap: var(--pb-1); }
+  .pb-app .pb-lang-select { max-width: 10rem; min-height: var(--pb-target-sm); margin: 0; padding: 2px var(--pb-1); border: 1px solid var(--pb-on-primary); border-radius: var(--pb-r-sm); background: var(--pb-primary); color: var(--pb-on-primary); font: 600 var(--pb-fs-sm) / var(--pb-lh-tight) var(--pb-font); cursor: pointer; }
+  .pb-app .pb-header :focus-visible { outline-color: var(--pb-on-primary); }
+  @container pb-app (max-width: 40rem) { .pb-app .pb-tagline { display: none; } }
+  @container pb-app (min-width: 40.0625rem) { .pb-app .pb-subtitle { display: none; } }
+
+  /* Toast: "Started over · Undo" and "Copied". Fixed to the bottom, so it never pushes the page around (F-05, F-09) */
+  .pb-app .pb-toast { position: fixed; z-index: 10; left: 50%; bottom: max(var(--pb-4), env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-3); width: max-content; max-width: min(34rem, calc(100% - 2rem)); padding: var(--pb-2) var(--pb-3); border: 1px solid var(--pb-line); border-left: 5px solid var(--pb-info); border-radius: var(--pb-r-sm); background: var(--pb-field); color: var(--pb-text); box-shadow: 0 4px 16px rgba(31, 41, 51, .2); font-size: var(--pb-fs-sm); }
+  .pb-app .pb-toast-text { flex: 1 1 12rem; min-width: 0; font-weight: 600; }
+  .pb-app .pb-toast .pb-ico { color: var(--pb-info); }
+
+  /* Layout: one column at every width. Top: the amount and the currency to convert from, side by side.
+     Middle: the converted values. Bottom: the rate status, notes and sources. */
+  .pb-app .pb-layout { display: grid; gap: var(--pb-2); align-items: start; }
+  .pb-app .pb-results { container: pb-res / inline-size; display: flex; flex-direction: column; gap: var(--pb-2); }
+  .pb-app .pb-foot { display: grid; gap: 2px; text-align: center; }
+  .pb-app .pb-card { padding: .625rem; border: 1px solid var(--pb-line); border-radius: var(--pb-r-md); background: var(--pb-surface); }
+
+  /* Fields */
+  .pb-app .pb-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pb-2) var(--pb-4); }
+  .pb-app .pb-field { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 2px var(--pb-2); min-width: 0; align-items: center; }
+  .pb-app .pb-field > .pb-error { grid-column: 2; }
+  @container pb-app (max-width: 23rem) {   /* very narrow phones: label above the box */
+    .pb-app .pb-field { grid-template-columns: minmax(0, 1fr); }
+    .pb-app .pb-field > .pb-error { grid-column: 1; }
+  }
+  @container pb-app (min-width: 36rem) {
+    .pb-app .pb-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .pb-app .pb-field { grid-template-columns: auto minmax(0, 1fr); }
+    .pb-app .pb-field > .pb-error { grid-column: 1 / -1; }
+  }
+  .pb-app .pb-label { font-weight: 600; font-size: var(--pb-fs-sm); }
+  .pb-app .pb-input,
+  .pb-app .pb-select {
+    width: 100%; min-height: var(--pb-control); margin: 0; padding: var(--pb-1) var(--pb-2);
+    border: 1px solid var(--pb-edge); border-radius: var(--pb-r-sm); background: var(--pb-field); color: var(--pb-text);
+    font: 400 var(--pb-fs-md) / var(--pb-lh-tight) var(--pb-font);
+  }
+  @media (pointer: coarse) { .pb-app .pb-input, .pb-app .pb-select { font-size: var(--pb-fs-lg); } }
+  .pb-app .pb-input { font-variant-numeric: tabular-nums; }
+  .pb-app .pb-input::placeholder { color: var(--pb-faint); opacity: 1; }
+  .pb-app .pb-input[aria-invalid="true"] { border-color: var(--pb-error); border-width: 2px; }
+  .pb-app .pb-select { cursor: pointer; }
+  .pb-app .pb-error { display: flex; align-items: flex-start; gap: var(--pb-1); color: var(--pb-error); font-size: var(--pb-fs-xs); font-weight: 600; }
+  .pb-app .pb-error .pb-ico { margin-top: .1em; }
+  /* The amount box with its clear button inside (F-04) */
+  .pb-app .pb-input-wrap { position: relative; min-width: 0; }
+  .pb-app .pb-input-wrap .pb-input { padding-right: calc(var(--pb-target-sm) + var(--pb-2)); }
+  .pb-app .pb-clear { position: absolute; top: 50%; right: 2px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: var(--pb-target-sm); height: var(--pb-target-sm); max-height: calc(100% - 4px); margin: 0; padding: 0; border: 0; border-radius: var(--pb-r-sm); background: none; color: var(--pb-muted); cursor: pointer; }
+  .pb-app .pb-clear:hover { background: var(--pb-primary-soft); color: var(--pb-primary-strong); }
+
+  /* Buttons */
+  .pb-app .pb-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--pb-1);
+    min-height: var(--pb-target); margin: 0; padding: var(--pb-1) var(--pb-3); cursor: pointer;
+    border: 1px solid var(--pb-primary); border-radius: var(--pb-r-sm); background: var(--pb-field); color: var(--pb-primary-strong);
+    font: 600 var(--pb-fs-sm) / var(--pb-lh-tight) var(--pb-font); text-align: center;
+    transition: background-color var(--pb-dur), color var(--pb-dur);
+  }
+  .pb-app .pb-button:hover { background: var(--pb-primary-soft); }
+  .pb-app .pb-button[disabled],
+  .pb-app .pb-button[aria-disabled="true"] { cursor: not-allowed; border-color: var(--pb-line); background: var(--pb-surface); color: var(--pb-muted); }
+  .pb-app .pb-link { display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--pb-primary-strong); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  @media (pointer: coarse) { .pb-app .pb-link { padding: .5rem .25rem; } }
+
+  /* Status: loading, ready, out of date, failed. Meaning always comes from the words and the icon, never colour alone */
+  .pb-app .pb-status { order: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--pb-1) var(--pb-2); align-items: center; padding: var(--pb-1) var(--pb-2); border: 1px solid var(--pb-line); border-left-width: 5px; border-radius: var(--pb-r-sm); background: var(--pb-field); font-size: var(--pb-fs-sm); }
+  .pb-app .pb-status-text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+  .pb-app .pb-status-main { font-weight: 600; }
+  .pb-app .pb-status .pb-button { min-height: var(--pb-target-sm); padding: 2px var(--pb-2); }
+  @container pb-res (max-width: 22rem) { .pb-app .pb-status .pb-button { grid-column: 1 / -1; justify-self: start; } }
+  .pb-app .pb-status[data-kind="ok"] { border-left-color: var(--pb-success); }
+  .pb-app .pb-status[data-kind="ok"] > .pb-ico { color: var(--pb-success); }
+  .pb-app .pb-status[data-kind="info"] { border-left-color: var(--pb-info); }
+  .pb-app .pb-status[data-kind="info"] > .pb-ico { color: var(--pb-info); }
+  .pb-app .pb-status[data-kind="warn"] { border-left-color: var(--pb-warning); background: var(--pb-warning-soft); }
+  .pb-app .pb-status[data-kind="warn"] > .pb-ico { color: var(--pb-warning); }
+  .pb-app .pb-status[data-kind="error"] { border-left-color: var(--pb-error); background: var(--pb-error-soft); }
+  .pb-app .pb-status[data-kind="error"] > .pb-ico { color: var(--pb-error); }
+
+  /* Results */
+  .pb-app .pb-answer { order: 1; }
+  .pb-app .pb-answer-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-2); margin: 0 0 var(--pb-1); }
+  .pb-app .pb-summary { flex: 1 1 14rem; min-width: 0; font-size: var(--pb-fs-md); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .pb-app .pb-share { min-height: var(--pb-target-sm); padding: 2px var(--pb-2); }
+  /* While the amount is being edited, the last results stay, dimmed, with a note saying which amount they are for (F-19) */
+  .pb-app .pb-answer[data-stale="true"] .pb-summary { color: var(--pb-muted); }
+  .pb-app .pb-answer[data-stale="true"][data-error="true"] .pb-summary { color: var(--pb-error); }
+  .pb-app .pb-answer[data-stale="true"] .pb-table { opacity: .45; }
+  .pb-app .pb-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-3); margin: 0 0 var(--pb-1); }
+  .pb-app .pb-find { display: flex; align-items: center; gap: var(--pb-2); flex: 1 1 11rem; max-width: 18rem; }
+  .pb-app .pb-find .pb-label { flex: none; white-space: nowrap; }
+  .pb-app .pb-find .pb-input { min-width: 0; min-height: var(--pb-target-sm); padding-top: 2px; padding-bottom: 2px; }
+  .pb-app .pb-reorder-help { flex: 1 1 16rem; min-width: 0; }
+  .pb-app .pb-hint { display: flex; align-items: flex-start; gap: var(--pb-2); padding: var(--pb-2) var(--pb-3); border: 1px dashed var(--pb-edge); border-radius: var(--pb-r-sm); color: var(--pb-muted); }
+  .pb-app .pb-hint .pb-ico { margin-top: .1em; }
+  .pb-app .pb-alert { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--pb-1) var(--pb-2); padding: var(--pb-2) var(--pb-3); border: 1px solid var(--pb-error); border-left-width: 5px; border-radius: var(--pb-r-sm); background: var(--pb-error-soft); }
+  .pb-app .pb-alert .pb-ico { margin-top: .1em; color: var(--pb-error); }
+  .pb-app .pb-alert-text { flex: 1 1 12rem; min-width: 0; font-weight: 600; }
+  .pb-app .pb-note { order: 3; display: grid; justify-items: center; gap: 2px; text-align: center; }
+
+  /* The table: Currency | Description | Amount | Rate | Reverse rate. Every row has all five, for every currency */
+  .pb-app .pb-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .pb-app .pb-table th,
+  .pb-app .pb-table td { padding: .15rem .3rem; border-bottom: 1px solid var(--pb-line); text-align: left; font-weight: 400; }
+  .pb-app .pb-table thead th { padding-top: 0; color: var(--pb-muted); font-size: var(--pb-fs-xs); font-weight: 600; }
+  .pb-app .pb-table tbody tr:last-child > * { border-bottom: 0; }
+  .pb-app .pb-table .pb-cur,
+  .pb-app .pb-table .pb-name,
+  .pb-app .pb-table .pb-amt { white-space: nowrap; }   /* the rate cells may wrap if space ever runs out, so nothing is clipped */
+  .pb-app .pb-table .pb-amt,
+  .pb-app .pb-table .pb-th-amt { text-align: right; }
+  .pb-app .pb-table .pb-cur { font-size: var(--pb-fs-amt); font-weight: 700; }
+  .pb-app .pb-flag { display: inline-block; flex: none; width: 1.25rem; height: .8333rem; margin-right: .4rem; vertical-align: -.1rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(31, 41, 51, .3); }
+  .pb-app .pb-name { color: var(--pb-muted); font-size: var(--pb-fs-sm); }   /* sentence case: easier to read than capitals (F-07) */
+  .pb-app .pb-amt { font-size: var(--pb-fs-amt); font-weight: 700; }
+  .pb-app .pb-rate,
+  .pb-app .pb-rev { color: var(--pb-muted); font-size: var(--pb-fs-xs); }
+  /* Row handle: tap it for a menu (move up, move down, add to or remove from Favorites), drag it,
+     or focus it and press the up or down arrow key (F-08). At least 24 x 24 px everywhere. */
+  .pb-app .pb-table .pb-grip-cell { width: 1.75rem; padding-left: 0; padding-right: 0; }
+  .pb-app .pb-grip { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; margin: 0; padding: 0; border: 0; border-radius: var(--pb-r-sm); background: none; color: var(--pb-muted); cursor: grab; touch-action: none; }
+  .pb-app .pb-grip:hover,
+  .pb-app .pb-grip[aria-expanded="true"] { background: var(--pb-primary-soft); color: var(--pb-primary-strong); }
+  .pb-app .pb-grip:active { cursor: grabbing; }
+  .pb-app .pb-grip .pb-ico { width: 1.1rem; height: 1.1rem; }
+  .pb-app .pb-table tr[data-dragging="true"] { opacity: .45; }
+  .pb-app .pb-table tr[data-drop="before"] > * { box-shadow: inset 0 2px 0 var(--pb-primary); }
+  .pb-app .pb-table tr[data-drop="after"] > * { box-shadow: inset 0 -2px 0 var(--pb-primary); }
+  .pb-app .pb-table .pb-group-row th { padding: .5rem .3rem .15rem; border-bottom: 1px solid var(--pb-primary); color: var(--pb-primary-strong); font-size: var(--pb-fs-xs); font-weight: 700; }
+  .pb-app .pb-table .pb-group-row[data-group="other"] th { padding-top: .9rem; }
+  .pb-app .pb-table .pb-empty td { padding: .4rem .3rem; color: var(--pb-muted); font-size: var(--pb-fs-xs); text-align: center; }
+  .pb-app .pb-table .pb-menu-row td { padding: var(--pb-1) var(--pb-1) var(--pb-2) 1.75rem; background: var(--pb-primary-soft); }
+  .pb-app .pb-menu { display: flex; flex-wrap: wrap; gap: var(--pb-1) var(--pb-2); }
+  .pb-app .pb-menu .pb-button { min-height: var(--pb-target-sm); padding: 2px var(--pb-2); }
+  .pb-app .pb-table.pb-dragging { user-select: none; -webkit-user-select: none; }
+  /* Narrow (phones, vertical screens, large text or zoom): each currency wraps instead of overlapping (F-17).
+     Line 1: code, description, amount. The description wraps inside its own space and never runs under the amount;
+     when even that is too tight, the amount moves to its own line. Line 2: the rate and the reverse rate, which also
+     wrap onto separate lines when needed. Nothing ever needs sideways scrolling. */
+  @container pb-res (max-width: 40rem) {
+    .pb-app .pb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .pb-app .pb-table,
+    .pb-app .pb-table tbody { display: block; }
+    .pb-app .pb-table tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--pb-2); padding: .3rem 0 .3rem 2.25rem; border-bottom: 1px solid var(--pb-line); }
+    .pb-app .pb-table tr::after { content: ""; order: 1; flex: 0 0 100%; }   /* the break between line 1 and line 2 */
+    .pb-app .pb-table tbody tr:last-child { border-bottom: 0; }
+    .pb-app .pb-table th,
+    .pb-app .pb-table td { display: block; padding: 0; border: 0; white-space: normal; }
+    .pb-app .pb-table .pb-grip-cell { position: absolute; top: 0; bottom: 0; left: 0; display: flex; width: 1.75rem; }
+    .pb-app .pb-grip { width: 100%; height: auto; min-height: 1.5rem; flex: 1; }
+    .pb-app .pb-table .pb-cur { flex: none; white-space: nowrap; }
+    .pb-app .pb-table .pb-name { flex: 1 1 5rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    .pb-app .pb-table .pb-amt { flex: 0 0 auto; max-width: 100%; margin-left: auto; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+    .pb-app .pb-table .pb-rate { order: 2; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--pb-fs-sm); }
+    .pb-app .pb-table .pb-rev { order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; overflow-wrap: anywhere; text-align: right; font-size: var(--pb-fs-sm); }
+    .pb-app .pb-table tr[data-drop="before"] > *,
+    .pb-app .pb-table tr[data-drop="after"] > * { box-shadow: none; }
+    .pb-app .pb-table tr[data-drop="before"] { box-shadow: inset 0 2px 0 var(--pb-primary); }
+    .pb-app .pb-table tr[data-drop="after"] { box-shadow: inset 0 -2px 0 var(--pb-primary); }
+    .pb-app .pb-table tr.pb-group-row,
+    .pb-app .pb-table tr.pb-empty,
+    .pb-app .pb-table tr.pb-menu-row { display: block; padding: 0; border-bottom: 0; }
+    .pb-app .pb-table tr.pb-group-row::after,
+    .pb-app .pb-table tr.pb-empty::after,
+    .pb-app .pb-table tr.pb-menu-row::after { content: none; }
+    .pb-app .pb-table .pb-group-row th { padding: .4rem 0 .15rem; border-bottom: 1px solid var(--pb-primary); }
+    .pb-app .pb-table .pb-group-row[data-group="other"] th { padding-top: .8rem; }
+    .pb-app .pb-table tr.pb-empty td { padding: .4rem 0; }
+    .pb-app .pb-table .pb-menu-row td { padding: var(--pb-2) var(--pb-2) var(--pb-2) 2.25rem; }
+  }
+
+  .pb-app .pb-storage-note { color: var(--pb-text); font-weight: 600; }
+
+
+  /* Self-test (only shown at #selftest) */
+  .pb-app .pb-selftest { margin: 0 0 var(--pb-2); padding: var(--pb-3); border: 2px solid var(--pb-primary); border-radius: var(--pb-r-md); background: var(--pb-field); }
+  .pb-app .pb-selftest h2 { margin-bottom: var(--pb-1); font-size: var(--pb-fs-lg); }
+  .pb-app .pb-st-summary { margin-bottom: var(--pb-2); font-weight: 700; }
+  .pb-app .pb-st-list { display: grid; gap: 2px; padding: 0; list-style: none; font-size: var(--pb-fs-xs); }
+  .pb-app .pb-st-item { display: grid; grid-template-columns: 4rem 2.5rem 1fr; gap: var(--pb-2); }
+  .pb-app .pb-st-item[data-pass="false"] { color: var(--pb-error); font-weight: 700; }
+  .pb-app .pb-st-detail { grid-column: 3; color: var(--pb-error); font-weight: 400; overflow-wrap: anywhere; }
+
+  /* ============================================================================================
+     4. OLDER BROWSERS WITHOUT CONTAINER QUERIES (Safari before 16, so iPhones stuck on iOS 15; F-13)
+     The same narrow rules as above, keyed to the screen width instead of the card width.
+     ============================================================================================ */
+  @supports not (container-type: inline-size) {
+    @media (max-width: 42.5rem) {
+      .pb-app .pb-tagline { display: none; }
+      .pb-app .pb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .pb-app .pb-table,
+      .pb-app .pb-table tbody { display: block; }
+      .pb-app .pb-table tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--pb-2); padding: .3rem 0 .3rem 2.25rem; border-bottom: 1px solid var(--pb-line); }
+      .pb-app .pb-table tr::after { content: ""; order: 1; flex: 0 0 100%; }
+      .pb-app .pb-table tbody tr:last-child { border-bottom: 0; }
+      .pb-app .pb-table th,
+      .pb-app .pb-table td { display: block; padding: 0; border: 0; white-space: normal; }
+      .pb-app .pb-table .pb-grip-cell { position: absolute; top: 0; bottom: 0; left: 0; display: flex; width: 1.75rem; }
+      .pb-app .pb-grip { width: 100%; height: auto; min-height: 1.5rem; flex: 1; }
+      .pb-app .pb-table .pb-cur { flex: none; white-space: nowrap; }
+      .pb-app .pb-table .pb-name { flex: 1 1 5rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+      .pb-app .pb-table .pb-amt { flex: 0 0 auto; max-width: 100%; margin-left: auto; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+      .pb-app .pb-table .pb-rate { order: 2; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--pb-fs-sm); }
+      .pb-app .pb-table .pb-rev { order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; overflow-wrap: anywhere; text-align: right; font-size: var(--pb-fs-sm); }
+      .pb-app .pb-table tr.pb-group-row,
+      .pb-app .pb-table tr.pb-empty,
+      .pb-app .pb-table tr.pb-menu-row { display: block; padding: 0; border-bottom: 0; }
+      .pb-app .pb-table tr.pb-group-row::after,
+      .pb-app .pb-table tr.pb-empty::after,
+      .pb-app .pb-table tr.pb-menu-row::after { content: none; }
+      .pb-app .pb-table .pb-menu-row td { padding: var(--pb-2) var(--pb-2) var(--pb-2) 2.25rem; }
+    }
+    @media (min-width: 42.5625rem) { .pb-app .pb-subtitle { display: none; } }
+    @media (max-width: 24.5rem) {
+      .pb-app .pb-field { grid-template-columns: minmax(0, 1fr); }
+      .pb-app .pb-field > .pb-error { grid-column: 1; }
+    }
+    @media (min-width: 38.5rem) {
+      .pb-app .pb-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+      .pb-app .pb-field { grid-template-columns: auto minmax(0, 1fr); }
+      .pb-app .pb-field > .pb-error { grid-column: 1 / -1; }
+    }
+  }
+</style>
+<!-- END PesoBryde style -->
+
+</head>
+<body>
+
+<!-- BEGIN PesoBryde markup -->
+<div class="pb-app" id="pb-app" lang="en">
+
+  <!-- Tabler Icons (MIT), outline set, inlined as a sprite so the page works offline. Each icon is decorative and sits next to text. -->
+  <svg class="pb-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pb-i-arrows-exchange" viewBox="0 0 24 24"><path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/></symbol>
+    <symbol id="pb-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+    <symbol id="pb-i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol>
+    <symbol id="pb-i-alert-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="pb-i-circle-check" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol>
+    <symbol id="pb-i-rotate-2" viewBox="0 0 24 24"><path d="M15 4.55a8 8 0 0 0 -6 14.9m0 -4.45v5h-5"/><path d="M18.37 7.16l0 .01"/><path d="M13 19.94l0 .01"/><path d="M16.84 18.37l0 .01"/><path d="M19.37 15.1l0 .01"/><path d="M19.94 11l0 .01"/></symbol>
+    <symbol id="pb-i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+    <symbol id="pb-i-grip-vertical" viewBox="0 0 24 24"><path d="M9 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M9 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M9 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol>
+    <symbol id="pb-i-info-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
+    <symbol id="pb-i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="pb-i-share" viewBox="0 0 24 24"><path d="M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></symbol>
+    <symbol id="pb-i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
+
+    <!-- Flags: simple drawings, not exact. Each is decorative; the code and name beside it say which currency it is. -->
+    <symbol id="pb-f-PHP" viewBox="0 0 30 20"><rect fill="#0038a8" x="0" y="0" width="30" height="10"/><rect fill="#ce1126" x="0" y="10" width="30" height="10"/><polygon fill="#fff" points="0,0 0,20 17.3,10"/><circle fill="#fcd116" cx="5" cy="10" r="2.2"/><g fill="#fcd116"><polygon points="1.90,1.80 2.24,2.84 3.33,2.84 2.44,3.48 2.78,4.51 1.90,3.87 1.02,4.51 1.36,3.48 0.47,2.84 1.56,2.84"/><polygon points="1.90,15.20 2.24,16.24 3.33,16.24 2.44,16.88 2.78,17.91 1.90,17.27 1.02,17.91 1.36,16.88 0.47,16.24 1.56,16.24"/><polygon points="13.20,8.50 13.54,9.54 14.63,9.54 13.74,10.18 14.08,11.21 13.20,10.57 12.32,11.21 12.66,10.18 11.77,9.54 12.86,9.54"/></g></symbol>
+    <symbol id="pb-f-THB" viewBox="0 0 30 20"><rect fill="#a51931" x="0" y="0" width="30" height="20"/><rect fill="#f4f5f8" x="0" y="3.33" width="30" height="13.34"/><rect fill="#2d2a4a" x="0" y="6.67" width="30" height="6.66"/></symbol>
+    <symbol id="pb-f-MYR" viewBox="0 0 30 20"><rect fill="#cc0001" x="0" y="0.0" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="1.4285714285714286" width="30" height="1.4485714285714286"/><rect fill="#cc0001" x="0" y="2.857142857142857" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="4.285714285714286" width="30" height="1.4485714285714286"/><rect fill="#cc0001" x="0" y="5.714285714285714" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="7.142857142857143" width="30" height="1.4485714285714286"/><rect fill="#cc0001" x="0" y="8.571428571428571" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="10.0" width="30" height="1.4485714285714286"/><rect fill="#cc0001" x="0" y="11.428571428571429" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="12.857142857142858" width="30" height="1.4485714285714286"/><rect fill="#cc0001" x="0" y="14.285714285714286" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="15.714285714285714" width="30" height="1.4485714285714286"/><rect fill="#cc0001" x="0" y="17.142857142857142" width="30" height="1.4485714285714286"/><rect fill="#fff" x="0" y="18.571428571428573" width="30" height="1.4485714285714286"/><rect fill="#010066" x="0" y="0" width="15" height="11.43"/><circle fill="#fc0" cx="5.3" cy="5.7" r="3.5"/><circle fill="#010066" cx="6.3" cy="5.7" r="2.9"/><g fill="#fc0"><polygon points="9.60,3.20 10.16,4.93 11.98,4.93 10.51,6.00 11.07,7.72 9.60,6.66 8.13,7.72 8.69,6.00 7.22,4.93 9.04,4.93"/></g></symbol>
+    <symbol id="pb-f-JPY" viewBox="0 0 30 20"><rect fill="#fff" x="0" y="0" width="30" height="20"/><circle fill="#bc002d" cx="15" cy="10" r="6"/></symbol>
+    <symbol id="pb-f-VND" viewBox="0 0 30 20"><rect fill="#da251d" x="0" y="0" width="30" height="20"/><g fill="#ff0"><polygon points="15.00,4.40 16.39,8.68 20.90,8.68 17.25,11.33 18.64,15.62 15.00,12.97 11.36,15.62 12.75,11.33 9.10,8.68 13.61,8.68"/></g></symbol>
+    <symbol id="pb-f-SGD" viewBox="0 0 30 20"><rect fill="#ed2939" x="0" y="0" width="30" height="10"/><rect fill="#fff" x="0" y="10" width="30" height="10"/><circle fill="#fff" cx="6.4" cy="5" r="3.7"/><circle fill="#ed2939" cx="7.7" cy="5" r="3.1"/><g fill="#fff"><polygon points="10.60,0.90 10.82,1.59 11.55,1.59 10.96,2.02 11.19,2.71 10.60,2.28 10.01,2.71 10.24,2.02 9.65,1.59 10.38,1.59"/><polygon points="13.55,3.04 13.77,3.73 14.50,3.73 13.91,4.16 14.14,4.85 13.55,4.42 12.96,4.85 13.18,4.16 12.60,3.73 13.32,3.73"/><polygon points="12.42,6.51 12.65,7.20 13.37,7.20 12.79,7.63 13.01,8.32 12.42,7.89 11.83,8.32 12.06,7.63 11.47,7.20 12.20,7.20"/><polygon points="8.78,6.51 9.00,7.20 9.73,7.20 9.14,7.63 9.37,8.32 8.78,7.89 8.19,8.32 8.41,7.63 7.83,7.20 8.55,7.20"/><polygon points="7.65,3.04 7.88,3.73 8.60,3.73 8.02,4.16 8.24,4.85 7.65,4.42 7.06,4.85 7.29,4.16 6.70,3.73 7.43,3.73"/></g></symbol>
+    <symbol id="pb-f-TWD" viewBox="0 0 30 20"><rect fill="#fe0000" x="0" y="0" width="30" height="20"/><rect fill="#000095" x="0" y="0" width="15" height="10"/><g fill="#fff"><polygon points="7.50,0.70 8.30,2.01 9.65,1.28 9.69,2.81 11.22,2.85 10.49,4.20 11.80,5.00 10.49,5.80 11.22,7.15 9.69,7.19 9.65,8.72 8.30,7.99 7.50,9.30 6.70,7.99 5.35,8.72 5.31,7.19 3.78,7.15 4.51,5.80 3.20,5.00 4.51,4.20 3.78,2.85 5.31,2.81 5.35,1.28 6.70,2.01"/></g><circle fill="#000095" cx="7.5" cy="5" r="2.6"/><circle fill="#fff" cx="7.5" cy="5" r="2.2"/></symbol>
+    <symbol id="pb-f-USD" viewBox="0 0 30 20"><rect fill="#b22234" x="0" y="0.0" width="30" height="1.5584615384615386"/><rect fill="#fff" x="0" y="1.5384615384615385" width="30" height="1.5584615384615386"/><rect fill="#b22234" x="0" y="3.076923076923077" width="30" height="1.5584615384615386"/><rect fill="#fff" x="0" y="4.615384615384615" width="30" height="1.5584615384615386"/><rect fill="#b22234" x="0" y="6.153846153846154" width="30" height="1.5584615384615386"/><rect fill="#fff" x="0" y="7.6923076923076925" width="30" height="1.5584615384615386"/><rect fill="#b22234" x="0" y="9.23076923076923" width="30" height="1.5584615384615386"/><rect fill="#fff" x="0" y="10.76923076923077" width="30" height="1.5584615384615386"/><rect fill="#b22234" x="0" y="12.307692307692308" width="30" height="1.5584615384615386"/><rect fill="#fff" x="0" y="13.846153846153847" width="30" height="1.5584615384615386"/><rect fill="#b22234" x="0" y="15.384615384615385" width="30" height="1.5584615384615386"/><rect fill="#fff" x="0" y="16.923076923076923" width="30" height="1.5584615384615386"/><rect fill="#b22234" x="0" y="18.46153846153846" width="30" height="1.5584615384615386"/><rect fill="#3c3b6e" x="0" y="0" width="13" height="10.77"/><g fill="#fff"><circle cx="1.6" cy="1.4" r=".6"/><circle cx="3.8" cy="1.4" r=".6"/><circle cx="6.0" cy="1.4" r=".6"/><circle cx="8.2" cy="1.4" r=".6"/><circle cx="10.4" cy="1.4" r=".6"/><circle cx="2.7" cy="3.2" r=".6"/><circle cx="4.9" cy="3.2" r=".6"/><circle cx="7.1" cy="3.2" r=".6"/><circle cx="9.3" cy="3.2" r=".6"/><circle cx="1.6" cy="5.0" r=".6"/><circle cx="3.8" cy="5.0" r=".6"/><circle cx="6.0" cy="5.0" r=".6"/><circle cx="8.2" cy="5.0" r=".6"/><circle cx="10.4" cy="5.0" r=".6"/><circle cx="2.7" cy="6.8" r=".6"/><circle cx="4.9" cy="6.8" r=".6"/><circle cx="7.1" cy="6.8" r=".6"/><circle cx="9.3" cy="6.8" r=".6"/><circle cx="1.6" cy="8.6" r=".6"/><circle cx="3.8" cy="8.6" r=".6"/><circle cx="6.0" cy="8.6" r=".6"/><circle cx="8.2" cy="8.6" r=".6"/><circle cx="10.4" cy="8.6" r=".6"/></g></symbol>
+    <symbol id="pb-f-CAD" viewBox="0 0 30 20"><rect fill="#d52b1e" x="0" y="0" width="30" height="20"/><rect fill="#fff" x="7.5" y="0" width="15" height="20"/><path fill="#d52b1e" d="M15 2.5L16.8 6.2L18.8 5.4L18.1 9.6L20.6 8L20.2 10.2L23 11.4L19.8 13.8L20.5 15.2L15.6 14.6L15.6 18L14.4 18L14.4 14.6L9.5 15.2L10.2 13.8L7 11.4L9.8 10.2L9.4 8L11.9 9.6L11.2 5.4L13.2 6.2Z"/></symbol>
+    <symbol id="pb-f-AUD" viewBox="0 0 30 20"><rect fill="#00247d" x="0" y="0" width="30" height="20"/><svg x="0" y="0" width="15" height="10" viewBox="0 0 30 20"><rect fill="#012169" x="0" y="0" width="30" height="20"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect fill="#fff" x="12" y="0" width="6" height="20"/><rect fill="#fff" x="0" y="7" width="30" height="6"/><rect fill="#c8102e" x="13.2" y="0" width="3.6" height="20"/><rect fill="#c8102e" x="0" y="8.2" width="30" height="3.6"/></svg><g fill="#fff"><polygon points="7.50,12.10 8.15,14.10 10.26,14.10 8.55,15.34 9.20,17.35 7.50,16.11 5.80,17.35 6.45,15.34 4.74,14.10 6.85,14.10"/><polygon points="22.00,2.30 22.27,3.13 23.14,3.13 22.44,3.64 22.71,4.47 22.00,3.96 21.29,4.47 21.56,3.64 20.86,3.13 21.73,3.13"/><polygon points="17.50,7.30 17.77,8.13 18.64,8.13 17.94,8.64 18.21,9.47 17.50,8.96 16.79,9.47 17.06,8.64 16.36,8.13 17.23,8.13"/><polygon points="26.00,7.00 26.27,7.83 27.14,7.83 26.44,8.34 26.71,9.17 26.00,8.66 25.29,9.17 25.56,8.34 24.86,7.83 25.73,7.83"/><polygon points="22.00,15.00 22.27,15.83 23.14,15.83 22.44,16.34 22.71,17.17 22.00,16.66 21.29,17.17 21.56,16.34 20.86,15.83 21.73,15.83"/><polygon points="23.60,11.10 23.76,11.58 24.27,11.58 23.85,11.88 24.01,12.37 23.60,12.07 23.19,12.37 23.35,11.88 22.93,11.58 23.44,11.58"/></g></symbol>
+    <symbol id="pb-f-NZD" viewBox="0 0 30 20"><rect fill="#00247d" x="0" y="0" width="30" height="20"/><svg x="0" y="0" width="15" height="10" viewBox="0 0 30 20"><rect fill="#012169" x="0" y="0" width="30" height="20"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect fill="#fff" x="12" y="0" width="6" height="20"/><rect fill="#fff" x="0" y="7" width="30" height="6"/><rect fill="#c8102e" x="13.2" y="0" width="3.6" height="20"/><rect fill="#c8102e" x="0" y="8.2" width="30" height="3.6"/></svg><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="22.00,3.10 22.34,4.14 23.43,4.14 22.54,4.78 22.88,5.81 22.00,5.17 21.12,5.81 21.46,4.78 20.57,4.14 21.66,4.14"/><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="17.80,7.90 18.14,8.94 19.23,8.94 18.34,9.58 18.68,10.61 17.80,9.97 16.92,10.61 17.26,9.58 16.37,8.94 17.46,8.94"/><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="26.20,7.30 26.54,8.34 27.63,8.34 26.74,8.98 27.08,10.01 26.20,9.37 25.32,10.01 25.66,8.98 24.77,8.34 25.86,8.34"/><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="22.00,14.50 22.34,15.54 23.43,15.54 22.54,16.18 22.88,17.21 22.00,16.57 21.12,17.21 21.46,16.18 20.57,15.54 21.66,15.54"/></symbol>
+    <symbol id="pb-f-EUR" viewBox="0 0 30 20"><rect fill="#039" x="0" y="0" width="30" height="20"/><g fill="#fc0"><polygon points="21.40,8.85 21.66,9.64 22.49,9.64 21.82,10.14 22.08,10.93 21.40,10.44 20.72,10.93 20.98,10.14 20.31,9.64 21.14,9.64"/><polygon points="20.54,12.05 20.80,12.84 21.64,12.84 20.96,13.34 21.22,14.13 20.54,13.64 19.87,14.13 20.12,13.34 19.45,12.84 20.28,12.84"/><polygon points="18.20,14.39 18.46,15.19 19.29,15.19 18.62,15.68 18.88,16.47 18.20,15.98 17.52,16.47 17.78,15.68 17.11,15.19 17.94,15.19"/><polygon points="15.00,15.25 15.26,16.04 16.09,16.04 15.42,16.54 15.68,17.33 15.00,16.84 14.32,17.33 14.58,16.54 13.91,16.04 14.74,16.04"/><polygon points="11.80,14.39 12.06,15.19 12.89,15.19 12.22,15.68 12.48,16.47 11.80,15.98 11.12,16.47 11.38,15.68 10.71,15.19 11.54,15.19"/><polygon points="9.46,12.05 9.72,12.84 10.55,12.84 9.88,13.34 10.13,14.13 9.46,13.64 8.78,14.13 9.04,13.34 8.36,12.84 9.20,12.84"/><polygon points="8.60,8.85 8.86,9.64 9.69,9.64 9.02,10.14 9.28,10.93 8.60,10.44 7.92,10.93 8.18,10.14 7.51,9.64 8.34,9.64"/><polygon points="9.46,5.65 9.72,6.44 10.55,6.44 9.88,6.94 10.13,7.73 9.46,7.24 8.78,7.73 9.04,6.94 8.36,6.44 9.20,6.44"/><polygon points="11.80,3.31 12.06,4.10 12.89,4.10 12.22,4.59 12.48,5.39 11.80,4.90 11.12,5.39 11.38,4.59 10.71,4.10 11.54,4.10"/><polygon points="15.00,2.45 15.26,3.24 16.09,3.24 15.42,3.74 15.68,4.53 15.00,4.04 14.32,4.53 14.58,3.74 13.91,3.24 14.74,3.24"/><polygon points="18.20,3.31 18.46,4.10 19.29,4.10 18.62,4.59 18.88,5.39 18.20,4.90 17.52,5.39 17.78,4.59 17.11,4.10 17.94,4.10"/><polygon points="20.54,5.65 20.80,6.44 21.64,6.44 20.96,6.94 21.22,7.73 20.54,7.24 19.87,7.73 20.12,6.94 19.45,6.44 20.28,6.44"/></g></symbol>
+    <symbol id="pb-f-KRW" viewBox="0 0 30 20"><rect fill="#fff" x="0" y="0" width="30" height="20"/><path fill="#cd2e3a" d="M10 10a5 5 0 0 1 10 0z"/><path fill="#0047a0" d="M10 10a5 5 0 0 0 10 0z"/><circle fill="#cd2e3a" cx="12.5" cy="10" r="2.5"/><circle fill="#0047a0" cx="17.5" cy="10" r="2.5"/><g fill="#000"><g transform="translate(7.1 4.7) rotate(-236.1)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g><g transform="translate(22.9 4.7) rotate(-123.9)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g><g transform="translate(7.1 15.3) rotate(56.1)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g><g transform="translate(22.9 15.3) rotate(-56.1)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g></g></symbol>
+    <symbol id="pb-f-HKD" viewBox="0 0 30 20"><rect fill="#de2910" x="0" y="0" width="30" height="20"/><g fill="#fff"><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(0 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(72 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(144 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(216 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(288 15 10)"/></g><circle fill="#de2910" cx="15" cy="10" r="0.9"/></symbol>
+    <symbol id="pb-f-CNY" viewBox="0 0 30 20"><rect fill="#de2910" x="0" y="0" width="30" height="20"/><g fill="#ffde00"><polygon points="5.50,1.80 6.22,4.01 8.54,4.01 6.66,5.38 7.38,7.59 5.50,6.22 3.62,7.59 4.34,5.38 2.46,4.01 4.78,4.01"/><polygon points="11.00,0.90 11.25,1.66 12.05,1.66 11.40,2.13 11.65,2.89 11.00,2.42 10.35,2.89 10.60,2.13 9.95,1.66 10.75,1.66"/><polygon points="13.00,3.50 13.25,4.26 14.05,4.26 13.40,4.73 13.65,5.49 13.00,5.02 12.35,5.49 12.60,4.73 11.95,4.26 12.75,4.26"/><polygon points="13.00,6.70 13.25,7.46 14.05,7.46 13.40,7.93 13.65,8.69 13.00,8.22 12.35,8.69 12.60,7.93 11.95,7.46 12.75,7.46"/><polygon points="11.00,9.30 11.25,10.06 12.05,10.06 11.40,10.53 11.65,11.29 11.00,10.82 10.35,11.29 10.60,10.53 9.95,10.06 10.75,10.06"/></g></symbol>
+    <symbol id="pb-f-IDR" viewBox="0 0 30 20"><rect fill="#f00" x="0" y="0" width="30" height="10"/><rect fill="#fff" x="0" y="10" width="30" height="10"/></symbol>
+    <symbol id="pb-f-GBP" viewBox="0 0 30 20"><rect fill="#012169" x="0" y="0" width="30" height="20"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect fill="#fff" x="12" y="0" width="6" height="20"/><rect fill="#fff" x="0" y="7" width="30" height="6"/><rect fill="#c8102e" x="13.2" y="0" width="3.6" height="20"/><rect fill="#c8102e" x="0" y="8.2" width="30" height="3.6"/></symbol>
+    <symbol id="pb-f-AED" viewBox="0 0 30 20"><rect fill="#00732f" x="7.5" y="0" width="22.5" height="6.67"/><rect fill="#fff" x="7.5" y="6.67" width="22.5" height="6.66"/><rect fill="#000" x="7.5" y="13.33" width="22.5" height="6.67"/><rect fill="#f00" x="0" y="0" width="7.5" height="20"/></symbol>
+    <symbol id="pb-f-SAR" viewBox="0 0 30 20"><rect fill="#006c35" x="0" y="0" width="30" height="20"/><g fill="#fff"><rect fill="#fff" x="7" y="4.6" width="16" height="1.6"/><rect fill="#fff" x="9" y="7.6" width="12" height="1.6"/><rect fill="#fff" x="8" y="10.6" width="14" height="1.6"/><rect fill="#fff" x="6" y="14.4" width="18" height="1.1"/><rect fill="#fff" x="20.5" y="13.7" width="3.5" height="2.5"/></g></symbol>
+    <symbol id="pb-f-QAR" viewBox="0 0 30 20"><rect fill="#8d1b3d" x="0" y="0" width="30" height="20"/><polygon fill="#fff" points="0,0 8,0 11,1.11 8,2.22 11,3.33 8,4.44 11,5.56 8,6.67 11,7.78 8,8.89 11,10.0 8,11.11 11,12.22 8,13.33 11,14.44 8,15.56 11,16.67 8,17.78 11,18.89 8,20.0 0,20"/></symbol>
+    <symbol id="pb-f-KWD" viewBox="0 0 30 20"><rect fill="#007a3d" x="0" y="0" width="30" height="6.67"/><rect fill="#fff" x="0" y="6.67" width="30" height="6.66"/><rect fill="#ce1126" x="0" y="13.33" width="30" height="6.67"/><polygon fill="#000" points="0,0 7.5,6.67 7.5,13.33 0,20"/></symbol>
+    <symbol id="pb-f-CHF" viewBox="0 0 30 20"><rect fill="#da291c" x="0" y="0" width="30" height="20"/><rect fill="#fff" x="13.2" y="3.8" width="3.6" height="12.4"/><rect fill="#fff" x="8.8" y="8.2" width="12.4" height="3.6"/></symbol>
+    <symbol id="pb-f-INR" viewBox="0 0 30 20"><rect fill="#f93" x="0" y="0" width="30" height="6.67"/><rect fill="#fff" x="0" y="6.67" width="30" height="6.66"/><rect fill="#138808" x="0" y="13.33" width="30" height="6.67"/><circle fill="none" stroke="#008" stroke-width=".6" cx="15" cy="10" r="2.3"/><circle fill="#008" cx="15" cy="10" r=".5"/></symbol>
+    <symbol id="pb-f-BHD" viewBox="0 0 30 20"><rect fill="#ce1126" x="0" y="0" width="30" height="20"/><polygon fill="#fff" points="0,0 7.5,0 11,2 7.5,4 11,6 7.5,8 11,10 7.5,12 11,14 7.5,16 11,18 7.5,20 0,20"/></symbol>
+    <symbol id="pb-f-OMR" viewBox="0 0 30 20"><rect fill="#fff" x="0" y="0" width="30" height="6.67"/><rect fill="#db161b" x="0" y="6.67" width="30" height="6.66"/><rect fill="#008000" x="0" y="13.33" width="30" height="6.67"/><rect fill="#db161b" x="0" y="0" width="7.5" height="20"/><circle fill="#fff" cx="3.75" cy="3.4" r="1.6"/></symbol>
+  </svg>
+
+  <noscript><p class="pb-hint">This page needs JavaScript to get exchange rates.</p></noscript>
+  <p class="pb-hint" id="pb-fallback" hidden>This browser is too old for this page. On an iPhone or iPad, update to iOS 14 or later. On other devices, use a current Chrome, Firefox, Safari or Edge.</p>
+
+  <section class="pb-selftest" id="pb-selftest" aria-labelledby="pb-st-heading" hidden lang="en">
+    <h2 id="pb-st-heading">Self-test</h2>
+    <p class="pb-st-summary" id="pb-st-summary" role="status">Running…</p>
+    <ol class="pb-st-list" id="pb-st-list"></ol>
+  </section>
+
+  <header class="pb-header">
+    <svg class="pb-ico" aria-hidden="true"><use href="#pb-i-arrows-exchange"/></svg>
+    <div class="pb-brand">
+      <h1 class="pb-title">PesoBryde</h1>
+      <p class="pb-subtitle" data-i18n="subtitle">Currency converter · peso first</p>
+    </div>
+    <p class="pb-tagline" data-i18n="tagline">Currency converter built peso-first, not peso-only.
+Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
+    <div class="pb-head-tools">
+      <label class="pb-lang"><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-world"/></svg><span class="pb-sr" data-i18n="language">Language</span><select class="pb-lang-select" id="pb-lang"></select></label>
+      <button class="pb-button pb-reset" type="button" id="pb-reset"><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-rotate-2"/></svg><span data-i18n="startOver">Start over</span></button>
+    </div>
+  </header>
+
+  <!-- "Started over · Undo", "Copied". Right after the header, so Shift+Tab from the amount reaches Undo. -->
+  <div class="pb-toast" id="pb-toast" hidden>
+    <svg class="pb-ico" aria-hidden="true"><use href="#pb-i-info-circle"/></svg>
+    <span class="pb-toast-text" id="pb-toast-text"></span>
+    <button class="pb-link" type="button" id="pb-toast-undo" hidden data-i18n="undo">Undo</button>
+    <button class="pb-link" type="button" id="pb-toast-close" data-i18n="dismiss">Dismiss</button>
+  </div>
+
+  <div class="pb-layout">
+
+    <!-- Amount and the currency to convert from -->
+    <section class="pb-card pb-bar" aria-labelledby="pb-h-amount">
+      <h2 class="pb-sr" id="pb-h-amount" data-i18n="yourAmount">Your amount</h2>
+      <div class="pb-fields">
+        <div class="pb-field">
+          <label class="pb-label" for="pb-amount" data-i18n="amount">Amount</label>
+          <div class="pb-input-wrap">
+            <input class="pb-input" id="pb-amount" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   maxlength="40" placeholder="1,000.00" aria-describedby="pb-amount-help pb-amount-error">
+            <button class="pb-clear" type="button" id="pb-clear" hidden data-i18n-attr="aria-label:clearAmount;title:clearAmount"><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-x"/></svg></button>
+          </div>
+          <p class="pb-sr" id="pb-amount-help"></p>
+          <p class="pb-error" id="pb-amount-error" hidden><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-alert-circle"/></svg><span></span></p>
+        </div>
+        <div class="pb-field">
+          <label class="pb-label" for="pb-base" data-i18n="convertFrom">Convert from</label>
+          <select class="pb-select" id="pb-base"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="pb-card pb-results" aria-labelledby="pb-h-worth">
+      <h2 class="pb-sr" id="pb-h-worth" data-i18n="worth">What it is worth</h2>
+      <div class="pb-status" id="pb-status" data-kind="info">
+        <svg class="pb-ico" aria-hidden="true"><use id="pb-status-icon" href="#pb-i-clock"/></svg>
+        <div class="pb-status-text" id="pb-status-text" role="status"></div>
+        <button class="pb-button" type="button" id="pb-refresh"><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-refresh"/></svg><span id="pb-refresh-text">Refresh rates</span></button>
+      </div>
+      <p class="pb-hint" id="pb-hint"><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-info-circle"/></svg><span id="pb-hint-text"></span></p>
+      <p class="pb-alert" id="pb-alert" hidden>
+        <svg class="pb-ico" aria-hidden="true"><use href="#pb-i-alert-circle"/></svg>
+        <span class="pb-alert-text" id="pb-alert-text"></span>
+        <button class="pb-link" type="button" id="pb-alert-go" data-i18n="goToAmount">Go to the amount</button>
+      </p>
+      <div class="pb-answer" id="pb-answer" hidden>
+        <div class="pb-answer-head">
+          <p class="pb-summary" id="pb-summary"></p>
+          <button class="pb-button pb-share" type="button" id="pb-share"><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-share"/></svg><span data-i18n="share">Share</span></button>
+        </div>
+        <div class="pb-tools">
+          <div class="pb-find">
+            <label class="pb-label" for="pb-find" data-i18n="find">Find</label>
+            <input class="pb-input" id="pb-find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" data-i18n-attr="placeholder:findPlaceholder">
+          </div>
+          <p class="pb-small pb-reorder-help"><span id="pb-reorder-help" data-i18n="reorderHelp"></span> <button class="pb-link" type="button" id="pb-reset-order" hidden data-i18n="resetOrder">Reset order</button></p>
+        </div>
+        <!-- Explicit roles: the phone layout restyles the table, and some browsers then drop its table meaning for screen readers (F-18) -->
+        <table class="pb-table" role="table" aria-labelledby="pb-summary">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="pb-grip-cell"><span class="pb-sr" data-i18n="colReorder">Reorder</span></th><th role="columnheader" scope="col" data-i18n="colCurrency">Currency</th><th role="columnheader" scope="col" data-i18n="colDescription">Description</th><th role="columnheader" scope="col" class="pb-th-amt" data-i18n="colAmount">Amount</th><th role="columnheader" scope="col" data-i18n="colRate">Rate</th><th role="columnheader" scope="col" data-i18n="colReverse">Reverse rate</th></tr></thead>
+          <tbody id="pb-rows" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <div class="pb-small pb-note">
+        <p data-i18n="noteRef">Reference rates, not bank rates.</p>
+        <p data-i18n="noteFees">Banks, card networks, remittance centers and e-wallets use their own rates and add fees, so the amount you actually get will differ.</p>
+      </div>
+    </section>
+
+    <footer class="pb-foot">
+      <p class="pb-small" id="pb-foot-saved" data-i18n="footSaved">Your entries are saved in this browser.</p>
+      <p class="pb-small" data-i18n="footDownloads">The page only downloads public exchange rates.</p>
+      <p class="pb-small" id="pb-foot-sources"></p>
+      <p class="pb-small" data-i18n="footNoMoney">PesoBryde does not move money.</p>
+      <p class="pb-small pb-storage-note" id="pb-storage-note" hidden data-i18n="storageNote">This browser is not saving anything. Your amount is erased when you reload.</p>
+      <p class="pb-small" id="pb-foot-credit"></p>
+    </footer>
+  </div>
+
+  <div class="pb-sr" id="pb-live" aria-live="polite" aria-atomic="true"></div>
+</div>
+<!-- END PesoBryde markup -->
+
+<!-- BEGIN PesoBryde script -->
+<script>
+(function () {
+  'use strict';
+
+  var APP = document.getElementById('pb-app');
+
+  /* ==========================================================================================
+     0. LANGUAGES (UX review F-03)
+     Every message is one whole sentence with named {placeholders}, so no language has to follow English word order.
+     English is the fallback for anything missing. The self-test (TC-42) checks that every language has every key
+     with the same placeholders. Translations other than English still need a native speaker's review.
+     ========================================================================================== */
+  var LANGS = ['en', 'fil', 'ja', 'th', 'id', 'vi'];
+  var LANG_NAMES = { en: 'English', fil: 'Filipino', ja: '日本語', th: 'ไทย', id: 'Bahasa Indonesia', vi: 'Tiếng Việt' };
+  var LOCALE = { en: 'en', fil: 'fil-PH', ja: 'ja-JP', th: 'th-TH', id: 'id-ID', vi: 'vi-VN' };   // for dates, times and currency names
+  // How each language writes 1,234.56. Indonesian and Vietnamese use the dot for thousands and the comma for decimals (F-01, F-02).
+  var NUMBERS = {
+    en: { group: ',', decimal: '.' }, fil: { group: ',', decimal: '.' }, ja: { group: ',', decimal: '.' }, th: { group: ',', decimal: '.' },
+    id: { group: '.', decimal: ',' }, vi: { group: '.', decimal: ',' }
+  };
+  var STRINGS = {
+    en: {
+      docTitle: 'PesoBryde – Currency converter',
+      subtitle: 'Currency converter · peso first',
+      tagline: 'Currency converter built peso-first, not peso-only.\nSwap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €',
+      language: 'Language',
+      startOver: 'Start over',
+      tooOld: 'This browser is too old for this page. On an iPhone or iPad, update to iOS 14 or later. On other devices, use a current Chrome, Firefox, Safari or Edge.',
+      yourAmount: 'Your amount',
+      amount: 'Amount',
+      clearAmount: 'Clear amount',
+      convertFrom: 'Convert from',
+      worth: 'What it is worth',
+      helpWhole: 'Whole numbers only for {code}.',
+      helpDecimals: 'Up to {n} decimals.',
+      refresh: 'Refresh rates',
+      tryAgain: 'Try again',
+      goToAmount: 'Go to the amount',
+      noteRef: 'Reference rates, not bank rates.',
+      noteFees: 'Banks, card networks, remittance centers and e-wallets use their own rates and add fees, so the amount you actually get will differ.',
+      footSaved: 'Your entries are saved in this browser.',
+      footDownloads: 'The page only downloads public exchange rates.',
+      footSources: 'Rates come from {a}, or, if it does not answer, from {b} or {c}.',
+      footNoMoney: 'PesoBryde does not move money.',
+      storageNote: 'This browser is not saving anything. Your amount is erased when you reload.',
+      statusLoadingFirst: 'Getting exchange rates…',
+      statusSlow: 'Still trying… this is taking longer than usual.',
+      statusLoadingNew: 'Getting new rates…',
+      statusForNow: 'For now: rates from {source}, {date}.',
+      statusOk: 'Rates from {source}, {date} · checked {time}',
+      statusOffline: 'These rates are from {date}. Check your connection.',
+      statusOld: 'These rates are from {date} and may be out of date.',
+      statusSource: 'Source: {source}.',
+      statusFailed: 'Couldn’t get exchange rates. Check your connection and try again.',
+      noteJustUpdated: 'Rates were just updated.',
+      noteUsingSaved: 'Couldn’t get new rates. Using saved rates.',
+      hintType: 'Type an amount to see what it is worth.',
+      hintFinish: 'Finish typing the amount.',
+      hintNoRates: 'No exchange rates yet. Use the Try again button.',
+      hintLoading: 'Getting exchange rates…',
+      fixAmount: 'Fix the amount: {msg}',
+      staleFor: 'The list below is still for {amount}.',
+      summary: '{amount} is about',
+      errFormat: 'Type the amount in digits, like {ex1} or {ex2}.',
+      errChar: '“{ch}” can’t be used in an amount. Type digits only, like {ex1} or {ex2}.',
+      errForeign: '“{sym}” is a different currency. Choose it under Convert from, or type only the number.',
+      errGroup: 'Check the thousands separators, like {ex}.',
+      errTooMany: 'Too many digits after the {sep}. Did you mean {guess}?',
+      errDecimals: 'Use up to {n} decimals for {code}.',
+      errWhole: 'Use whole numbers for {code}.',
+      errPositive: 'The amount must be more than 0.',
+      errBig: 'That number is too big.',
+      sepDot: 'dot',
+      sepComma: 'comma',
+      colReorder: 'Reorder',
+      colCurrency: 'Currency',
+      colDescription: 'Description',
+      colAmount: 'Amount',
+      colRate: 'Rate',
+      colReverse: 'Reverse rate',
+      groupFav: 'Favorites',
+      groupOther: 'All other currencies',
+      emptyGroup: 'Drag a currency here, or use its ⋮⋮ button.',
+      reorderHelp: 'Tap ⋮⋮ to move a currency or add it to Favorites. You can also drag it, or press the up and down arrow keys.',
+      gripLabel: 'Options for {name}',
+      gripTitle: 'Move, add to Favorites, or drag',
+      moveUp: 'Move up',
+      moveDown: 'Move down',
+      addFav: 'Add to Favorites',
+      removeFav: 'Remove from Favorites',
+      close: 'Close',
+      menuLabel: 'Options for {name}',
+      moved: '{name} moved to {group}, position {pos} of {total}.',
+      resetOrder: 'Reset order',
+      orderReset: 'Currency order reset.',
+      showing: 'Showing {n} currencies for {amount}.',
+      find: 'Find',
+      findPlaceholder: 'Code or name, e.g. won',
+      findNone: 'No currency matches “{q}”.',
+      findCount: '{n} of {total} currencies match.',
+      share: 'Share',
+      shareIntro: '{amount} is about:',
+      shareFooter: '{source} rates, {date}. Reference rates, not bank rates.',
+      copied: 'Copied. You can paste it into a chat.',
+      copyFailed: 'Couldn’t copy. Select the amounts and copy them yourself.',
+      startedOver: 'Started over: {amount}.',
+      startedOverSr: 'Started over. Showing {amount}. You can undo this for 10 seconds.',
+      undo: 'Undo',
+      undone: 'Undone. Your previous settings are back.',
+      dismiss: 'Dismiss',
+      footCredit: 'Made by {author}',
+    },
+    fil: {
+      docTitle: 'PesoBryde – Palitan ng pera',
+      subtitle: 'Palitan ng pera · peso muna',
+      tagline: 'Currency converter na inuuna ang peso, pero hindi lang peso.\nPalitan ang base, ayusin ang iba: ₱ ฿ RM ¥ US$ €',
+      language: 'Wika (Language)',
+      startOver: 'Magsimula ulit',
+      tooOld: 'Masyadong luma ang browser na ito para sa page na ito. Sa iPhone o iPad, mag-update sa iOS 14 o mas bago. Sa ibang device, gumamit ng bagong bersyon ng Chrome, Firefox, Safari o Edge.',
+      yourAmount: 'Ang iyong halaga',
+      amount: 'Halaga',
+      clearAmount: 'Burahin ang halaga',
+      convertFrom: 'I-convert mula sa',
+      worth: 'Katumbas na halaga',
+      helpWhole: 'Buong numero lang para sa {code}.',
+      helpDecimals: 'Hanggang {n} decimal.',
+      refresh: 'I-refresh ang palitan',
+      tryAgain: 'Subukan ulit',
+      goToAmount: 'Pumunta sa halaga',
+      noteRef: 'Reference rate ito, hindi rate ng bangko.',
+      noteFees: 'May sariling palitan at bayarin ang mga bangko, card network, remittance center at e-wallet, kaya iba ang halagang aktuwal mong matatanggap.',
+      footSaved: 'Naka-save sa browser na ito ang mga inilagay mo.',
+      footDownloads: 'Mga pampublikong exchange rate lang ang dina-download ng page.',
+      footSources: 'Galing sa {a} ang mga palitan, o kung hindi ito sumagot, sa {b} o {c}.',
+      footNoMoney: 'Hindi naglilipat ng pera ang PesoBryde.',
+      storageNote: 'Walang sine-save ang browser na ito. Mabubura ang iyong halaga kapag ni-reload mo.',
+      statusLoadingFirst: 'Kinukuha ang mga palitan…',
+      statusSlow: 'Sinusubukan pa… mas matagal ito kaysa karaniwan.',
+      statusLoadingNew: 'Kinukuha ang mga bagong palitan…',
+      statusForNow: 'Sa ngayon: palitan mula sa {source}, {date}.',
+      statusOk: 'Palitan mula sa {source}, {date} · tiningnan {time}',
+      statusOffline: 'Ang mga palitang ito ay noong {date} pa. Tingnan ang iyong koneksiyon.',
+      statusOld: 'Ang mga palitang ito ay noong {date} pa at maaaring luma na.',
+      statusSource: 'Pinagmulan: {source}.',
+      statusFailed: 'Hindi makuha ang mga palitan. Tingnan ang iyong koneksiyon at subukan ulit.',
+      noteJustUpdated: 'Kaka-update lang ng mga palitan.',
+      noteUsingSaved: 'Hindi makuha ang mga bagong palitan. Ginagamit ang mga naka-save.',
+      hintType: 'Mag-type ng halaga para makita ang katumbas nito.',
+      hintFinish: 'Tapusin ang pag-type ng halaga.',
+      hintNoRates: 'Wala pang palitan. Pindutin ang Subukan ulit.',
+      hintLoading: 'Kinukuha ang mga palitan…',
+      fixAmount: 'Ayusin ang halaga: {msg}',
+      staleFor: 'Para pa rin sa {amount} ang listahan sa ibaba.',
+      summary: 'Ang {amount} ay humigit-kumulang',
+      errFormat: 'I-type ang halaga gamit ang mga digit, gaya ng {ex1} o {ex2}.',
+      errChar: 'Hindi puwede ang “{ch}” sa halaga. Mga digit lang ang i-type, gaya ng {ex1} o {ex2}.',
+      errForeign: 'Ibang currency ang “{sym}”. Piliin ito sa I-convert mula sa, o numero lang ang i-type.',
+      errGroup: 'Tingnan ang mga separator ng libo, gaya ng {ex}.',
+      errTooMany: 'Sobra ang digit pagkatapos ng {sep}. {guess} ba ang ibig mong sabihin?',
+      errDecimals: 'Hanggang {n} decimal lang para sa {code}.',
+      errWhole: 'Gumamit ng buong numero para sa {code}.',
+      errPositive: 'Dapat mas mataas sa 0 ang halaga.',
+      errBig: 'Masyadong malaki ang numerong iyan.',
+      sepDot: 'tuldok',
+      sepComma: 'kuwit',
+      colReorder: 'Ayusin',
+      colCurrency: 'Currency',
+      colDescription: 'Pangalan',
+      colAmount: 'Halaga',
+      colRate: 'Palitan',
+      colReverse: 'Baligtad na palitan',
+      groupFav: 'Mga paborito',
+      groupOther: 'Iba pang mga currency',
+      emptyGroup: 'Mag-drag ng currency dito, o gamitin ang ⋮⋮ button nito.',
+      reorderHelp: 'I-tap ang ⋮⋮ para ilipat ang currency o idagdag ito sa Mga paborito. Puwede mo rin itong i-drag, o pindutin ang up at down arrow key.',
+      gripLabel: 'Mga opsiyon para sa {name}',
+      gripTitle: 'Ilipat, idagdag sa Mga paborito, o i-drag',
+      moveUp: 'Iakyat',
+      moveDown: 'Ibaba',
+      addFav: 'Idagdag sa Mga paborito',
+      removeFav: 'Alisin sa Mga paborito',
+      close: 'Isara',
+      menuLabel: 'Mga opsiyon para sa {name}',
+      moved: 'Inilipat ang {name} sa {group}, puwesto {pos} sa {total}.',
+      resetOrder: 'I-reset ang ayos',
+      orderReset: 'Na-reset na ang ayos ng mga currency.',
+      showing: '{n} currency ang ipinapakita para sa {amount}.',
+      find: 'Hanapin',
+      findPlaceholder: 'Code o pangalan, hal. won',
+      findNone: 'Walang currency na tugma sa “{q}”.',
+      findCount: '{n} sa {total} currency ang tugma.',
+      share: 'Ibahagi',
+      shareIntro: 'Ang {amount} ay humigit-kumulang:',
+      shareFooter: 'Palitan mula sa {source}, {date}. Reference rate ito, hindi rate ng bangko.',
+      copied: 'Nakopya na. Puwede mo itong i-paste sa chat.',
+      copyFailed: 'Hindi makopya. Piliin ang mga halaga at ikaw na ang kumopya.',
+      startedOver: 'Nagsimula ulit: {amount}.',
+      startedOverSr: 'Nagsimula ulit. Ipinapakita ang {amount}. Puwede mo itong i-undo sa loob ng 10 segundo.',
+      undo: 'I-undo',
+      undone: 'Na-undo na. Bumalik na ang dati mong settings.',
+      dismiss: 'Isara',
+      footCredit: 'Gawa ni {author}',
+    },
+    ja: {
+      docTitle: 'PesoBryde – 通貨換算',
+      subtitle: '通貨換算・ペソが基準',
+      tagline: 'ペソを基準に、ペソ以外にも対応した通貨換算ツールです。\n換算元を切り替え、ほかの通貨は好きな順に並べ替えられます：₱ ฿ RM ¥ US$ €',
+      language: '言語 (Language)',
+      startOver: '最初から',
+      tooOld: 'このブラウザーは古いため、このページを利用できません。iPhone・iPad の場合は iOS 14 以降にアップデートしてください。その他の端末では、最新の Chrome、Firefox、Safari、Edge をご利用ください。',
+      yourAmount: '金額',
+      amount: '金額',
+      clearAmount: '金額を消去',
+      convertFrom: '換算元の通貨',
+      worth: '換算結果',
+      helpWhole: '{code} は整数で入力してください。',
+      helpDecimals: '小数点以下 {n} 桁まで入力できます。',
+      refresh: 'レートを更新',
+      tryAgain: '再試行',
+      goToAmount: '金額の入力欄へ',
+      noteRef: '表示されるのは参考レートで、銀行のレートではありません。',
+      noteFees: '銀行、カード会社、送金サービス、電子マネーはそれぞれ独自のレートと手数料を使うため、実際に受け取る金額は異なります。',
+      footSaved: '入力した内容はこのブラウザーに保存されます。',
+      footDownloads: 'このページがダウンロードするのは、公開されている為替レートだけです。',
+      footSources: 'レートの提供元は {a} です。応答がない場合は {b} または {c} を使います。',
+      footNoMoney: 'PesoBryde は送金や両替を行いません。',
+      storageNote: 'このブラウザーではデータを保存できません。再読み込みすると金額は消去されます。',
+      statusLoadingFirst: '為替レートを取得しています…',
+      statusSlow: 'まだ取得中です… 通常より時間がかかっています。',
+      statusLoadingNew: '最新のレートを取得しています…',
+      statusForNow: '現在は {source} の {date} のレートを表示しています。',
+      statusOk: '{source} のレート（{date}）・{time} に確認',
+      statusOffline: 'このレートは {date} のものです。インターネット接続を確認してください。',
+      statusOld: 'このレートは {date} のもので、古い可能性があります。',
+      statusSource: '提供元：{source}',
+      statusFailed: '為替レートを取得できませんでした。接続を確認して、もう一度お試しください。',
+      noteJustUpdated: 'レートは更新されたばかりです。',
+      noteUsingSaved: '最新のレートを取得できなかったため、保存済みのレートを使っています。',
+      hintType: '金額を入力すると、換算結果が表示されます。',
+      hintFinish: '金額を最後まで入力してください。',
+      hintNoRates: 'まだ為替レートがありません。「再試行」を押してください。',
+      hintLoading: '為替レートを取得しています…',
+      fixAmount: '金額を修正してください：{msg}',
+      staleFor: '下の一覧は、まだ {amount} の結果です。',
+      summary: '{amount} は約',
+      errFormat: '金額は数字で入力してください（例：{ex1}、{ex2}）。',
+      errChar: '「{ch}」は金額に使えません。数字だけを入力してください（例：{ex1}、{ex2}）。',
+      errForeign: '「{sym}」は別の通貨です。「換算元の通貨」で選ぶか、数字だけを入力してください。',
+      errGroup: '桁区切りの位置を確認してください（例：{ex}）。',
+      errTooMany: '{sep}の後の数字が多すぎます。{guess} のことですか？',
+      errDecimals: '{code} は小数点以下 {n} 桁まで入力できます。',
+      errWhole: '{code} は整数で入力してください。',
+      errPositive: '金額は 0 より大きくしてください。',
+      errBig: '数字が大きすぎます。',
+      sepDot: 'ドット（.）',
+      sepComma: 'カンマ（,）',
+      colReorder: '並べ替え',
+      colCurrency: '通貨',
+      colDescription: '名称',
+      colAmount: '金額',
+      colRate: 'レート',
+      colReverse: '逆レート',
+      groupFav: 'お気に入り',
+      groupOther: 'その他の通貨',
+      emptyGroup: 'ここに通貨をドラッグするか、通貨の ⋮⋮ ボタンを使ってください。',
+      reorderHelp: '⋮⋮ をタップすると、通貨の移動やお気に入りへの追加ができます。ドラッグや上下の矢印キーでも並べ替えられます。',
+      gripLabel: '{name} の操作',
+      gripTitle: '移動・お気に入り追加（ドラッグでも並べ替えできます）',
+      moveUp: '上へ移動',
+      moveDown: '下へ移動',
+      addFav: 'お気に入りに追加',
+      removeFav: 'お気に入りから外す',
+      close: '閉じる',
+      menuLabel: '{name} の操作',
+      moved: '{name} を{group}の {pos} 番目（全 {total} 件）に移動しました。',
+      resetOrder: '並び順を元に戻す',
+      orderReset: '通貨の並び順を元に戻しました。',
+      showing: '{amount} の換算結果を {n} 通貨分表示しています。',
+      find: '検索',
+      findPlaceholder: 'コードまたは名称（例：ウォン）',
+      findNone: '「{q}」に一致する通貨はありません。',
+      findCount: '{total} 通貨のうち {n} 通貨が一致しました。',
+      share: '共有',
+      shareIntro: '{amount} は約：',
+      shareFooter: '{source} のレート（{date}）。参考レートであり、銀行のレートではありません。',
+      copied: 'コピーしました。チャットに貼り付けられます。',
+      copyFailed: 'コピーできませんでした。金額を選択して、手動でコピーしてください。',
+      startedOver: '最初からやり直しました：{amount}',
+      startedOverSr: '最初からやり直しました。{amount} を表示しています。10 秒間は元に戻せます。',
+      undo: '元に戻す',
+      undone: '元に戻しました。',
+      dismiss: '閉じる',
+      footCredit: '制作：{author}',
+    },
+    th: {
+      docTitle: 'PesoBryde – แปลงสกุลเงิน',
+      subtitle: 'แปลงสกุลเงิน · เริ่มจากเปโซ',
+      tagline: 'ตัวแปลงสกุลเงินที่เริ่มจากเปโซ แต่ไม่ได้มีแค่เปโซ\nเปลี่ยนสกุลเงินหลักได้ และจัดลำดับสกุลอื่นได้ตามใจ: ₱ ฿ RM ¥ US$ €',
+      language: 'ภาษา (Language)',
+      startOver: 'เริ่มใหม่',
+      tooOld: 'เบราว์เซอร์นี้เก่าเกินไปสำหรับหน้านี้ หากใช้ iPhone หรือ iPad โปรดอัปเดตเป็น iOS 14 ขึ้นไป สำหรับอุปกรณ์อื่น โปรดใช้ Chrome, Firefox, Safari หรือ Edge เวอร์ชันล่าสุด',
+      yourAmount: 'จำนวนเงินของคุณ',
+      amount: 'จำนวนเงิน',
+      clearAmount: 'ล้างจำนวนเงิน',
+      convertFrom: 'แปลงจาก',
+      worth: 'มูลค่าที่ได้',
+      helpWhole: '{code} ใช้จำนวนเต็มเท่านั้น',
+      helpDecimals: 'ทศนิยมได้ไม่เกิน {n} ตำแหน่ง',
+      refresh: 'อัปเดตอัตรา',
+      tryAgain: 'ลองอีกครั้ง',
+      goToAmount: 'ไปที่ช่องจำนวนเงิน',
+      noteRef: 'เป็นอัตราอ้างอิง ไม่ใช่อัตราของธนาคาร',
+      noteFees: 'ธนาคาร เครือข่ายบัตร บริการโอนเงิน และวอลเล็ตใช้อัตราของตนเองและมีค่าธรรมเนียม จำนวนเงินที่ได้รับจริงจึงแตกต่างออกไป',
+      footSaved: 'ข้อมูลที่คุณป้อนจะบันทึกไว้ในเบราว์เซอร์นี้',
+      footDownloads: 'หน้านี้ดาวน์โหลดเฉพาะอัตราแลกเปลี่ยนสาธารณะ',
+      footSources: 'อัตรามาจาก {a} หากไม่ตอบสนอง จะใช้ {b} หรือ {c}',
+      footNoMoney: 'PesoBryde ไม่ได้โอนหรือแลกเงินจริง',
+      storageNote: 'เบราว์เซอร์นี้ไม่บันทึกข้อมูลใด ๆ จำนวนเงินจะหายไปเมื่อโหลดหน้าใหม่',
+      statusLoadingFirst: 'กำลังดึงอัตราแลกเปลี่ยน…',
+      statusSlow: 'ยังคงพยายามอยู่… ใช้เวลานานกว่าปกติ',
+      statusLoadingNew: 'กำลังดึงอัตราล่าสุด…',
+      statusForNow: 'ขณะนี้ใช้อัตราจาก {source} วันที่ {date}',
+      statusOk: 'อัตราจาก {source} วันที่ {date} · ตรวจสอบเมื่อ {time}',
+      statusOffline: 'อัตรานี้เป็นของวันที่ {date} โปรดตรวจสอบการเชื่อมต่อ',
+      statusOld: 'อัตรานี้เป็นของวันที่ {date} และอาจไม่เป็นปัจจุบัน',
+      statusSource: 'แหล่งที่มา: {source}',
+      statusFailed: 'ไม่สามารถดึงอัตราแลกเปลี่ยนได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง',
+      noteJustUpdated: 'เพิ่งอัปเดตอัตราไป',
+      noteUsingSaved: 'ไม่สามารถดึงอัตราใหม่ได้ จึงใช้อัตราที่บันทึกไว้',
+      hintType: 'พิมพ์จำนวนเงินเพื่อดูมูลค่า',
+      hintFinish: 'พิมพ์จำนวนเงินให้เสร็จ',
+      hintNoRates: 'ยังไม่มีอัตราแลกเปลี่ยน กดปุ่ม “ลองอีกครั้ง”',
+      hintLoading: 'กำลังดึงอัตราแลกเปลี่ยน…',
+      fixAmount: 'แก้ไขจำนวนเงิน: {msg}',
+      staleFor: 'รายการด้านล่างยังเป็นของ {amount}',
+      summary: '{amount} มีมูลค่าประมาณ',
+      errFormat: 'พิมพ์จำนวนเงินเป็นตัวเลข เช่น {ex1} หรือ {ex2}',
+      errChar: 'ใช้ “{ch}” ในจำนวนเงินไม่ได้ พิมพ์เฉพาะตัวเลข เช่น {ex1} หรือ {ex2}',
+      errForeign: '“{sym}” เป็นสกุลเงินอื่น เลือกสกุลนั้นในช่อง “แปลงจาก” หรือพิมพ์เฉพาะตัวเลข',
+      errGroup: 'ตรวจสอบตัวคั่นหลักพัน เช่น {ex}',
+      errTooMany: 'มีตัวเลขหลัง{sep}มากเกินไป คุณหมายถึง {guess} หรือไม่',
+      errDecimals: '{code} ใช้ทศนิยมได้ไม่เกิน {n} ตำแหน่ง',
+      errWhole: '{code} ใช้จำนวนเต็มเท่านั้น',
+      errPositive: 'จำนวนเงินต้องมากกว่า 0',
+      errBig: 'ตัวเลขมากเกินไป',
+      sepDot: 'จุด (.)',
+      sepComma: 'จุลภาค (,)',
+      colReorder: 'จัดลำดับ',
+      colCurrency: 'สกุลเงิน',
+      colDescription: 'ชื่อ',
+      colAmount: 'จำนวน',
+      colRate: 'อัตรา',
+      colReverse: 'อัตรากลับ',
+      groupFav: 'รายการโปรด',
+      groupOther: 'สกุลเงินอื่นทั้งหมด',
+      emptyGroup: 'ลากสกุลเงินมาที่นี่ หรือใช้ปุ่ม ⋮⋮ ของสกุลเงินนั้น',
+      reorderHelp: 'แตะ ⋮⋮ เพื่อย้ายสกุลเงินหรือเพิ่มในรายการโปรด หรือจะลาก หรือกดปุ่มลูกศรขึ้นลงก็ได้',
+      gripLabel: 'ตัวเลือกสำหรับ {name}',
+      gripTitle: 'ย้าย เพิ่มในรายการโปรด หรือลาก',
+      moveUp: 'เลื่อนขึ้น',
+      moveDown: 'เลื่อนลง',
+      addFav: 'เพิ่มในรายการโปรด',
+      removeFav: 'นำออกจากรายการโปรด',
+      close: 'ปิด',
+      menuLabel: 'ตัวเลือกสำหรับ {name}',
+      moved: 'ย้าย {name} ไปที่ {group} ลำดับที่ {pos} จาก {total}',
+      resetOrder: 'คืนค่าลำดับ',
+      orderReset: 'คืนค่าลำดับสกุลเงินแล้ว',
+      showing: 'แสดง {n} สกุลเงินสำหรับ {amount}',
+      find: 'ค้นหา',
+      findPlaceholder: 'รหัสหรือชื่อ เช่น วอน',
+      findNone: 'ไม่มีสกุลเงินที่ตรงกับ “{q}”',
+      findCount: 'ตรงกัน {n} จาก {total} สกุลเงิน',
+      share: 'แชร์',
+      shareIntro: '{amount} มีมูลค่าประมาณ:',
+      shareFooter: 'อัตราจาก {source} วันที่ {date} เป็นอัตราอ้างอิง ไม่ใช่อัตราของธนาคาร',
+      copied: 'คัดลอกแล้ว วางในแชตได้เลย',
+      copyFailed: 'คัดลอกไม่ได้ โปรดเลือกจำนวนเงินแล้วคัดลอกเอง',
+      startedOver: 'เริ่มใหม่แล้ว: {amount}',
+      startedOverSr: 'เริ่มใหม่แล้ว แสดง {amount} กด “ย้อนกลับ” ได้ภายใน 10 วินาที',
+      undo: 'ย้อนกลับ',
+      undone: 'ย้อนกลับแล้ว การตั้งค่าก่อนหน้ากลับมาแล้ว',
+      dismiss: 'ปิด',
+      footCredit: 'จัดทำโดย {author}',
+    },
+    id: {
+      docTitle: 'PesoBryde – Konversi mata uang',
+      subtitle: 'Konversi mata uang · mulai dari peso',
+      tagline: 'Konversi mata uang yang berawal dari peso, tapi bukan hanya peso.\nGanti mata uang dasar, atur urutan sisanya: ₱ ฿ RM ¥ US$ €',
+      language: 'Bahasa (Language)',
+      startOver: 'Mulai lagi',
+      tooOld: 'Browser ini terlalu lama untuk halaman ini. Di iPhone atau iPad, perbarui ke iOS 14 atau yang lebih baru. Di perangkat lain, gunakan Chrome, Firefox, Safari, atau Edge versi terbaru.',
+      yourAmount: 'Jumlah Anda',
+      amount: 'Jumlah',
+      clearAmount: 'Hapus jumlah',
+      convertFrom: 'Konversi dari',
+      worth: 'Nilainya',
+      helpWhole: 'Gunakan bilangan bulat untuk {code}.',
+      helpDecimals: 'Maksimal {n} angka desimal.',
+      refresh: 'Perbarui kurs',
+      tryAgain: 'Coba lagi',
+      goToAmount: 'Ke kolom jumlah',
+      noteRef: 'Kurs referensi, bukan kurs bank.',
+      noteFees: 'Bank, jaringan kartu, layanan pengiriman uang, dan dompet digital memakai kurs sendiri dan mengenakan biaya, jadi jumlah yang benar-benar Anda terima akan berbeda.',
+      footSaved: 'Isian Anda disimpan di browser ini.',
+      footDownloads: 'Halaman ini hanya mengunduh kurs publik.',
+      footSources: 'Kurs berasal dari {a}, atau jika tidak merespons, dari {b} atau {c}.',
+      footNoMoney: 'PesoBryde tidak memindahkan uang.',
+      storageNote: 'Browser ini tidak menyimpan apa pun. Jumlah Anda terhapus saat halaman dimuat ulang.',
+      statusLoadingFirst: 'Mengambil kurs…',
+      statusSlow: 'Masih mencoba… ini lebih lama dari biasanya.',
+      statusLoadingNew: 'Mengambil kurs terbaru…',
+      statusForNow: 'Untuk sementara: kurs dari {source}, {date}.',
+      statusOk: 'Kurs dari {source}, {date} · dicek pukul {time}',
+      statusOffline: 'Kurs ini dari {date}. Periksa koneksi Anda.',
+      statusOld: 'Kurs ini dari {date} dan mungkin sudah tidak berlaku.',
+      statusSource: 'Sumber: {source}.',
+      statusFailed: 'Gagal mengambil kurs. Periksa koneksi Anda dan coba lagi.',
+      noteJustUpdated: 'Kurs baru saja diperbarui.',
+      noteUsingSaved: 'Gagal mengambil kurs terbaru. Memakai kurs yang tersimpan.',
+      hintType: 'Ketik jumlah untuk melihat nilainya.',
+      hintFinish: 'Selesaikan pengetikan jumlah.',
+      hintNoRates: 'Belum ada kurs. Tekan tombol Coba lagi.',
+      hintLoading: 'Mengambil kurs…',
+      fixAmount: 'Perbaiki jumlah: {msg}',
+      staleFor: 'Daftar di bawah masih untuk {amount}.',
+      summary: '{amount} kira-kira setara dengan',
+      errFormat: 'Ketik jumlah dengan angka, misalnya {ex1} atau {ex2}.',
+      errChar: '“{ch}” tidak bisa dipakai dalam jumlah. Ketik angka saja, misalnya {ex1} atau {ex2}.',
+      errForeign: '“{sym}” adalah mata uang lain. Pilih mata uang itu di Konversi dari, atau ketik angkanya saja.',
+      errGroup: 'Periksa pemisah ribuan, misalnya {ex}.',
+      errTooMany: 'Terlalu banyak angka setelah {sep}. Maksud Anda {guess}?',
+      errDecimals: 'Gunakan maksimal {n} angka desimal untuk {code}.',
+      errWhole: 'Gunakan bilangan bulat untuk {code}.',
+      errPositive: 'Jumlah harus lebih dari 0.',
+      errBig: 'Angkanya terlalu besar.',
+      sepDot: 'titik',
+      sepComma: 'koma',
+      colReorder: 'Urutkan',
+      colCurrency: 'Mata uang',
+      colDescription: 'Nama',
+      colAmount: 'Jumlah',
+      colRate: 'Kurs',
+      colReverse: 'Kurs balik',
+      groupFav: 'Favorit',
+      groupOther: 'Semua mata uang lain',
+      emptyGroup: 'Seret mata uang ke sini, atau pakai tombol ⋮⋮ miliknya.',
+      reorderHelp: 'Ketuk ⋮⋮ untuk memindahkan mata uang atau menambahkannya ke Favorit. Anda juga bisa menyeretnya, atau menekan tombol panah atas dan bawah.',
+      gripLabel: 'Opsi untuk {name}',
+      gripTitle: 'Pindahkan, tambahkan ke Favorit, atau seret',
+      moveUp: 'Naikkan',
+      moveDown: 'Turunkan',
+      addFav: 'Tambahkan ke Favorit',
+      removeFav: 'Hapus dari Favorit',
+      close: 'Tutup',
+      menuLabel: 'Opsi untuk {name}',
+      moved: '{name} dipindahkan ke {group}, posisi {pos} dari {total}.',
+      resetOrder: 'Atur ulang urutan',
+      orderReset: 'Urutan mata uang diatur ulang.',
+      showing: 'Menampilkan {n} mata uang untuk {amount}.',
+      find: 'Cari',
+      findPlaceholder: 'Kode atau nama, mis. won',
+      findNone: 'Tidak ada mata uang yang cocok dengan “{q}”.',
+      findCount: '{n} dari {total} mata uang cocok.',
+      share: 'Bagikan',
+      shareIntro: '{amount} kira-kira setara dengan:',
+      shareFooter: 'Kurs {source}, {date}. Kurs referensi, bukan kurs bank.',
+      copied: 'Tersalin. Anda bisa menempelkannya di chat.',
+      copyFailed: 'Gagal menyalin. Pilih jumlahnya dan salin sendiri.',
+      startedOver: 'Dimulai lagi: {amount}.',
+      startedOverSr: 'Dimulai lagi. Menampilkan {amount}. Anda bisa mengurungkannya selama 10 detik.',
+      undo: 'Urungkan',
+      undone: 'Dibatalkan. Pengaturan sebelumnya sudah kembali.',
+      dismiss: 'Tutup',
+      footCredit: 'Dibuat oleh {author}',
+    },
+    vi: {
+      docTitle: 'PesoBryde – Chuyển đổi tiền tệ',
+      subtitle: 'Chuyển đổi tiền tệ · bắt đầu từ peso',
+      tagline: 'Công cụ chuyển đổi tiền tệ lấy peso làm gốc, nhưng không chỉ có peso.\nĐổi đồng tiền gốc, sắp xếp các đồng còn lại: ₱ ฿ RM ¥ US$ €',
+      language: 'Ngôn ngữ (Language)',
+      startOver: 'Làm lại từ đầu',
+      tooOld: 'Trình duyệt này quá cũ để dùng trang này. Trên iPhone hoặc iPad, hãy cập nhật lên iOS 14 trở lên. Trên thiết bị khác, hãy dùng Chrome, Firefox, Safari hoặc Edge phiên bản mới.',
+      yourAmount: 'Số tiền của bạn',
+      amount: 'Số tiền',
+      clearAmount: 'Xóa số tiền',
+      convertFrom: 'Đổi từ',
+      worth: 'Giá trị quy đổi',
+      helpWhole: 'Chỉ dùng số nguyên cho {code}.',
+      helpDecimals: 'Tối đa {n} chữ số thập phân.',
+      refresh: 'Cập nhật tỷ giá',
+      tryAgain: 'Thử lại',
+      goToAmount: 'Đến ô số tiền',
+      noteRef: 'Đây là tỷ giá tham khảo, không phải tỷ giá ngân hàng.',
+      noteFees: 'Ngân hàng, tổ chức thẻ, dịch vụ chuyển tiền và ví điện tử dùng tỷ giá riêng và thu phí, nên số tiền bạn thực nhận sẽ khác.',
+      footSaved: 'Thông tin bạn nhập được lưu trong trình duyệt này.',
+      footDownloads: 'Trang này chỉ tải về tỷ giá công khai.',
+      footSources: 'Tỷ giá lấy từ {a}, hoặc nếu không phản hồi thì từ {b} hay {c}.',
+      footNoMoney: 'PesoBryde không chuyển tiền.',
+      storageNote: 'Trình duyệt này không lưu gì cả. Số tiền sẽ bị xóa khi bạn tải lại trang.',
+      statusLoadingFirst: 'Đang lấy tỷ giá…',
+      statusSlow: 'Vẫn đang thử… lâu hơn bình thường.',
+      statusLoadingNew: 'Đang lấy tỷ giá mới…',
+      statusForNow: 'Tạm thời: tỷ giá từ {source}, {date}.',
+      statusOk: 'Tỷ giá từ {source}, {date} · kiểm tra lúc {time}',
+      statusOffline: 'Tỷ giá này từ {date}. Hãy kiểm tra kết nối.',
+      statusOld: 'Tỷ giá này từ {date} và có thể đã cũ.',
+      statusSource: 'Nguồn: {source}.',
+      statusFailed: 'Không lấy được tỷ giá. Hãy kiểm tra kết nối và thử lại.',
+      noteJustUpdated: 'Tỷ giá vừa được cập nhật.',
+      noteUsingSaved: 'Không lấy được tỷ giá mới. Đang dùng tỷ giá đã lưu.',
+      hintType: 'Nhập số tiền để xem giá trị quy đổi.',
+      hintFinish: 'Hãy nhập xong số tiền.',
+      hintNoRates: 'Chưa có tỷ giá. Hãy bấm nút Thử lại.',
+      hintLoading: 'Đang lấy tỷ giá…',
+      fixAmount: 'Hãy sửa số tiền: {msg}',
+      staleFor: 'Danh sách bên dưới vẫn là của {amount}.',
+      summary: '{amount} tương đương khoảng',
+      errFormat: 'Hãy nhập số tiền bằng chữ số, ví dụ {ex1} hoặc {ex2}.',
+      errChar: 'Không dùng được “{ch}” trong số tiền. Chỉ nhập chữ số, ví dụ {ex1} hoặc {ex2}.',
+      errForeign: '“{sym}” là đồng tiền khác. Hãy chọn đồng tiền đó ở ô Đổi từ, hoặc chỉ nhập con số.',
+      errGroup: 'Hãy kiểm tra dấu phân cách hàng nghìn, ví dụ {ex}.',
+      errTooMany: 'Có quá nhiều chữ số sau {sep}. Ý bạn là {guess}?',
+      errDecimals: 'Dùng tối đa {n} chữ số thập phân cho {code}.',
+      errWhole: 'Chỉ dùng số nguyên cho {code}.',
+      errPositive: 'Số tiền phải lớn hơn 0.',
+      errBig: 'Số quá lớn.',
+      sepDot: 'dấu chấm',
+      sepComma: 'dấu phẩy',
+      colReorder: 'Sắp xếp',
+      colCurrency: 'Tiền tệ',
+      colDescription: 'Tên',
+      colAmount: 'Số tiền',
+      colRate: 'Tỷ giá',
+      colReverse: 'Tỷ giá ngược',
+      groupFav: 'Yêu thích',
+      groupOther: 'Tất cả tiền tệ khác',
+      emptyGroup: 'Kéo một đồng tiền vào đây, hoặc dùng nút ⋮⋮ của nó.',
+      reorderHelp: 'Chạm ⋮⋮ để di chuyển một đồng tiền hoặc thêm vào Yêu thích. Bạn cũng có thể kéo, hoặc nhấn phím mũi tên lên và xuống.',
+      gripLabel: 'Tùy chọn cho {name}',
+      gripTitle: 'Di chuyển, thêm vào Yêu thích, hoặc kéo',
+      moveUp: 'Lên trên',
+      moveDown: 'Xuống dưới',
+      addFav: 'Thêm vào Yêu thích',
+      removeFav: 'Bỏ khỏi Yêu thích',
+      close: 'Đóng',
+      menuLabel: 'Tùy chọn cho {name}',
+      moved: 'Đã chuyển {name} đến {group}, vị trí {pos} trên {total}.',
+      resetOrder: 'Đặt lại thứ tự',
+      orderReset: 'Đã đặt lại thứ tự tiền tệ.',
+      showing: 'Đang hiển thị {n} đồng tiền cho {amount}.',
+      find: 'Tìm',
+      findPlaceholder: 'Mã hoặc tên, ví dụ won',
+      findNone: 'Không có đồng tiền nào khớp với “{q}”.',
+      findCount: '{n} trên {total} đồng tiền khớp.',
+      share: 'Chia sẻ',
+      shareIntro: '{amount} tương đương khoảng:',
+      shareFooter: 'Tỷ giá {source}, {date}. Tỷ giá tham khảo, không phải tỷ giá ngân hàng.',
+      copied: 'Đã sao chép. Bạn có thể dán vào khung chat.',
+      copyFailed: 'Không sao chép được. Hãy tự chọn số tiền và sao chép.',
+      startedOver: 'Đã làm lại từ đầu: {amount}.',
+      startedOverSr: 'Đã làm lại từ đầu. Đang hiển thị {amount}. Có thể hoàn tác trong 10 giây.',
+      undo: 'Hoàn tác',
+      undone: 'Đã hoàn tác. Thiết lập trước đó đã được khôi phục.',
+      dismiss: 'Đóng',
+      footCredit: 'Tạo bởi {author}',
+    }
+  };
+  var KEY_LANG = 'pesobryde-lang';
+  var lang = 'en', NUM = NUMBERS.en;   // the language in use, and how it writes numbers
+  var EN_NUM = NUMBERS.en;
+
+  // The first supported language in the browser's list. Browsers call Filipino "fil" or "tl". Malay reads the English page well (F-03), so it stops the search.
+  function pickLang(list) {
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i]) { continue; }
+      var l = String(list[i]).toLowerCase().split(/[-_]/)[0];
+      if (l === 'in') { l = 'id'; }
+      if (l === 'tl') { l = 'fil'; }
+      if (LANGS.indexOf(l) >= 0) { return l; }
+      if (l === 'ms') { return 'en'; }
+    }
+    return 'en';
+  }
+  function navLangs() {
+    var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    return Array.prototype.slice.call(l);
+  }
+  // A message in the current language, with its {placeholders} filled in.
+  function t(key, vars) {
+    var s = (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
+    if (!vars) { return s; }
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m; });
+  }
+
+  if (typeof BigInt !== 'function' || typeof Promise !== 'function') {
+    var fb = document.getElementById('pb-fallback');
+    try { lang = pickLang([window.localStorage.getItem(KEY_LANG)].concat(navLangs())); } catch (e) { lang = pickLang(navLangs()); }
+    fb.textContent = t('tooOld'); fb.lang = lang; fb.hidden = false;
+    return;
+  }
+
+  /* ==========================================================================================
+     1. CURRENCIES AND SETTINGS
+     ========================================================================================== */
+  var B = BigInt, ZERO = B(0), ONE = B(1), TWO = B(2);
+
+  // All 25 currencies, in the order of the base list and of "All other currencies":
+  //   PHP first, then the favorites (JPY THB MYR USD EUR), then the rest in groups, each from the strongest currency
+  //   (the most euros for one unit, on 2026-12-20) down to the weakest:
+  //   Southeast Asia (SGD IDR VND), East Asia (CNY HKD TWD KRW), CAD AUD NZD GBP CHF, the Middle East (KWD BHD OMR QAR AED SAR), then INR.
+  // This is a fixed list, so the order does not jump around when the rates change.
+  var ORDER = ['PHP', 'JPY', 'THB', 'MYR', 'USD', 'EUR',
+               'SGD', 'IDR', 'VND',
+               'CNY', 'HKD', 'TWD', 'KRW',
+               'CAD', 'AUD', 'NZD', 'GBP', 'CHF',
+               'KWD', 'BHD', 'OMR', 'QAR', 'AED', 'SAR',
+               'INR'];
+  var FAVORITES = ['JPY', 'THB', 'MYR', 'USD', 'EUR'];   // shown first, in this order, until the reader changes it
+  var HOME = 'PHP';                                      // the home currency (see homeGroups)
+  // digits: the decimals the currency really uses (ISO 4217), for typing and for showing (F-01): yen, dong, rupiah and won have none;
+  //   the Gulf dinars and the rial have three.
+  // after:  the symbol goes after the number, as Vietnamese write it ("500,000 ₫").
+  // start:  the amount the field starts with when this is the first currency, in main units (default 1,000).
+  // name:   English. Other languages ask the browser (Intl.DisplayNames).
+  var CURRENCIES = {
+    PHP: { name: 'Philippine peso',     symbol: '\u20B1', digits: 2 },
+    THB: { name: 'Thai baht',           symbol: '\u0E3F', digits: 2 },
+    MYR: { name: 'Malaysian ringgit',   symbol: 'RM',     digits: 2 },
+    JPY: { name: 'Japanese yen',        symbol: '\u00A5', digits: 0, start: 10000 },
+    VND: { name: 'Vietnamese dong',     symbol: '\u20AB', digits: 0, start: 1000000, after: true },
+    SGD: { name: 'Singapore dollar',    symbol: 'S$',     digits: 2 },
+    TWD: { name: 'New Taiwan dollar',   symbol: 'NT$',    digits: 2 },
+    USD: { name: 'US dollar',           symbol: 'US$',    digits: 2 },
+    CAD: { name: 'Canadian dollar',     symbol: 'C$',     digits: 2 },
+    AUD: { name: 'Australian dollar',   symbol: 'A$',     digits: 2 },
+    NZD: { name: 'New Zealand dollar',  symbol: 'NZ$',    digits: 2 },
+    EUR: { name: 'Euro',                symbol: '\u20AC', digits: 2 },
+    KRW: { name: 'South Korean won',    symbol: '\u20A9', digits: 0, start: 10000 },
+    HKD: { name: 'Hong Kong dollar',    symbol: 'HK$',    digits: 2 },
+    CNY: { name: 'Chinese yuan',        symbol: 'CN\u00A5', digits: 2 },
+    IDR: { name: 'Indonesian rupiah',   symbol: 'Rp',     digits: 0, start: 100000 },
+    GBP: { name: 'British pound',       symbol: '\u00A3', digits: 2 },
+    AED: { name: 'UAE dirham',          symbol: '',       digits: 2 },   // no symbol: the code after the amount says which one
+    SAR: { name: 'Saudi riyal',         symbol: '',       digits: 2 },
+    QAR: { name: 'Qatari riyal',        symbol: '',       digits: 2 },
+    KWD: { name: 'Kuwaiti dinar',       symbol: '',       digits: 3 },
+    BHD: { name: 'Bahraini dinar',      symbol: '',       digits: 3 },
+    OMR: { name: 'Omani rial',          symbol: '',       digits: 3 },
+    CHF: { name: 'Swiss franc',         symbol: '',       digits: 2 },
+    INR: { name: 'Indian rupee',        symbol: '\u20B9', digits: 2 }
+  };
+  // Other ways people write a currency when they paste an amount (F-02). Each maps to the currencies it can mean.
+  var EXTRA_TOKENS = {
+    '$': ['USD', 'SGD', 'TWD', 'CAD', 'AUD', 'NZD', 'HKD'], '\u00A5': ['CNY'], '\u5186': ['JPY'], '\u5143': ['CNY'], 'rmb': ['CNY'],
+    '\u0111': ['VND'], 'vn\u0111': ['VND'], '\uC6D0': ['KRW'], 'rs': ['INR'], 'rs.': ['INR'], '\u0E1A\u0E32\u0E17': ['THB'],
+    'dhs': ['AED'], 'kd': ['KWD'], 'bd': ['BHD'], 'qr': ['QAR'], 'sr': ['SAR']
+  };
+  var REGION_BASE = { ID: 'IDR', VN: 'VND', TH: 'THB', MY: 'MYR', SG: 'SGD', JP: 'JPY' };   // first visit only (F-14)
+  var LANG_BASE = { ja: 'JPY', th: 'THB', vi: 'VND', id: 'IDR', 'in': 'IDR', ms: 'MYR' };
+  var LIMIT_MAJOR = B('1000000000000');   // 1,000,000,000,000 in the base currency's main unit
+  var RATE_SIG = 6;                       // rates show 6 significant digits, trailing zeros dropped (F-16)
+
+  var HOUR = 3600000, DAY = 24 * HOUR;
+  var TTL_MS = 6 * HOUR;            // saved rates are reused for 6 hours
+  var REFRESH_GAP_MS = 60000;       // Refresh rates: at most once a minute
+  var TIMEOUT_MS = 8000;            // per provider
+  var HEDGE_MS = 2500;              // no answer yet: ask the next provider too (F-11)
+  var TOTAL_MS = 10000;             // the longest anyone waits for rates (F-11)
+  var SLOW_MS = 5000;               // after this, the status says it is taking longer than usual
+  var CHECK_MS = 10 * 60000;        // while the page is open, check every 10 minutes whether the rates are past 6 hours (F-23)
+  var OUTDATED_DAYS = 5;            // banner when the oldest rate date is more than this many days old
+  var OFFLINE_MS = DAY;             // banner when the network is down and the saved rates are older than this
+  var KEY_RATES = 'pesobryde-rates';
+  var KEY_FORM = 'pesobryde';
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var AUTHOR = { name: 'fjgtalampas', url: 'https://fjgtalampas.github.io' };
+
+  /* ==========================================================================================
+     2. CORE FUNCTIONS (pure: no page, no clock, no network). All money and rate math is exact BigInt.
+     ========================================================================================== */
+  var pow10Cache = {};
+  function pow10(k) {
+    if (!pow10Cache[k]) { pow10Cache[k] = B('1' + new Array(k + 1).join('0')); }
+    return pow10Cache[k];
+  }
+
+  // Integer division of a/b, rounded half up (a >= 0, b > 0).
+  function divRound(a, b) { return (TWO * a + b) / (TWO * b); }
+
+  // "406.49", "0.5", "3.5812e-05" -> exact fraction {n, d}, or null.
+  function parseDecimal(text) {
+    var m = /^(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
+    if (!m) { return null; }
+    var frac = m[2] || '';
+    var exp = m[3] ? parseInt(m[3], 10) : 0;
+    if (!isFinite(exp) || Math.abs(exp) > 30) { return null; }
+    var n = B(m[1] + frac), d = pow10(frac.length);
+    if (exp > 0) { n = n * pow10(exp); } else if (exp < 0) { d = d * pow10(-exp); }
+    return { n: n, d: d };
+  }
+
+  // A rate from a provider: a number or a string. Returns {n, d} or null. Zero, negative and non-finite are refused.
+  function parseRate(v) {
+    var t;
+    if (typeof v === 'number') {
+      if (!isFinite(v)) { return null; }
+      t = String(v);                       // JavaScript may print 0.0000358 as "3.58e-5": parseDecimal reads that too
+    } else if (typeof v === 'string') {
+      t = v.trim();
+    } else {
+      return null;
+    }
+    if (t.length === 0 || t.length > 40) { return null; }
+    var f = parseDecimal(t);
+    if (!f || f.n === ZERO) { return null; }
+    return f;
+  }
+
+  // Raw rates per 1 EUR, keyed by code -> { rates: {code: {n,d}}, strings: {code: "text"} }. Throws if anything is wrong.
+  function validateRates(raw) {
+    var rates = {}, strings = {};
+    ORDER.forEach(function (code) {
+      var v = code === 'EUR' ? '1' : (raw ? raw[code] : undefined);
+      var f = parseRate(v);
+      if (!f) { throw new Error('Missing or invalid rate for ' + code); }
+      if (f.n * pow10(6) < f.d || f.n > f.d * pow10(9)) { throw new Error('Rate out of range for ' + code); }
+      rates[code] = f;
+      strings[code] = typeof v === 'number' ? String(v) : String(v).trim();
+    });
+    return { rates: rates, strings: strings };
+  }
+
+  // Units of `to` for 1 unit of `from`, as an exact fraction.
+  function crossRate(rates, from, to) {
+    return { n: rates[to].n * rates[from].d, d: rates[to].d * rates[from].n };
+  }
+
+  // minor units of the base -> minor units of the target, rounded half up once.
+  function convert(minor, base, target, rates) {
+    var rb = rates[base], rt = rates[target];
+    var num = minor * rt.n * rb.d * pow10(CURRENCIES[target].digits);
+    var den = rt.d * rb.n * pow10(CURRENCIES[base].digits);
+    return divRound(num, den);
+  }
+
+  // Currency words and symbols people paste around a number, longest first: [{ tok: "us$", codes: ["USD"] }, ...]
+  var TOKENS = (function () {
+    var map = {};
+    function add(tok, code) {
+      tok = tok.toLowerCase();
+      if (!map[tok]) { map[tok] = []; }
+      if (map[tok].indexOf(code) < 0) { map[tok].push(code); }
+    }
+    ORDER.forEach(function (code) { add(code, code); if (CURRENCIES[code].symbol) { add(CURRENCIES[code].symbol, code); } });
+    Object.keys(EXTRA_TOKENS).forEach(function (tok) { EXTRA_TOKENS[tok].forEach(function (code) { add(tok, code); }); });
+    return Object.keys(map).sort(function (a, b) { return b.length - a.length; }).map(function (k) { return { tok: k, codes: map[k] }; });
+  }());
+  function takeToken(s, atEnd) {
+    var low = s.toLowerCase();
+    for (var i = 0; i < TOKENS.length; i++) {
+      var k = TOKENS[i].tok;
+      if (low.length >= k.length && (atEnd ? low.slice(low.length - k.length) : low.slice(0, k.length)) === k) { return TOKENS[i]; }
+    }
+    return null;
+  }
+  function count(s, ch) { return s.split(ch).length - 1; }
+
+  // What the person typed or pasted -> { ok: true, minor } or { ok: false, err, ... } (F-01, F-02, F-12).
+  // conv says how the current language writes numbers: { group: ',', decimal: '.' } or the reverse.
+  //   - Full-width digits and punctuation (Japanese input) count as plain ones.
+  //   - The base currency's code or symbol, spaces and brackets around the number are dropped: "₱1,000", "PHP 1 000", "Rp 150.000".
+  //   - Both separators: the last one is the decimal ("1.234,50" and "1,234.50" are both 1234.50).
+  //   - One separator, once: "x.xxx" for a whole-number currency, and "x,xxx" anywhere, are thousands;
+  //     the language's own decimal separator is a decimal; the other one with 1 or 2 digits after it is a decimal too ("12,50").
+  //   - The same separator more than once is thousands ("20.000.000").
+  function parseAmount(text, code, conv) {
+    conv = conv || EN_NUM;
+    var dg = CURRENCIES[code].digits;
+    var s = String(text === null || text === undefined ? '' : text);
+    if (s.normalize) { s = s.normalize('NFKC'); }
+    s = s.replace(/[\u2212\u2012\u2013]/g, '-').trim();
+    if (s === '') { return { ok: false, blank: true, err: 'format' }; }
+    s = s.replace(/^[\u2248~]\s*/, '');                        // "≈ ¥2,520", as in a shared result
+    s = s.replace(/\(\s*([^()]*?)\s*\)$/, ' $1').trim();         // "1,000.00 (PHP)"
+    var neg = false, foreign = null;
+    for (var round = 0; round < 4; round++) {
+      var before = s;
+      if (s.charAt(0) === '-') { neg = true; s = s.slice(1).trim(); }
+      var a = takeToken(s, false);
+      if (a) {
+        if (a.codes.indexOf(code) < 0 && !foreign) { foreign = s.slice(0, a.tok.length); }
+        s = s.slice(a.tok.length).trim();
+      }
+      var z = takeToken(s, true);
+      if (z) {
+        if (z.codes.indexOf(code) < 0 && !foreign) { foreign = s.slice(s.length - z.tok.length); }
+        s = s.slice(0, s.length - z.tok.length).trim();
+      }
+      if (s === before) { break; }
+    }
+    if (foreign) { return { ok: false, err: 'foreign', sym: foreign }; }
+    s = s.replace(/[\s'\u2019_]/g, '');                         // "1 000" and "1'000"
+    if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+    if (s === '') { return { ok: false, err: 'format' }; }
+    var bad = /[^0-9.,]/.exec(s);
+    if (bad) { return { ok: false, err: 'char', ch: bad[0] }; }
+    if (!/^[0-9]/.test(s)) { return { ok: false, err: 'format' }; }
+    var dots = count(s, '.'), commas = count(s, ',');
+    var ip = s, fp = '', grp = null, single = null;
+    if (dots && commas) {
+      var dec = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',';
+      if (count(s, dec) > 1) { return { ok: false, err: 'group' }; }
+      var at = s.lastIndexOf(dec);
+      ip = s.slice(0, at); fp = s.slice(at + 1); grp = dec === '.' ? ',' : '.';
+    } else if (dots || commas) {
+      var c = dots ? '.' : ',';
+      if (dots + commas > 1) {
+        grp = c;
+      } else {
+        var i = s.indexOf(c), head = s.slice(0, i), tail = s.slice(i + 1);
+        if (c === conv.decimal) {
+          if (dg === 0 && tail.length === 3) { grp = c; }         // "150.000" for rupiah: thousands, not decimals
+          else { ip = head; fp = tail; single = c; }
+        } else if (tail.length === 3) {
+          grp = c;                                               // "1,500": thousands
+        } else if (tail.length >= 1 && tail.length <= 2 && dg > 0) {
+          ip = head; fp = tail;                                  // "12,50": decimals
+        } else {
+          return { ok: false, err: 'group' };
+        }
+      }
+    }
+    if (grp !== null) {
+      var re = grp === '.' ? /^\d{1,3}(\.\d{3})+$/ : /^\d{1,3}(,\d{3})+$/;
+      if (!re.test(ip)) { return { ok: false, err: 'group' }; }
+      ip = ip.split(grp).join('');
+    }
+    if (!/^\d+$/.test(ip) || !/^\d*$/.test(fp)) { return { ok: false, err: 'format' }; }
+    if (fp.length > dg) {
+      if (dg === 0) { return { ok: false, err: 'whole' }; }
+      if (single && fp.length === 3) {
+        return { ok: false, err: 'tooMany', sep: single, guess: group((ip + fp).replace(/^0+(?=\d)/, ''), conv.group) };
+      }
+      return { ok: false, err: 'decimals' };
+    }
+    if (ip.replace(/^0+/, '').length > 13) { return { ok: false, err: 'big' }; }
+    var minor = B(ip + fp + new Array(dg - fp.length + 1).join('0'));
+    if (neg || minor === ZERO) { return { ok: false, err: 'positive' }; }
+    if (minor > LIMIT_MAJOR * pow10(dg)) { return { ok: false, err: 'big' }; }
+    return { ok: true, minor: minor };
+  }
+
+  function group(intText, sep) { return intText.replace(/\B(?=(\d{3})+(?!\d))/g, sep || ','); }
+
+  // minor units -> "1,234.50" ("1.234,50" in Indonesian and Vietnamese), or "1,500" for a 0-digit currency
+  function formatMinor(minor, digits, conv) {
+    conv = conv || EN_NUM;
+    var s = minor.toString(), ip = s, fp = '';
+    if (digits > 0) {
+      while (s.length <= digits) { s = '0' + s; }
+      ip = s.slice(0, s.length - digits);
+      fp = s.slice(s.length - digits);
+    }
+    return group(ip, conv.group) + (fp ? conv.decimal + fp : '');
+  }
+
+  // A rate for display (F-16): 6 significant digits, trailing zeros dropped, rounded half up. No floating point.
+  // Under 0.01, it is quoted per 1,000 units (or per 1,000,000), as is usual for dong and rupiah: { per: 1000n, text: "2.28041" }.
+  function formatRate(f, conv) {
+    conv = conv || EN_NUM;
+    var per = ONE, k = 0;
+    while (f.n * per * B(100) < f.d && k < 2) { per = per * B(1000); k++; }
+    var n = f.n * per, whole = n / f.d;
+    var decimals = whole === ZERO ? RATE_SIG : Math.max(0, RATE_SIG - whole.toString().length);
+    var q = divRound(n * pow10(decimals), f.d);
+    if (q === ZERO) { return { per: per, text: '<0' + conv.decimal + '000001' }; }
+    var s = q.toString();
+    while (s.length <= decimals) { s = '0' + s; }
+    var ip = s.slice(0, s.length - decimals), fp = decimals ? s.slice(s.length - decimals).replace(/0+$/, '') : '';
+    return { per: per, text: group(ip, conv.group) + (fp ? conv.decimal + fp : '') };
+  }
+
+  // The rows come in two lists: the favorites, then all the others. Each list is in the reader's order.
+  // The base is left out of what is shown, but keeps its place in the lists.
+  function defaultGroups() {
+    return { fav: FAVORITES.slice(), other: ORDER.filter(function (c) { return FAVORITES.indexOf(c) < 0; }) };
+  }
+  function copyGroups(g) { return { fav: g.fav.slice(), other: g.other.slice() }; }
+  function sameGroups(a, b) { return a.fav.join(' ') === b.fav.join(' ') && a.other.join(' ') === b.other.join(' '); }
+  function rowGroups(base, g) {
+    g = g || defaultGroups();
+    var keep = function (c) { return c !== base; };
+    return { fav: g.fav.filter(keep), other: g.other.filter(keep) };
+  }
+  function rowCodes(base, g) { var r = rowGroups(base, g); return r.fav.concat(r.other); }
+  // PHP is the "home" currency. When the base changes away from PHP, PHP goes to the top of the favorites;
+  // when the base is PHP again, PHP goes back to the top of the others (so a round trip leaves the lists as they were).
+  // This happens once, at the moment the base changes, so the reader can still drag PHP somewhere else afterwards.
+  function homeGroups(g, base) {
+    var keep = function (c) { return c !== HOME; };
+    var fav = g.fav.filter(keep), other = g.other.filter(keep);
+    if (base === HOME) { other.unshift(HOME); } else { fav.unshift(HOME); }
+    return { fav: fav, other: other };
+  }
+  // The untouched order for a base: the defaults, with PHP placed as above.
+  function defaultGroupsFor(base) { return homeGroups(defaultGroups(), base); }
+  // Saved lists are trusted only if, together, they hold each of the 25 currencies exactly once (the favorites may be empty).
+  function sanitizeGroups(o) {
+    var ok = !!o && Array.isArray(o.fav) && Array.isArray(o.other) && o.fav.length + o.other.length === ORDER.length;
+    var seen = {};
+    if (ok) {
+      o.fav.concat(o.other).forEach(function (c) {
+        if (typeof c !== 'string' || !CURRENCIES.hasOwnProperty(c) || seen[c]) { ok = false; }
+        seen[c] = true;
+      });
+    }
+    return ok ? copyGroups(o) : defaultGroups();
+  }
+  // Put `code` into list `group` ('fav' or 'other'), before `target` or after it. With no target (an empty list) it goes at the end.
+  function reorder(g, code, target, after, group) {
+    if (code === target) { return copyGroups(g); }
+    var next = { fav: g.fav.filter(function (c) { return c !== code; }), other: g.other.filter(function (c) { return c !== code; }) };
+    var list = next[group], i = target ? list.indexOf(target) : -1;
+    if (i < 0) { list.push(code); } else { list.splice(after ? i + 1 : i, 0, code); }
+    return next;
+  }
+  // Add to the end of the favorites, or take out of them to the top of the others: one tap instead of a long drag (F-08).
+  function toggleFav(g, code) {
+    return g.fav.indexOf(code) >= 0 ? reorder(g, code, g.other[0] || null, false, 'other') : reorder(g, code, null, false, 'fav');
+  }
+  // One step up or down among the shown rows; across the line between the lists, down goes to the top of the others and
+  // up to the end of the favorites. null when there is nowhere to go.
+  function stepGroups(g, base, code, down) {
+    var shown = rowGroups(base, g), grp = shown.fav.indexOf(code) >= 0 ? 'fav' : 'other';
+    var list = shown.fav.concat(shown.other), j = list.indexOf(code) + (down ? 1 : -1);
+    if (j >= 0 && j < list.length) {
+      var tgt = list[j], tgrp = shown.fav.indexOf(tgt) >= 0 ? 'fav' : 'other';
+      return tgrp === grp ? reorder(g, code, tgt, down, grp) : reorder(g, code, tgt, !down, tgrp);
+    }
+    if (j < 0 && grp === 'other' && !shown.fav.length) { return reorder(g, code, null, false, 'fav'); }
+    if (j >= list.length && grp === 'fav' && !shown.other.length) { return reorder(g, code, null, false, 'other'); }
+    return null;
+  }
+  // The first currency for a first visit, from the browser's language and region (F-14). PH and anything unknown: PHP.
+  function localeBase(list) {
+    var tag = list && list[0] ? String(list[0]) : '', parts = tag.split(/[-_]/), region = null;
+    for (var i = 1; i < parts.length; i++) { if (/^[A-Za-z]{2}$/.test(parts[i])) { region = parts[i].toUpperCase(); break; } }
+    if (region) { return REGION_BASE[region] || HOME; }
+    return LANG_BASE[parts[0].toLowerCase()] || HOME;
+  }
+
+  /* ==========================================================================================
+     3. RATE SOURCES: one small adapter per provider, all giving { raw: {code: rate per 1 EUR}, asOf: "YYYY-MM-DD" }
+     ========================================================================================== */
+  function isoFromUnix(sec) {
+    return new Date(sec * 1000).toISOString().slice(0, 10);
+  }
+
+  function adaptFrankfurter(json) {
+    if (!Array.isArray(json)) { throw new Error('Unexpected answer'); }
+    var raw = {}, dates = {};
+    json.forEach(function (row) {
+      if (row && row.base === 'EUR' && typeof row.quote === 'string') {
+        raw[row.quote] = row.rate;
+        dates[row.quote] = row.date;
+      }
+    });
+    var asOf = null;
+    ORDER.forEach(function (code) {
+      if (code === 'EUR') { return; }
+      var dt = dates[code];
+      if (typeof dt !== 'string' || !DATE_RE.test(dt)) { throw new Error('No date for ' + code); }
+      if (asOf === null || dt < asOf) { asOf = dt; }   // the oldest date is the "as of" date
+    });
+    return { raw: raw, asOf: asOf };
+  }
+
+  function adaptExchangeApi(json) {
+    if (!json || typeof json.date !== 'string' || !DATE_RE.test(json.date) || !json.eur || typeof json.eur !== 'object') {
+      throw new Error('Unexpected answer');
+    }
+    var raw = {};
+    ORDER.forEach(function (code) { raw[code] = json.eur[code.toLowerCase()]; });
+    return { raw: raw, asOf: json.date };
+  }
+
+  function adaptErApi(json) {
+    if (!json || json.result !== 'success' || !json.rates || typeof json.rates !== 'object' || typeof json.time_last_update_unix !== 'number') {
+      throw new Error('Unexpected answer');
+    }
+    var raw = {};
+    ORDER.forEach(function (code) { raw[code] = json.rates[code]; });
+    return { raw: raw, asOf: isoFromUnix(json.time_last_update_unix) };
+  }
+
+  // Preferred in this order. Rates are always asked for per 1 EUR, so no amount or base currency is ever sent.
+  var SOURCES = [
+    { id: 'frankfurter', name: 'Frankfurter', url: 'https://frankfurter.dev', host: 'api.frankfurter.dev',
+      request: 'https://api.frankfurter.dev/v2/rates?base=EUR&quotes=' + ORDER.filter(function (c) { return c !== 'EUR'; }).join(','),
+      adapt: adaptFrankfurter },
+    { id: 'exchange-api-jsdelivr', name: 'exchange-api', url: 'https://github.com/fawazahmed0/exchange-api', host: 'cdn.jsdelivr.net',
+      request: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json',
+      adapt: adaptExchangeApi },
+    { id: 'exchange-api-pages', name: 'exchange-api', url: 'https://github.com/fawazahmed0/exchange-api', host: 'latest.currency-api.pages.dev',
+      request: 'https://latest.currency-api.pages.dev/v1/currencies/eur.json',
+      adapt: adaptExchangeApi },
+    { id: 'exchangerate-api', name: 'ExchangeRate-API', url: 'https://www.exchangerate-api.com', host: 'open.er-api.com',
+      request: 'https://open.er-api.com/v6/latest/EUR',
+      adapt: adaptErApi }
+  ];
+  function sourceById(id) {
+    for (var i = 0; i < SOURCES.length; i++) { if (SOURCES[i].id === id) { return SOURCES[i]; } }
+    return null;
+  }
+
+  // Ask one provider. Returns a record, or throws. ctrl lets fetchRates stop it once another provider has answered.
+  async function tryOne(env, src, force, ctrl) {
+    var timer = setTimeout(function () { ctrl.abort(); }, env.timeoutMs);
+    try {
+      var res = await env.fetch(src.request, {
+        signal: ctrl.signal, cache: force ? 'no-cache' : 'default', credentials: 'omit', referrerPolicy: 'no-referrer'
+      });
+      if (!res || !res.ok) { throw new Error('HTTP ' + (res && res.status)); }
+      var json = await res.json();
+      var a = src.adapt(json);
+      if (typeof a.asOf !== 'string' || !DATE_RE.test(a.asOf)) { throw new Error('No date'); }
+      var v = validateRates(a.raw);
+      return { fetchedAt: env.now(), sourceId: src.id, asOf: a.asOf, perEur: v.strings };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // All providers, in order of preference, with hedging (F-11): the next provider is asked as soon as the current one fails,
+  // or when it has not answered within hedgeMs; the first good answer wins and the others are stopped. Nobody waits longer
+  // than totalMs. Never throws: { record } on success, { record: null } when no provider answered in time.
+  function fetchRates(env, force) {
+    return new Promise(function (resolve) {
+      var attempts = [], live = [], next = 0, finished = false;
+      var totalTimer = setTimeout(function () { finish(null); }, env.totalMs);
+      function finish(record) {
+        if (finished) { return; }
+        finished = true;
+        clearTimeout(totalTimer);
+        live.forEach(function (a) { clearTimeout(a.hedge); attempts.push({ id: a.src.id, error: 'stopped' }); a.ctrl.abort(); });
+        live = [];
+        resolve({ record: record, attempts: attempts });
+      }
+      function launch() {
+        if (finished || next >= SOURCES.length) { return; }
+        var a = { src: SOURCES[next++], ctrl: new AbortController(), hedge: null };
+        live.push(a);
+        if (env.onAttempt) { env.onAttempt(a.src); }
+        a.hedge = setTimeout(launch, env.hedgeMs);
+        var p;
+        try {
+          if (typeof env.fetch !== 'function') { throw new Error('No fetch'); }
+          p = tryOne(env, a.src, force, a.ctrl);
+        } catch (e) {
+          p = Promise.reject(e);
+        }
+        p.then(function (record) {
+          clearTimeout(a.hedge);
+          live = live.filter(function (x) { return x !== a; });
+          finish(record);
+        }, function (e) {
+          clearTimeout(a.hedge);
+          live = live.filter(function (x) { return x !== a; });
+          if (finished) { return; }
+          attempts.push({ id: a.src.id, error: String(e && e.message ? e.message : e) });
+          if (next < SOURCES.length) { launch(); }          // a failure moves on at once, even if an earlier one is still waiting
+          else if (!live.length) { finish(null); }
+        });
+      }
+      launch();
+    });
+  }
+
+  /* ==========================================================================================
+     4. SAVED RATES AND SAVED FORM (everything on this device; every access can fail)
+     ========================================================================================== */
+  function makeStorage(getStore) {
+    var ok = true;
+    function guard(fn, fallback) { try { return fn(); } catch (e) { ok = false; return fallback; } }
+    return {
+      get: function (k) { return guard(function () { return getStore().getItem(k); }, null); },
+      set: function (k, v) { return guard(function () { getStore().setItem(k, v); return true; }, false); },
+      remove: function (k) { return guard(function () { getStore().removeItem(k); return true; }, false); },
+      ok: function () { return ok; }
+    };
+  }
+
+  // Saved text -> a checked record, or null. Anything odd (damaged, edited by hand, old shape) is ignored.
+  function readRecord(text) {
+    if (!text) { return null; }
+    try {
+      var o = JSON.parse(text);
+      if (!o || typeof o.fetchedAt !== 'number' || !isFinite(o.fetchedAt)) { return null; }
+      if (typeof o.asOf !== 'string' || !DATE_RE.test(o.asOf) || !sourceById(o.sourceId) || !o.perEur) { return null; }
+      var v = validateRates(o.perEur);
+      return { fetchedAt: o.fetchedAt, sourceId: o.sourceId, asOf: o.asOf, perEur: v.strings };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // null when the rates are fine, "old" when the date is more than 5 days back, "offline" when the network is down and the copy is over a day old.
+  function staleReason(rec, origin, now) {
+    var days = Math.floor((now - Date.parse(rec.asOf + 'T00:00:00Z')) / DAY);
+    if (days > OUTDATED_DAYS) { return 'old'; }
+    if (origin === 'saved-after-failure' && now - rec.fetchedAt > OFFLINE_MS) { return 'offline'; }
+    return null;
+  }
+
+  // Holds the current rates and decides when to ask the network.
+  // env: { fetch, now, storage, timeoutMs, hedgeMs, totalMs, slowMs, onChange }
+  // s.note is a message key ('justUpdated' or 'usingSaved'); s.slow turns true when loading takes longer than usual.
+  function createRatesStore(env) {
+    var s = { status: 'idle', record: null, origin: 'none', slow: false, attempts: [], note: '' };
+    var lastNetwork = -Infinity, busy = false;
+    function emit() { if (env.onChange) { env.onChange(s); } }
+    function persist(rec) {
+      env.storage.set(KEY_RATES, JSON.stringify({ fetchedAt: rec.fetchedAt, sourceId: rec.sourceId, asOf: rec.asOf, perEur: rec.perEur }));
+    }
+    async function load(force) {
+      if (busy) { return 'busy'; }
+      var now = env.now();
+      var saved = readRecord(env.storage.get(KEY_RATES));
+      if (force && now - lastNetwork < REFRESH_GAP_MS) { s.note = 'justUpdated'; emit(); return 'throttled'; }
+      if (!force && saved) {
+        var age = now - saved.fetchedAt;
+        if (age >= 0 && age < TTL_MS) { s.record = saved; s.origin = 'saved'; s.status = 'ready'; s.note = ''; emit(); return 'saved'; }
+      }
+      busy = true; lastNetwork = now;
+      s.status = 'loading'; s.note = ''; s.slow = false;
+      if (!s.record && saved) { s.record = saved; s.origin = 'saved'; }
+      var slowTimer = setTimeout(function () { if (busy) { s.slow = true; emit(); } }, env.slowMs || SLOW_MS);
+      emit();
+      var res = await fetchRates({ fetch: env.fetch, now: env.now, timeoutMs: env.timeoutMs,
+        hedgeMs: env.hedgeMs || HEDGE_MS, totalMs: env.totalMs || TOTAL_MS }, force);
+      clearTimeout(slowTimer);
+      busy = false; s.slow = false; s.attempts = res.attempts;
+      if (res.record) {
+        s.record = res.record; s.origin = 'network'; s.status = 'ready'; s.note = '';
+        persist(res.record);
+      } else if (s.record || saved) {
+        s.record = s.record || saved; s.origin = 'saved-after-failure'; s.status = 'ready';
+        s.note = 'usingSaved';
+      } else {
+        s.record = null; s.status = 'failed';
+      }
+      emit();
+      return res.record ? 'network' : 'failed';
+    }
+    return { state: s, load: load };
+  }
+
+  /* ==========================================================================================
+     5. STATE
+     ========================================================================================== */
+  var storage = makeStorage(function () { return window.localStorage; });
+  storage.set('pesobryde-probe', '1'); storage.remove('pesobryde-probe');   // finds out early if this browser refuses storage
+  var OFFLINE_META = document.querySelector('meta[name="pesobryde-offline"]');   // optional: only a host that serves its own service worker adds it
+  var STANDALONE = !!document.querySelector('meta[name="pesobryde-standalone"]');   // the page's own <head> is present, so it may set the page language and title
+  lang = pickLang([storage.get(KEY_LANG)].concat(navLangs()));
+  NUM = NUMBERS[lang];
+  var firstBase = localeBase(navLangs());
+
+  // The starting amount for a base: 1,000 in most currencies, more where 1,000 is small change (yen, won, rupiah, dong).
+  function defaultAmount(code) {
+    var c = CURRENCIES[code];
+    return formatMinor(B(c.start || 1000) * pow10(c.digits), c.digits, NUM);
+  }
+  var state = { base: firstBase, amount: defaultAmount(firstBase), groups: defaultGroupsFor(firstBase), errorShown: false, find: '' };
+
+  function restoreForm() {
+    try {
+      var o = JSON.parse(storage.get(KEY_FORM) || 'null');
+      if (!o) { return; }
+      if (typeof o.base === 'string' && CURRENCIES.hasOwnProperty(o.base)) { state.base = o.base; }
+      if (typeof o.amount === 'string' && o.amount.length <= 40) {
+        var amt = o.amount;
+        // Saved before r12, when every currency showed 2 decimals: "10,000.00" yen becomes "10,000".
+        if (!o.v && CURRENCIES[state.base].digits === 0) { amt = amt.replace(/\.00$/, ''); }
+        // Typed in a language that writes numbers the other way round: rewrite it for this one.
+        var from = o.dec === ',' ? NUMBERS.id : EN_NUM;
+        if (from.decimal !== NUM.decimal) {
+          var p = parseAmount(amt, state.base, from);
+          if (p.ok) { amt = formatMinor(p.minor, CURRENCIES[state.base].digits, NUM); }
+        }
+        state.amount = amt;
+      } else {
+        state.amount = defaultAmount(state.base);
+      }
+      state.groups = (o.fav || o.other) ? sanitizeGroups(o) : defaultGroupsFor(state.base);
+    } catch (e) { /* ignore a damaged copy */ }
+  }
+  function persistForm() {
+    var plain = state.base === firstBase && state.amount === defaultAmount(firstBase) && sameGroups(state.groups, defaultGroupsFor(firstBase));
+    if (plain) { storage.remove(KEY_FORM); return; }
+    var o = { v: 2, base: state.base, amount: state.amount, dec: NUM.decimal };
+    if (!sameGroups(state.groups, defaultGroupsFor(state.base))) { o.fav = state.groups.fav; o.other = state.groups.other; }
+    storage.set(KEY_FORM, JSON.stringify(o));
+  }
+  function snapshot() { return { base: state.base, amount: state.amount, groups: copyGroups(state.groups) }; }
+
+  /* ==========================================================================================
+     6. SCREEN (text always goes in with textContent, never innerHTML)
+     ========================================================================================== */
+  function $(id) { return document.getElementById(id); }
+  var elAmount = $('pb-amount'), elBase = $('pb-base'), elHelp = $('pb-amount-help'), elClear = $('pb-clear');
+  var elAmountError = $('pb-amount-error'), elAmountErrorText = elAmountError.querySelector('span');
+  var elStatus = $('pb-status'), elStatusIcon = $('pb-status-icon'), elStatusText = $('pb-status-text');
+  var elRefresh = $('pb-refresh'), elRefreshText = $('pb-refresh-text');
+  var elHint = $('pb-hint'), elHintText = $('pb-hint-text'), elAlert = $('pb-alert'), elAlertText = $('pb-alert-text');
+  var elAnswer = $('pb-answer'), elSummary = $('pb-summary'), elRows = $('pb-rows'), elShare = $('pb-share');
+  var elFind = $('pb-find'), elResetOrder = $('pb-reset-order'), elLang = $('pb-lang');
+  var elToast = $('pb-toast'), elToastText = $('pb-toast-text'), elToastUndo = $('pb-toast-undo'), elToastClose = $('pb-toast-close');
+  var elLive = $('pb-live'), elStorageNote = $('pb-storage-note');
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+  function link(text, href) {
+    var a = el('a', '', text);
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    return a;
+  }
+  function sourceLink(src) { return link(src.name, src.url); }
+  function text(s) { return document.createTextNode(s); }
+  function frag() { var f = document.createDocumentFragment(); for (var i = 0; i < arguments.length; i++) { f.appendChild(arguments[i]); } return f; }
+  // A message with links or other elements in it: "Rates come from {a}, …" with {a} a link.
+  function tNodes(key, parts) {
+    var f = document.createDocumentFragment(), bits = t(key).split(/(\{\w+\})/);
+    bits.forEach(function (b) {
+      var m = /^\{(\w+)\}$/.exec(b);
+      if (m && Object.prototype.hasOwnProperty.call(parts, m[1])) {
+        var v = parts[m[1]];
+        f.appendChild(typeof v === 'string' ? text(v) : v);
+      } else if (b) {
+        f.appendChild(text(b));
+      }
+    });
+    return f;
+  }
+
+  // Currency names in the current language, from the browser; English when it has none.
+  var nameCache = {}, displayNames = {};
+  function currencyName(code) {
+    if (lang === 'en') { return CURRENCIES[code].name; }
+    var key = lang + ':' + code;
+    if (!nameCache.hasOwnProperty(key)) {
+      var n = null;
+      try {
+        if (!displayNames[lang] && window.Intl && Intl.DisplayNames) { displayNames[lang] = new Intl.DisplayNames([LOCALE[lang]], { type: 'currency' }); }
+        if (displayNames[lang]) { n = displayNames[lang].of(code); }
+      } catch (e) { n = null; }
+      nameCache[key] = n && n !== code ? n : CURRENCIES[code].name;
+    }
+    return nameCache[key];
+  }
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // "2026-12-19" -> "19 Dec 2026", "2026年12月19日", "19 ธ.ค. 2569", "19 Des 2026", "19 thg 12, 2026"
+  function formatDate(iso) {
+    var p = iso.split('-');
+    var en = parseInt(p[2], 10) + ' ' + MONTHS[parseInt(p[1], 10) - 1] + ' ' + p[0];
+    if (lang === 'en') { return en; }
+    try {
+      return new Intl.DateTimeFormat(LOCALE[lang], { year: 'numeric', month: lang === 'ja' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' })
+        .format(new Date(iso + 'T00:00:00Z'));
+    } catch (e) { return en; }
+  }
+  // When the rates were last checked, in the reader's own time: "2:05 PM" today, with the date if it was another day (F-23).
+  function formatChecked(ms) {
+    var d = new Date(ms), sameDay = d.toDateString() === new Date().toDateString();
+    try {
+      return new Intl.DateTimeFormat(LOCALE[lang], sameDay ? { hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
+    } catch (e) {
+      return (sameDay ? '' : formatDate(d.toISOString().slice(0, 10)) + ' ') + d.toTimeString().slice(0, 5);
+    }
+  }
+
+  // "₱1,000.00 (PHP)", "¥1,500 (JPY)", "500,000 ₫ (VND)", "1,234.500 (KWD)"
+  function amountLabel(minor, code, conv) {
+    var c = CURRENCIES[code], num = formatMinor(minor, c.digits, conv || NUM);
+    if (!c.symbol) { return num + ' (' + code + ')'; }
+    return (c.after ? num + '\u00A0' + c.symbol : c.symbol + num) + ' (' + code + ')';
+  }
+  function rateText(from, to, f) {
+    var r = formatRate(f, NUM);
+    return group(r.per.toString(), NUM.group) + ' ' + from + ' = ' + r.text + ' ' + to;
+  }
+  // The amount error in words: what is wrong, and what to type instead.
+  function amountMessage(p, code) {
+    var dg = CURRENCIES[code].digits, G = NUM.group, D = NUM.decimal;
+    var ex1 = '1200', ex2 = dg === 0 ? '1' + G + '200' : '1200' + D + '50';
+    switch (p.err) {
+      case 'char': return t('errChar', { ch: p.ch, ex1: ex1, ex2: ex2 });
+      case 'foreign': return t('errForeign', { sym: p.sym });
+      case 'group': return t('errGroup', { ex: '1' + G + '200' + (dg ? D + '50' : '') });
+      case 'tooMany': return t('errTooMany', { sep: t(p.sep === '.' ? 'sepDot' : 'sepComma'), guess: p.guess });
+      case 'decimals': return t('errDecimals', { n: dg, code: code });
+      case 'whole': return t('errWhole', { code: code });
+      case 'positive': return t('errPositive');
+      case 'big': return t('errBig');
+      default: return t('errFormat', { ex1: ex1, ex2: ex2 });
+    }
+  }
+
+  var parsedFor = null, parsedRates = null;   // the fractions for the current record, worked out once per record
+  function currentRates() {
+    var rec = store.state.record;
+    if (!rec) { return null; }
+    if (parsedFor !== rec) { parsedRates = validateRates(rec.perEur).rates; parsedFor = rec; }
+    return parsedRates;
+  }
+
+  function announce(msg) {
+    elLive.textContent = '';
+    window.setTimeout(function () { elLive.textContent = msg; }, 50);
+  }
+
+  function renderField() {
+    var d = CURRENCIES[state.base].digits;
+    elHelp.textContent = d === 0 ? t('helpWhole', { code: state.base }) : t('helpDecimals', { n: d });
+    elAmount.placeholder = defaultAmount(state.base);
+    var parsed = parseAmount(state.amount, state.base, NUM);
+    var showError = !parsed.ok && !parsed.blank && state.errorShown;
+    elAmount.setAttribute('aria-invalid', showError ? 'true' : 'false');
+    elAmountError.hidden = !showError;
+    elAmountErrorText.textContent = showError ? amountMessage(parsed, state.base) : '';
+    elClear.hidden = elAmount.value === '';
+  }
+
+  function setStatus(kind, icon, mainNode, noteNode, button) {
+    elStatus.setAttribute('data-kind', kind);
+    elStatusIcon.setAttribute('href', '#pb-i-' + icon);
+    elStatusText.textContent = '';
+    var m = el('p', 'pb-status-main');
+    m.appendChild(mainNode);
+    elStatusText.appendChild(m);
+    if (noteNode) { var n = el('p', 'pb-small'); n.appendChild(noteNode); elStatusText.appendChild(n); }
+    elRefreshText.textContent = button.text;
+    elRefresh.setAttribute('aria-disabled', button.disabled ? 'true' : 'false');
+  }
+
+  // Progress is said in plain words, never by provider name (F-11).
+  function renderStatus() {
+    var s = store.state, rec = s.record;
+    if (rec) {
+      var src = sourceById(rec.sourceId), when = formatDate(rec.asOf);
+      var stale = staleReason(rec, s.origin, Date.now());
+      if (s.status === 'loading') {
+        setStatus('info', 'clock', text(t(s.slow ? 'statusSlow' : 'statusLoadingNew')),
+          tNodes('statusForNow', { source: sourceLink(src), date: when }), { text: t('refresh'), disabled: true });
+        return;
+      }
+      var note = s.note ? t(s.note === 'justUpdated' ? 'noteJustUpdated' : 'noteUsingSaved') : '';
+      if (stale) {
+        setStatus('warn', 'alert-triangle', text(t(stale === 'offline' ? 'statusOffline' : 'statusOld', { date: when })),
+          frag(text(note ? note + ' ' : ''), tNodes('statusSource', { source: sourceLink(src) })), { text: t('refresh'), disabled: false });
+      } else {
+        setStatus('ok', 'circle-check', tNodes('statusOk', { source: sourceLink(src), date: when, time: formatChecked(rec.fetchedAt) }),
+          note ? text(note) : null, { text: t('refresh'), disabled: false });
+      }
+      return;
+    }
+    if (s.status === 'failed') {
+      setStatus('error', 'alert-circle', text(t('statusFailed')), null, { text: t('tryAgain'), disabled: false });
+    } else {
+      setStatus('info', 'clock', text(t(s.slow ? 'statusSlow' : 'statusLoadingFirst')), null, { text: t('refresh'), disabled: true });
+    }
+  }
+
+  // A small flag from the sprite (decorative: the code next to it is the real label)
+  function flagSvg(code) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'pb-flag'); svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#pb-f-' + code);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  // One table row: currency | description | amount | rate | reverse rate. The same five cells for every currency.
+  // Every element says its table role, so the phone layout keeps its meaning for screen readers (F-18).
+  function buildRow(base, code, minor, rates) {
+    var cur = CURRENCIES[code];
+    var tr = el('tr');
+    tr.setAttribute('role', 'row');
+    var th = el('th', 'pb-cur', code);
+    th.scope = 'row'; th.setAttribute('role', 'rowheader');
+    th.insertBefore(flagSvg(code), th.firstChild);
+    tr.appendChild(th);
+    [['pb-name', currencyName(code)], ['pb-amt', formatMinor(minor, cur.digits, NUM)],
+     ['pb-rate', rateText(base, code, crossRate(rates, base, code))], ['pb-rev', rateText(code, base, crossRate(rates, code, base))]]
+      .forEach(function (c) { var td = el('td', c[0], c[1]); td.setAttribute('role', 'cell'); tr.appendChild(td); });
+    return tr;
+  }
+
+  // The handle at the start of each row: a real button. Tap or click it for the row menu, drag it, or use the arrow keys.
+  function buildGrip(code) {
+    var td = el('td', 'pb-grip-cell');
+    td.setAttribute('role', 'cell');
+    var b = el('button', 'pb-grip');
+    b.type = 'button'; b.title = t('gripTitle');
+    b.setAttribute('aria-label', t('gripLabel', { name: currencyName(code) }));
+    b.setAttribute('aria-describedby', 'pb-reorder-help');
+    b.setAttribute('aria-expanded', menuFor === code ? 'true' : 'false');
+    if (menuFor === code) { b.setAttribute('aria-controls', 'pb-menu'); }
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'pb-ico'); svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#pb-i-grip-vertical');
+    svg.appendChild(use); b.appendChild(svg); td.appendChild(b);
+    return td;
+  }
+
+  // The row menu, as a row of its own under the currency: move up, move down, add to or remove from Favorites (F-08).
+  function buildMenu(code, grp) {
+    var tr = el('tr', 'pb-menu-row');
+    tr.id = 'pb-menu'; tr.setAttribute('role', 'row'); tr.setAttribute('data-for', code);
+    var td = el('td');
+    td.colSpan = 6; td.setAttribute('role', 'cell');
+    var box = el('div', 'pb-menu');
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', t('menuLabel', { name: currencyName(code) }));
+    function btn(action, label, enabled) {
+      var b = el('button', 'pb-button', label);
+      b.type = 'button'; b.setAttribute('data-action', action);
+      if (!enabled) { b.setAttribute('aria-disabled', 'true'); }
+      box.appendChild(b);
+    }
+    btn('up', t('moveUp'), !!stepGroups(state.groups, shownBase, code, false));
+    btn('down', t('moveDown'), !!stepGroups(state.groups, shownBase, code, true));
+    btn('fav', t(grp === 'fav' ? 'removeFav' : 'addFav'), true);
+    btn('close', t('close'), true);
+    td.appendChild(box); tr.appendChild(td);
+    return tr;
+  }
+
+  function showHint(msg) {
+    elHintText.textContent = msg; elHint.hidden = false; elAlert.hidden = true; elAnswer.hidden = true;
+  }
+
+  // Search text for the Find box: no accents, no case, so "dong" finds "Đồng" (F-20).
+  function findKey(s) {
+    s = String(s || '');
+    if (s.normalize) { s = s.normalize('NFKD'); }
+    return s.replace(/[\u0300-\u036f]/g, '').replace(/[\u0111\u0110]/g, 'd').toLowerCase().trim();
+  }
+  function matchesFind(code, q) {
+    if (!q) { return true; }
+    var c = CURRENCIES[code];
+    return [code, c.name, currencyName(code), c.symbol].some(function (x) { return x && findKey(x).indexOf(q) >= 0; });
+  }
+
+  var lastGood = null;    // { minor, base } of the last amount whose results were shown
+  var shownBase = null;   // the base of the rows on screen
+  var menuFor = null;     // the currency whose row menu is open
+  var matchCount = 0;
+
+  function renderResults() {
+    var parsed = parseAmount(state.amount, state.base, NUM);
+    var rates = currentRates();
+    if (!rates) {
+      lastGood = null;
+      showHint(store.state.status === 'failed' ? t('hintNoRates') : t('hintLoading'));
+      return;
+    }
+    var use, msg = '', isError = false;
+    if (parsed.ok) {
+      use = lastGood = { minor: parsed.minor, base: state.base };
+    } else {
+      isError = !parsed.blank && state.errorShown;
+      msg = parsed.blank ? t('hintType') : (isError ? t('fixAmount', { msg: amountMessage(parsed, state.base) }) : t('hintFinish'));
+      if (!lastGood) {
+        if (isError) { elAlertText.textContent = msg; elHint.hidden = true; elAlert.hidden = false; elAnswer.hidden = true; }
+        else { showHint(msg); }
+        return;
+      }
+      use = lastGood;   // keep the last results on screen, dimmed, while the amount is being edited (F-19)
+    }
+    var stale = !parsed.ok;
+    elAnswer.setAttribute('data-stale', stale ? 'true' : 'false');
+    elAnswer.setAttribute('data-error', isError ? 'true' : 'false');
+    elSummary.textContent = stale ? msg + ' ' + t('staleFor', { amount: amountLabel(use.minor, use.base) })
+                                  : t('summary', { amount: amountLabel(use.minor, use.base) });
+    elShare.setAttribute('aria-disabled', stale ? 'true' : 'false');
+    elResetOrder.hidden = sameGroups(state.groups, defaultGroupsFor(state.base));
+    shownBase = use.base;
+
+    // Rebuilding the rows must not lose the keyboard's place.
+    var act = document.activeElement, keep = null;
+    if (act && elRows.contains(act)) {
+      var ar = act.closest('tr');
+      keep = { code: ar ? (ar.getAttribute('data-code') || ar.getAttribute('data-for')) : null, action: act.getAttribute('data-action') || 'grip' };
+    }
+    var shown = rowGroups(use.base, state.groups), q = findKey(state.find);
+    if (menuFor && (menuFor === use.base || !matchesFind(menuFor, q))) { menuFor = null; }
+    elRows.textContent = '';
+    matchCount = 0;
+    ['fav', 'other'].forEach(function (grp) {
+      var codes = shown[grp].filter(function (c) { return matchesFind(c, q); });
+      if (q && !codes.length) { return; }
+      var head = el('tr', 'pb-group-row'), th = el('th', '', t(grp === 'fav' ? 'groupFav' : 'groupOther'));
+      head.setAttribute('data-group', grp); head.setAttribute('role', 'row');
+      th.colSpan = 6; th.scope = 'rowgroup'; th.setAttribute('role', 'rowheader');
+      head.appendChild(th); elRows.appendChild(head);
+      if (!shown[grp].length) {
+        var empty = el('tr', 'pb-empty'), td = el('td', '', t('emptyGroup'));
+        empty.setAttribute('data-group', grp); empty.setAttribute('role', 'row'); td.colSpan = 6; td.setAttribute('role', 'cell');
+        empty.appendChild(td); elRows.appendChild(empty);
+      }
+      codes.forEach(function (code) {
+        var tr = buildRow(use.base, code, convert(use.minor, use.base, code, rates), rates);
+        tr.setAttribute('data-code', code); tr.setAttribute('data-group', grp);
+        tr.insertBefore(buildGrip(code), tr.firstChild);
+        elRows.appendChild(tr);
+        if (menuFor === code) { elRows.appendChild(buildMenu(code, grp)); }
+      });
+      matchCount += codes.length;
+    });
+    if (q && !matchCount) {
+      var none = el('tr', 'pb-empty'), ntd = el('td', '', t('findNone', { q: state.find.trim() }));
+      none.setAttribute('role', 'row'); ntd.colSpan = 6; ntd.setAttribute('role', 'cell');
+      none.appendChild(ntd); elRows.appendChild(none);
+    }
+    elHint.hidden = true; elAlert.hidden = true; elAnswer.hidden = false;
+    if (keep && keep.code) {
+      var target = keep.action === 'grip' ? elRows.querySelector('tr[data-code="' + keep.code + '"] .pb-grip')
+                                          : elRows.querySelector('tr[data-for="' + keep.code + '"] [data-action="' + keep.action + '"]');
+      if (!target) { target = elRows.querySelector('tr[data-code="' + keep.code + '"] .pb-grip'); }
+      if (target && !(drag && drag.moved)) { target.focus(); }
+    }
+  }
+
+  function renderAll() {
+    renderField();
+    renderResults();
+    elStorageNote.hidden = storage.ok();
+    $('pb-foot-saved').hidden = !storage.ok();
+  }
+
+  // One line for screen readers, a moment after typing stops.
+  function announceResult() {
+    var parsed = parseAmount(state.amount, state.base, NUM);
+    if (parsed.blank) { return; }
+    if (!parsed.ok) { announce(amountMessage(parsed, state.base)); return; }
+    if (!currentRates()) { return; }
+    announce(t('showing', { n: rowCodes(state.base, state.groups).length, amount: amountLabel(parsed.minor, state.base) }));
+  }
+
+  var settleTimer = null;
+  function settleSoon() {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(function () { state.errorShown = true; renderAll(); announceResult(); }, 700);
+  }
+
+  // Show a valid amount in its tidy form (1200 becomes 1,200.00; ５００００ becomes 50,000).
+  function tidyAmount() {
+    var parsed = parseAmount(state.amount, state.base, NUM);
+    if (parsed.ok) { state.amount = formatMinor(parsed.minor, CURRENCIES[state.base].digits, NUM); elAmount.value = state.amount; }
+  }
+
+  function fillBaseList() {
+    elBase.textContent = '';
+    ORDER.forEach(function (code) {
+      var o = el('option', '', code + ' \u2013 ' + currencyName(code));
+      o.value = code;
+      elBase.appendChild(o);
+    });
+    elBase.value = state.base;
+  }
+  function fillLangList() {
+    LANGS.forEach(function (code) {
+      var o = el('option', '', LANG_NAMES[code]);
+      o.value = code; o.lang = code;
+      elLang.appendChild(o);
+    });
+    elLang.value = lang;
+  }
+
+  // Every fixed text on the page, in the current language (F-03).
+  function applyStaticText() {
+    Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
+    Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n-attr]'), function (n) {
+      n.getAttribute('data-i18n-attr').split(';').forEach(function (pair) { var kv = pair.split(':'); n.setAttribute(kv[0], t(kv[1])); });
+    });
+    var fs = $('pb-foot-sources');
+    fs.textContent = '';
+    fs.appendChild(tNodes('footSources', { a: sourceLink(SOURCES[0]), b: sourceLink(SOURCES[1]), c: sourceLink(SOURCES[3]) }));
+    var fc = $('pb-foot-credit');
+    fc.textContent = '';
+    fc.appendChild(tNodes('footCredit', { author: link(AUTHOR.name, AUTHOR.url) }));
+    APP.setAttribute('lang', lang);
+    $('pb-selftest').setAttribute('lang', 'en');
+    if (STANDALONE) { document.documentElement.lang = lang; document.title = t('docTitle'); }
+  }
+
+  /* ==========================================================================================
+     7. EVENTS
+     ========================================================================================== */
+  var store = createRatesStore({
+    fetch: typeof window.fetch === 'function' ? window.fetch.bind(window) : null,
+    now: function () { return Date.now(); },
+    storage: storage,
+    timeoutMs: TIMEOUT_MS,
+    onChange: function () { renderStatus(); renderResults(); }
+  });
+
+  // The amount field. It selects its whole text on the first tap, so typing replaces the starting amount (F-04).
+  // While a Japanese IME is still composing, nothing is checked; the check runs when the text is confirmed (F-12).
+  var composing = false, selectOnFocus = true, holdSelection = false;
+  function onAmountInput() {
+    state.amount = elAmount.value; state.errorShown = false; selectOnFocus = false;
+    persistForm(); renderAll(); settleSoon();
+  }
+  elAmount.addEventListener('compositionstart', function () { composing = true; window.clearTimeout(settleTimer); });
+  elAmount.addEventListener('compositionend', function () { composing = false; onAmountInput(); });
+  elAmount.addEventListener('input', function (e) {
+    if (composing || e.isComposing) { state.amount = elAmount.value; elClear.hidden = elAmount.value === ''; return; }
+    onAmountInput();
+  });
+  elAmount.addEventListener('focus', function () {
+    if (!selectOnFocus || elAmount.value === '') { return; }
+    selectOnFocus = false; holdSelection = true;
+    window.setTimeout(function () {
+      if (document.activeElement === elAmount) {
+        try { elAmount.setSelectionRange(0, elAmount.value.length); } catch (x) { elAmount.select(); }
+      }
+    }, 0);
+    window.setTimeout(function () { holdSelection = false; }, 600);
+  });
+  // A mouse or finger lifting after that first tap would otherwise put the cursor where it landed and undo the selection.
+  elAmount.addEventListener('mouseup', function (e) { if (holdSelection) { holdSelection = false; e.preventDefault(); } });
+  elAmount.addEventListener('blur', function () {
+    window.clearTimeout(settleTimer);
+    composing = false;
+    state.errorShown = true; tidyAmount(); persistForm(); renderAll();
+  });
+  elClear.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the focus in the field
+  elClear.addEventListener('click', function () {
+    window.clearTimeout(settleTimer);
+    state.amount = ''; elAmount.value = ''; state.errorShown = false; selectOnFocus = false;
+    persistForm(); renderAll(); elAmount.focus();
+  });
+  elBase.addEventListener('change', function () {
+    state.base = elBase.value;
+    state.groups = homeGroups(state.groups, state.base);
+    menuFor = null;
+    state.errorShown = true; tidyAmount(); persistForm(); renderAll(); announceResult();
+  });
+  elRefresh.addEventListener('click', function () {
+    if (elRefresh.getAttribute('aria-disabled') === 'true') { return; }
+    store.load(true).then(function (r) {
+      if (r === 'throttled') { renderStatus(); window.setTimeout(function () { store.state.note = ''; renderStatus(); }, 4000); }
+    });
+  });
+
+  // Language (F-03): the amount is rewritten for the new language's separators, and the choice is remembered.
+  function setLang(next) {
+    if (LANGS.indexOf(next) < 0 || next === lang) { return; }
+    var p = parseAmount(state.amount, state.base, NUM);
+    lang = next; NUM = NUMBERS[lang];
+    if (p.ok) { state.amount = formatMinor(p.minor, CURRENCIES[state.base].digits, NUM); elAmount.value = state.amount; }
+    storage.set(KEY_LANG, lang);
+    elLang.value = lang;
+    applyStaticText(); fillBaseList(); renderStatus(); persistForm(); renderAll();
+  }
+  elLang.addEventListener('change', function () { setLang(elLang.value); });
+
+  // The toast: one message at a time, with Undo when there is something to undo. It stays while the keyboard is on it.
+  var toastTimer = null, undoFn = null;
+  function showToast(msg, undo) {
+    elToastText.textContent = msg;
+    undoFn = undo || null;
+    elToastUndo.hidden = !undo;
+    elToast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(hideToastSoon, 10000);
+  }
+  function hideToastSoon() {
+    if (elToast.contains(document.activeElement)) { toastTimer = window.setTimeout(hideToastSoon, 2000); return; }
+    hideToast();
+  }
+  function hideToast() { window.clearTimeout(toastTimer); elToast.hidden = true; undoFn = null; }
+  elToastUndo.addEventListener('click', function () {
+    var f = undoFn;
+    hideToast();
+    if (f) { f(); announce(t('undone')); }
+    elAmount.focus();
+  });
+  elToastClose.addEventListener('click', function () { hideToast(); elAmount.focus(); });
+
+  function restore(s) {
+    window.clearTimeout(settleTimer);
+    state.base = s.base; state.amount = s.amount; state.groups = copyGroups(s.groups); state.errorShown = true; menuFor = null;
+    elBase.value = s.base; elAmount.value = s.amount;
+    persistForm(); renderAll();
+  }
+
+  // Start over (F-05): back to the first amount and currency, but the reader's currency order stays. Undo for 10 seconds.
+  function startOver() {
+    var prev = snapshot();
+    window.clearTimeout(settleTimer);
+    state.base = firstBase; state.amount = defaultAmount(firstBase); state.errorShown = false; menuFor = null;
+    if (prev.base !== firstBase) { state.groups = homeGroups(state.groups, firstBase); }
+    elBase.value = state.base; elAmount.value = state.amount;
+    persistForm(); renderAll();
+    selectOnFocus = true; elAmount.focus();
+    var label = amountLabel(parseAmount(state.amount, state.base, NUM).minor, state.base);
+    showToast(t('startedOver', { amount: label }), function () { restore(prev); });
+    announce(t('startedOverSr', { amount: label }));
+  }
+  $('pb-reset').addEventListener('click', startOver);
+  elResetOrder.addEventListener('click', function () {
+    var prev = snapshot();
+    state.groups = defaultGroupsFor(state.base); menuFor = null;
+    persistForm(); renderAll();
+    showToast(t('orderReset'), function () { restore(prev); });
+    announce(t('orderReset'));
+    elToastUndo.focus();
+  });
+
+  // Share (F-09): the amount, the favorites, the rate source and date, and the caveat, as plain text for a chat.
+  function shareText(minor, base, groups, rates, sourceName, asOf, url) {
+    var shown = rowGroups(base, groups), list = shown.fav.length ? shown.fav : shown.other.slice(0, 5);
+    var lines = [t('shareIntro', { amount: amountLabel(minor, base) })];
+    list.forEach(function (code) { lines.push('\u2248 ' + amountLabel(convert(minor, base, code, rates), code)); });
+    lines.push(t('shareFooter', { source: sourceName, date: formatDate(asOf) }));
+    if (url) { lines.push(url); }
+    return lines.join('\n');
+  }
+  function copyText(txt) {
+    function done(ok) { var m = t(ok ? 'copied' : 'copyFailed'); showToast(m); announce(m); }
+    function fallback() {
+      var ta = el('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      APP.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      APP.removeChild(ta); elShare.focus();
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  elShare.addEventListener('click', function () {
+    if (elShare.getAttribute('aria-disabled') === 'true') { return; }
+    var parsed = parseAmount(state.amount, state.base, NUM), rates = currentRates(), rec = store.state.record;
+    if (!parsed.ok || !rates || !rec) { return; }
+    var url = /^https?:$/.test(window.location.protocol) ? window.location.href.split('#')[0] : '';
+    var txt = shareText(parsed.minor, state.base, state.groups, rates, sourceById(rec.sourceId).name, rec.asOf, url);
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.share) {   // phones: the system share sheet (Messenger, WhatsApp, LINE, Zalo…); desktops: copy
+      navigator.share({ title: 'PesoBryde', text: txt }).catch(function (e) { if (!e || e.name !== 'AbortError') { copyText(txt); } });
+    } else {
+      copyText(txt);
+    }
+  });
+
+  // Find a currency (F-20): only matching rows are shown.
+  var findTimer = null;
+  elFind.addEventListener('input', function () {
+    state.find = elFind.value; menuFor = null;
+    renderResults();
+    window.clearTimeout(findTimer);
+    findTimer = window.setTimeout(function () {
+      if (state.find.trim() && shownBase) {
+        announce(matchCount ? t('findCount', { n: matchCount, total: rowCodes(shownBase, state.groups).length }) : t('findNone', { q: state.find.trim() }));
+      }
+    }, 700);
+  });
+
+  // Reordering: tap a handle for the row menu, drag it (mouse, finger or pen), or focus it and press the up or down arrow key.
+  // A row can move inside its list, or across to the other list (drop it in the other section).
+  function focusGrip(code) {
+    var g = elRows.querySelector('tr[data-code="' + code + '"] .pb-grip');
+    if (g) { g.focus(); }
+  }
+  function applyGroups(next, code, focus) {
+    if (!next || sameGroups(next, state.groups)) { return; }
+    state.groups = next;
+    persistForm(); renderAll();
+    var shown = rowGroups(shownBase, state.groups), grp = shown.fav.indexOf(code) >= 0 ? 'fav' : 'other';
+    if (focus) { focusGrip(code); }
+    announce(t('moved', { name: currencyName(code), group: t(grp === 'fav' ? 'groupFav' : 'groupOther'),
+      pos: shown[grp].indexOf(code) + 1, total: shown[grp].length }));
+  }
+  function gripOf(e) { return e.target && e.target.closest ? e.target.closest('.pb-grip') : null; }
+  elRows.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuFor) {
+      var open = menuFor;
+      e.preventDefault(); menuFor = null; renderResults(); focusGrip(open);
+      return;
+    }
+    var g = gripOf(e);
+    if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) { return; }
+    e.preventDefault();
+    var code = g.closest('tr').getAttribute('data-code');
+    applyGroups(stepGroups(state.groups, shownBase, code, e.key === 'ArrowDown'), code, true);
+  });
+  var suppressClickUntil = 0;
+  elRows.addEventListener('click', function (e) {
+    var g = gripOf(e);
+    if (g) {
+      if (Date.now() < suppressClickUntil) { return; }   // the end of a drag, not a tap
+      var code = g.closest('tr').getAttribute('data-code');
+      menuFor = menuFor === code ? null : code;
+      renderResults();
+      var first = menuFor ? elRows.querySelector('#pb-menu [data-action]:not([aria-disabled="true"])') : null;
+      if (first) { first.focus(); } else { focusGrip(code); }
+      return;
+    }
+    var b = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!b || b.getAttribute('aria-disabled') === 'true') { return; }
+    var forCode = b.closest('tr').getAttribute('data-for'), action = b.getAttribute('data-action');
+    if (action === 'close') { menuFor = null; renderResults(); focusGrip(forCode); return; }
+    var next = action === 'fav' ? toggleFav(state.groups, forCode) : stepGroups(state.groups, shownBase, forCode, action === 'down');
+    applyGroups(next, forCode, false);
+  });
+
+  var drag = null;
+  function dropAt(y) {   // where the dragged row would land: which list, and before or after which row
+    var headRow = elRows.querySelector('tr.pb-group-row[data-group="other"]'), grp = 'fav';
+    if (headRow) { var head = headRow.getBoundingClientRect(); grp = y < head.top + head.height / 2 ? 'fav' : 'other'; }
+    var rows = elRows.querySelectorAll('tr[data-code][data-group="' + grp + '"]'), i, r;
+    for (i = 0; i < rows.length; i++) {
+      r = rows[i].getBoundingClientRect();
+      if (y < r.top + r.height / 2) { return { group: grp, row: rows[i], after: false }; }
+    }
+    if (rows.length) { return { group: grp, row: rows[rows.length - 1], after: true }; }
+    return { group: grp, row: null, after: false, empty: elRows.querySelector('tr.pb-empty[data-group="' + grp + '"]') };
+  }
+  function dragClear(withDragging) {
+    Array.prototype.forEach.call(elRows.querySelectorAll('tr[data-drop], tr[data-dragging]'), function (r) {
+      r.removeAttribute('data-drop'); if (withDragging) { r.removeAttribute('data-dragging'); }
+    });
+  }
+  function dragShow() {
+    dragClear(false);
+    var tgt = dropAt(drag.y), mark = tgt.row || tgt.empty;
+    if (mark) { mark.setAttribute('data-drop', tgt.after ? 'after' : 'before'); }
+  }
+  function dragLoop() {   // scrolls the page when the pointer is near the top or bottom edge
+    if (!drag || !drag.moved) { return; }
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    if (drag.y < 40) { window.scrollBy(0, -12); } else if (drag.y > h - 40) { window.scrollBy(0, 12); }
+    dragShow();
+    window.requestAnimationFrame(dragLoop);
+  }
+  function dragEnd(commit) {
+    if (!drag) { return; }
+    var d = drag;
+    drag = null;
+    if (!d.moved) { return; }   // a tap: the click that follows opens the menu
+    var tgt = dropAt(d.y);
+    dragClear(true);
+    elRows.parentNode.classList.remove('pb-dragging');
+    suppressClickUntil = Date.now() + 400;
+    if (!commit) { return; }
+    applyGroups(reorder(state.groups, d.code, tgt.row ? tgt.row.getAttribute('data-code') : null, tgt.after, tgt.group), d.code, true);
+  }
+  elRows.addEventListener('pointerdown', function (e) {
+    var g = gripOf(e);
+    if (!g || drag || (e.pointerType === 'mouse' && e.button !== 0)) { return; }
+    e.preventDefault();
+    var tr = g.closest('tr');
+    drag = { code: tr.getAttribute('data-code'), y: e.clientY, y0: e.clientY, moved: false, row: tr };
+    try { g.setPointerCapture(e.pointerId); } catch (x) { /* a synthetic or ended pointer: the events still arrive */ }
+  });
+  elRows.addEventListener('pointermove', function (e) {
+    if (!drag) { return; }
+    drag.y = e.clientY;
+    if (!drag.moved && Math.abs(drag.y - drag.y0) > 6) {   // it is a drag, not a tap
+      drag.moved = true;
+      drag.row.setAttribute('data-dragging', 'true');
+      elRows.parentNode.classList.add('pb-dragging');
+      window.requestAnimationFrame(dragLoop);
+    }
+    if (drag.moved) { dragShow(); }
+  });
+  elRows.addEventListener('pointerup', function (e) { if (drag) { drag.y = e.clientY; dragEnd(true); } });
+  elRows.addEventListener('pointercancel', function () { dragEnd(false); });
+  elRows.addEventListener('lostpointercapture', function () { dragEnd(false); });
+
+  $('pb-alert-go').addEventListener('click', function () { elAmount.focus(); });
+
+  // Fresh rates without a reload (F-23): back online, back to the tab, or every 10 minutes while open, if the copy is past 6 hours.
+  function checkFreshness() {
+    if (document.visibilityState && document.visibilityState !== 'visible') { return; }
+    var s = store.state;
+    if (s.status === 'loading') { return; }
+    if (s.status === 'failed' || (s.record && Date.now() - s.record.fetchedAt >= TTL_MS)) { store.load(false); }
+  }
+  window.addEventListener('online', function () {
+    if (store.state.status === 'failed' || (store.state.record && staleReason(store.state.record, store.state.origin, Date.now()))) { store.load(false); }
+  });
+  document.addEventListener('visibilitychange', checkFreshness);
+  window.setInterval(checkFreshness, CHECK_MS);
+
+  // Offline (F-10): the standalone page, served over HTTPS, registers a small service worker that keeps a copy of the page.
+  function registerOffline() {
+    if (!OFFLINE_META || !('serviceWorker' in navigator) || !window.isSecureContext || !/^https?:$/.test(window.location.protocol)) { return; }
+    navigator.serviceWorker.register(OFFLINE_META.getAttribute('content'), { scope: window.location.pathname }).catch(function () { /* the page works without it */ });
+  }
+
+  /* ==========================================================================================
+     8. SELF-TEST: open this page with #selftest added to the address. Nothing is installed and no network is used.
+     ========================================================================================== */
+  function runSelfTest() {
+    var tests = [];
+    function tc(id, name, fn) { tests.push({ id: id, name: name, fn: fn }); }
+    function eq(actual, expected, what) {
+      if (String(actual) !== String(expected)) { throw new Error((what ? what + ': ' : '') + 'expected ' + String(expected) + ', got ' + String(actual)); }
+    }
+    function yes(cond, what) { if (!cond) { throw new Error(what || 'expected true'); } }
+    // Runs fn with English and English number style, then puts the reader's language back.
+    function inEnglish(fn) {
+      var keepLang = lang, keepNum = NUM;
+      lang = 'en'; NUM = EN_NUM;
+      try { return fn(); } finally { lang = keepLang; NUM = keepNum; }
+    }
+
+    // Test rates, per 1 EUR (plan section 3.4)
+    var FIX_RAW = { PHP: '60', THB: '40', MYR: '5', JPY: '150', VND: '30000', SGD: '1.5', TWD: '35', USD: '1.2', CAD: '1.5', AUD: '1.6', NZD: '1.8',
+      KRW: '1300', HKD: '9.4', CNY: '8', IDR: '17000', GBP: '0.85', AED: '4.4', SAR: '4.5', QAR: '4.4', KWD: '0.37', BHD: '0.4', OMR: '0.41',
+      CHF: '0.95', INR: '90' };
+    var FIX = validateRates(FIX_RAW).rates;
+    var ID_NUM = NUMBERS.id;
+    function conv(txt, base, target) {
+      var p = parseAmount(txt, base);
+      if (!p.ok) { throw new Error('bad amount ' + txt + ': ' + p.err); }
+      return formatMinor(convert(p.minor, base, target, FIX), CURRENCIES[target].digits);
+    }
+    function frac(txt) { return parseRate(txt); }
+    function sameValue(a, b) { return a && b && a.n * b.d === b.n * a.d; }
+
+    /* ---------- core ---------- */
+    tc('TC-01', 'Nine conversions from the plan, with each currency\u2019s own decimals', function () {
+      eq(conv('1,000.00', 'PHP', 'USD'), '20.00'); eq(conv('1,000.00', 'PHP', 'JPY'), '2,500');
+      eq(conv('1,000.00', 'PHP', 'VND'), '500,000'); eq(conv('1,000.00', 'PHP', 'THB'), '666.67');
+      eq(conv('1,000.00', 'PHP', 'EUR'), '16.67'); eq(conv('1.00', 'PHP', 'JPY'), '3');
+      eq(conv('0.25', 'PHP', 'USD'), '0.01'); eq(conv('100.00', 'USD', 'PHP'), '5,000.00');
+      eq(conv('1,500', 'JPY', 'PHP'), '600.00'); eq(conv('1,000.00', 'PHP', 'KWD'), '6.167');
+    });
+    tc('TC-02', 'Half up: exactly half of the last digit, and just under it', function () {
+      eq(conv('0.25', 'PHP', 'USD'), '0.01');     // 0.005 exactly: up
+      eq(conv('0.20', 'PHP', 'JPY'), '1');        // 0.5 yen exactly: up
+      eq(conv('0.19', 'PHP', 'JPY'), '0');        // 0.475 yen: down
+      eq(conv('0.01', 'PHP', 'VND'), '5');
+      eq(conv('0.03', 'PHP', 'USD'), '0.00');     // 0.0006: under half a cent
+    });
+    tc('TC-03', 'A rate times its reverse is exactly 1, for every pair', function () {
+      ORDER.forEach(function (a) { ORDER.forEach(function (b) {
+        var x = crossRate(FIX, a, b), y = crossRate(FIX, b, a);
+        yes(x.n * y.n === x.d * y.d, a + '/' + b);
+      }); });
+    });
+    tc('TC-04', 'Same input twice gives the same answer', function () {
+      eq(conv('1,234.56', 'PHP', 'VND'), conv('1,234.56', 'PHP', 'VND'));
+      eq(validateRates(FIX_RAW).strings.JPY, '150');
+    });
+    tc('TC-05', 'Rate text with exponents reads as the plain decimal', function () {
+      yes(sameValue(frac('3.5812e-05'), frac('0.000035812')), '3.5812e-05');
+      yes(sameValue(frac(3.5812e-05), frac('0.000035812')), 'number 3.5812e-05');
+      yes(sameValue(frac('1e-7'), frac('0.0000001')), '1e-7');
+      yes(sameValue(frac('1E-7'), frac('0.0000001')), '1E-7');
+      yes(sameValue(frac('406.49'), { n: B(40649), d: B(100) }), '406.49');
+      yes(sameValue(frac('0.5'), { n: ONE, d: TWO }), '0.5');
+    });
+    tc('TC-06', 'Bad rates are refused', function () {
+      ['0', '-1', 'NaN', 'Infinity', '', '1e999', 'abc', '+1', '1,5', null, undefined, NaN, Infinity, -2, 0, {}].forEach(function (v) {
+        eq(parseRate(v), null, 'parseRate(' + String(v) + ')');
+      });
+      var bad = function (code, v) { var r = {}; for (var k in FIX_RAW) { r[k] = FIX_RAW[k]; } r[code] = v; return r; };
+      ['1e-7', '2e9', '0'].forEach(function (v) {
+        var threw = false; try { validateRates(bad('JPY', v)); } catch (e) { threw = true; } yes(threw, 'range ' + v);
+      });
+    });
+    tc('TC-07', 'Good amounts are accepted, including pasted symbols, spaces and full-width digits (F-02, F-12)', function () {
+      var cases = [['1200', 120000], ['1,200', 120000], ['1,200.5', 120050], ['0.01', 1], ['1200.', 120000], ['1000000000000', '100000000000000'],
+        ['12,50', 1250], ['1,5', 150], ['\u20B11,000', 100000], ['PHP 1000', 100000], ['php1000', 100000], ['1 000', 100000],
+        ['1\u00A0000', 100000], ['1\u3000000', 100000], ['1.234,50', 123450], ['1,000.00 PHP', 100000],
+        ['\uFF11\uFF0C\uFF10\uFF10\uFF10\uFF0E\uFF15\uFF10', 100050], [' \u20B1 1,000.00 (PHP) ', 100000], ['\u2248 \u20B11,000.00 (PHP)', 100000]];
+      cases.forEach(function (c) { var p = parseAmount(c[0], 'PHP'); yes(p.ok, JSON.stringify(c[0]) + ' refused: ' + p.err); eq(p.minor, c[1], c[0]); });
+    });
+    tc('TC-08', 'Bad amounts are refused with a reason that says what to do', function () {
+      var cases = [['', 'format'], ['abc', 'char'], ['1,2345', 'group'], ['-5', 'positive'], ['0', 'positive'], ['0.00', 'positive'],
+        ['1e5', 'char'], ['1.234', 'tooMany'], ['1000000000001', 'big'], ['1.2.3', 'group'], ['.5', 'format'],
+        ['99999999999999999999', 'big'], ['\u00A5500', 'foreign'], ['1200,', 'group'], ['5\u4E07', 'char'], ['1,234.567', 'decimals']];
+      cases.forEach(function (c) { var p = parseAmount(c[0], 'PHP'); yes(!p.ok, 'accepted ' + c[0]); eq(p.err, c[1], JSON.stringify(c[0])); });
+      eq(parseAmount('', 'PHP').blank, true, 'blank');
+      eq(parseAmount('150.000', 'PHP').guess, '150,000', 'guess');
+      eq(parseAmount('5\u4E07', 'PHP').ch, '\u4E07', 'the character is named');
+      inEnglish(function () {
+        eq(amountMessage(parseAmount('150.000', 'PHP'), 'PHP'), 'Too many digits after the dot. Did you mean 150,000?');
+        eq(amountMessage(parseAmount('1500.50', 'IDR'), 'IDR'), 'Use whole numbers for IDR.');
+      });
+    });
+    tc('TC-09', 'Yen, dong, rupiah and won are whole numbers; the Gulf dinars and rial have 3 decimals (F-01)', function () {
+      ORDER.forEach(function (c) {
+        var want = ['JPY', 'VND', 'IDR', 'KRW'].indexOf(c) >= 0 ? 0 : ['KWD', 'BHD', 'OMR'].indexOf(c) >= 0 ? 3 : 2;
+        eq(CURRENCIES[c].digits, want, c);
+      });
+      eq(parseAmount('1500', 'JPY').minor, 1500); eq(formatMinor(B(1500), 0), '1,500');
+      eq(parseAmount('1500.50', 'IDR').err, 'whole');
+      eq(parseAmount('150.000', 'IDR').minor, 150000); eq(parseAmount('Rp 150.000', 'IDR').minor, 150000);
+      eq(parseAmount('20.000.000', 'VND').minor, 20000000);
+      eq(parseAmount('12,50', 'USD').minor, 1250); eq(parseAmount('1,500', 'PHP').minor, 150000);
+      eq(parseAmount('\uFF15\uFF10\uFF10\uFF10\uFF10', 'JPY').minor, 50000);
+      eq(parseAmount('1.5', 'KWD').minor, 1500); eq(parseAmount('1.2345', 'KWD').err, 'decimals');
+      eq(amountLabel(B(1500), 'JPY', EN_NUM), '\u00A51,500 (JPY)');
+      eq(amountLabel(B(500000), 'VND', EN_NUM), '500,000\u00A0\u20AB (VND)');
+      eq(amountLabel(B(2000), 'USD', EN_NUM), 'US$20.00 (USD)');
+      eq(amountLabel(B(1234500), 'KWD', EN_NUM), '1,234.500 (KWD)');
+    });
+    tc('TC-10', 'Base USD', function () {
+      eq(conv('100.00', 'USD', 'PHP'), '5,000.00'); eq(conv('100.00', 'USD', 'EUR'), '83.33'); eq(conv('100.00', 'USD', 'JPY'), '12,500');
+    });
+    tc('TC-11', 'Base VND', function () { eq(conv('1,000,000', 'VND', 'PHP'), '2,000.00'); });
+    tc('TC-12', 'Rows: 24 for every base, favorites first (JPY THB MYR USD EUR), never the base', function () {
+      eq(FAVORITES.join(' '), 'JPY THB MYR USD EUR');
+      eq(ORDER.length, 25);
+      eq(rowCodes('PHP').join(' '), 'JPY THB MYR USD EUR SGD IDR VND CNY HKD TWD KRW CAD AUD NZD GBP CHF KWD BHD OMR QAR AED SAR INR');
+      eq(ORDER.slice(0, 6).join(' '), 'PHP JPY THB MYR USD EUR');   // the base list: PHP first, then the favorites
+      eq(rowCodes('USD').slice(0, 5).join(' '), 'JPY THB MYR EUR PHP');
+      eq(rowGroups('JPY').fav.join(' '), 'THB MYR USD EUR');
+      eq(rowGroups('PHP').other[0], 'SGD'); eq(rowGroups('THB').other[0], 'PHP');
+      ORDER.forEach(function (b) { var r = rowCodes(b); eq(r.length, 24, b); yes(r.indexOf(b) < 0, b + ' listed'); });
+    });
+    tc('TC-13', 'Amounts are formatted with the right digits and grouping', function () {
+      eq(formatMinor(B(1), 2), '0.01'); eq(formatMinor(ZERO, 0), '0'); eq(formatMinor(B(123456789), 2), '1,234,567.89');
+      eq(formatMinor(B('100000000000000'), 2), '1,000,000,000,000.00'); eq(formatMinor(B(5), 0), '5'); eq(formatMinor(B(100), 2), '1.00');
+      eq(formatMinor(B(1234500), 3), '1,234.500');
+      yes(!/e/i.test(formatMinor(B('99999999999999999999999'), 2)), 'exponent notation');
+    });
+    tc('TC-14', 'Rates show 6 significant digits without trailing zeros; tiny ones are quoted per 1,000 or 1,000,000 (F-16)', function () {
+      var f = function (n, d, cv) { var r = formatRate({ n: B(n), d: B(d) }, cv); return (r.per === ONE ? '' : r.per.toString() + ' x ') + r.text; };
+      eq(f(15591, 1000000), '0.015591'); eq(f(40649, 100), '406.49'); eq(f(25, 10), '2.5'); eq(f(64139, 1000), '64.139');
+      eq(f(30000, 1), '30,000'); eq(f(5, 10), '0.5'); eq(f(1, 1), '1'); eq(f(99996, 100000), '0.99996'); eq(f(2, 3), '0.666667');
+      eq(f(B('26069094304'), 1000000), '26,069.1');                 // 1 USD in dong: no more 26,069.094304
+      eq(f(123456, B('10000000000')), '1000 x 0.012346');           // 0.0000123456: per 1,000
+      eq(f(1, B('10000000')), '1000000 x 0.1');
+      eq(f(12345678, 1000), '12,345.7');
+      eq(f(25, 10, ID_NUM), '2,5'); eq(f(30000, 1, ID_NUM), '30.000');
+      // Never fewer than 4 significant digits when the value has them, never more than 3 trailing zeros
+      ORDER.forEach(function (a) { ORDER.forEach(function (b) {
+        var txt = formatRate(crossRate(FIX, a, b)).text, digits = txt.replace(/\D/g, '').replace(/^0+/, '');
+        yes(!/0{4,}$/.test(txt.replace(/\D/g, '')) || txt.indexOf('.') < 0, a + '/' + b + ' "' + txt + '"');
+        yes(digits.length >= 1, a + '/' + b);
+      }); });
+    });
+    tc('TC-15', 'Typed markup is shown as text and never runs', function () {
+      var keep = { base: state.base, amount: state.amount, errorShown: state.errorShown };
+      try {
+        state.amount = '<img src=x onerror=alert(1)>'; state.errorShown = true; renderAll();
+        yes(APP.querySelector('img') === null, 'an img element was created');
+        eq(elAmountErrorText.textContent, amountMessage({ err: 'char', ch: '<' }, state.base));
+      } finally {
+        state.base = keep.base; state.amount = keep.amount; state.errorShown = keep.errorShown; renderAll();
+      }
+    });
+
+    tc('TC-17', 'Every row has the same five cells: code, description, amount with its own decimals, rate and reverse rate, for every base', function () {
+      var RATE = /^[\d,]+ [A-Z]{3} = (<0\.000001|[\d,]+(\.\d{1,6})?) [A-Z]{3}$/;
+      inEnglish(function () {
+        ORDER.forEach(function (base) {
+          rowCodes(base).forEach(function (code) {
+            var dg = CURRENCIES[code].digits, AMT = dg ? new RegExp('^[\\d,]+\\.\\d{' + dg + '}$') : /^[\d,]+$/;
+            var tr = buildRow(base, code, convert(B(123456), base, code, FIX), FIX), at = base + ' > ' + code;
+            eq(tr.cells.length, 5, at + ' cells');
+            eq(tr.cells[0].textContent, code, at + ' code');
+            eq(tr.cells[1].textContent, CURRENCIES[code].name, at + ' description');
+            yes(AMT.test(tr.cells[2].textContent), at + ' amount "' + tr.cells[2].textContent + '"');
+            yes(RATE.test(tr.cells[3].textContent), at + ' rate "' + tr.cells[3].textContent + '"');
+            yes(RATE.test(tr.cells[4].textContent), at + ' reverse "' + tr.cells[4].textContent + '"');
+          });
+        });
+      });
+    });
+
+    /* ---------- providers, with a fake network ---------- */
+    var NOW = Date.UTC(2026, 11, 19, 12, 0, 0);   // 19 Dec 2026, 12:00 UTC
+    function jFrank(date, tweak) {
+      var rows = ORDER.filter(function (c) { return c !== 'EUR'; }).map(function (c) { return { date: date, base: 'EUR', quote: c, rate: Number(FIX_RAW[c]) }; });
+      return tweak ? tweak(rows) : rows;
+    }
+    function jExApi(date) {
+      var o = {}; ORDER.forEach(function (c) { o[c.toLowerCase()] = c === 'EUR' ? 1 : Number(FIX_RAW[c]); });
+      return { date: date, eur: o };
+    }
+    function jEr(sec) {
+      var o = {}; ORDER.forEach(function (c) { o[c] = c === 'EUR' ? 1 : Number(FIX_RAW[c]); });
+      return { result: 'success', time_last_update_unix: sec, rates: o };
+    }
+    var URL_F = SOURCES[0].request, URL_J = SOURCES[1].request, URL_P = SOURCES[2].request, URL_E = SOURCES[3].request;
+    function fakeNet(routes) {
+      var calls = [];
+      function f(url, opts) {
+        calls.push(url);
+        var spec = routes[url];
+        if (!spec) { return Promise.reject(new Error('no route')); }
+        if (spec.hang) { return new Promise(function (res, rej) { opts.signal.addEventListener('abort', function () { rej(new Error('aborted')); }); }); }
+        if (spec.fail) { return Promise.reject(new Error('network down')); }
+        return Promise.resolve({ ok: spec.status === undefined, status: spec.status || 200, json: function () { return Promise.resolve(spec.json); } });
+      }
+      f.calls = calls;
+      return f;
+    }
+    function memStorage(mem) {
+      return { get: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }, set: function (k, v) { mem[k] = v; return true; },
+        remove: function (k) { delete mem[k]; return true; }, ok: function () { return true; } };
+    }
+    function savedText(ageHours, asOf) {
+      var per = {}; for (var k in FIX_RAW) { per[k] = FIX_RAW[k]; } per.EUR = '1';
+      return JSON.stringify({ fetchedAt: NOW - ageHours * HOUR, sourceId: 'frankfurter', asOf: asOf || '2026-12-19', perEur: per });
+    }
+    function mk(net, mem, storage, opts) {
+      var clock = { t: NOW };
+      opts = opts || {};
+      var store = createRatesStore({ fetch: net, now: function () { return clock.t; }, storage: storage || memStorage(mem || {}),
+        timeoutMs: opts.timeoutMs || 30, hedgeMs: opts.hedgeMs || 10, totalMs: opts.totalMs || 2000 });
+      return { store: store, clock: clock };
+    }
+    var DOWN = { fail: true };
+
+    tc('TC-16', 'Each adapter reads its provider\u2019s answer', function () {
+      var a = adaptFrankfurter(jFrank('2026-12-20', function (rows) { rows[0].date = '2026-12-19'; return rows; }));
+      eq(a.asOf, '2026-12-19', 'oldest date'); eq(a.raw.JPY, 150);
+      eq(adaptExchangeApi(jExApi('2026-12-18')).asOf, '2026-12-18');
+      eq(adaptErApi(jEr(Date.UTC(2026, 11, 19) / 1000)).asOf, '2026-12-19');
+      yes(validateRates(adaptExchangeApi(jExApi('2026-12-18')).raw).rates.PHP, 'exchange-api rates');
+    });
+    tc('TC-20', 'Frankfurter answers: used, and nobody else is asked', async function () {
+      var net = fakeNet(function () { var r = {}; r[URL_F] = { json: jFrank('2026-12-19') }; return r; }());
+      var m = mk(net, {}); var out = await m.store.load(false);
+      eq(out, 'network'); eq(net.calls.length, 1); eq(m.store.state.record.sourceId, 'frankfurter'); eq(m.store.state.origin, 'network');
+    });
+    tc('TC-21', 'Frankfurter fails: exchange-api on jsDelivr is next', async function () {
+      var r = {}; r[URL_F] = DOWN; r[URL_J] = { json: jExApi('2026-12-18') };
+      var net = fakeNet(r), m = mk(net, {}); await m.store.load(false);
+      eq(net.calls.join(' '), URL_F + ' ' + URL_J); eq(m.store.state.record.sourceId, 'exchange-api-jsdelivr');
+    });
+    tc('TC-22', 'Frankfurter does not answer: the next one is asked and answers', async function () {
+      var r = {}; r[URL_F] = { hang: true }; r[URL_J] = { json: jExApi('2026-12-18') };
+      var net = fakeNet(r), m = mk(net, {}); await m.store.load(false);
+      eq(m.store.state.record.sourceId, 'exchange-api-jsdelivr'); eq(m.store.state.attempts[0].id, 'frankfurter');
+    });
+    tc('TC-23', 'An answer with one currency missing counts as failed', async function () {
+      var r = {}; r[URL_F] = { json: jFrank('2026-12-19', function (rows) { return rows.filter(function (x) { return x.quote !== 'JPY'; }); }) };
+      r[URL_J] = { json: jExApi('2026-12-18') };
+      var net = fakeNet(r), m = mk(net, {}); await m.store.load(false);
+      eq(m.store.state.record.sourceId, 'exchange-api-jsdelivr');
+    });
+    tc('TC-24', 'A zero or negative rate counts as failed', async function () {
+      var results = [];
+      for (var v of [0, -1]) {
+        var r = {}; r[URL_F] = { json: jFrank('2026-12-19', function (rows) { rows[2].rate = v; return rows; }) }; r[URL_J] = { json: jExApi('2026-12-18') };
+        var m = mk(fakeNet(r), {}); await m.store.load(false); results.push(m.store.state.record.sourceId);
+      }
+      eq(results.join(' '), 'exchange-api-jsdelivr exchange-api-jsdelivr');
+    });
+    tc('TC-25', 'Both exchange-api addresses fail: ExchangeRate-API, with its link', async function () {
+      var r = {}; r[URL_F] = DOWN; r[URL_J] = DOWN; r[URL_P] = { status: 503 }; r[URL_E] = { json: jEr(Date.UTC(2026, 11, 19) / 1000) };
+      var net = fakeNet(r), m = mk(net, {}); await m.store.load(false);
+      eq(net.calls.length, 4); eq(m.store.state.record.sourceId, 'exchangerate-api');
+      yes(sourceById('exchangerate-api').url.indexOf('https://www.exchangerate-api.com') === 0, 'attribution link');
+    });
+    tc('TC-26', 'All fail, saved rates exist: they are used. Over a day old gives the banner', async function () {
+      var r = {}; r[URL_F] = DOWN; r[URL_J] = DOWN; r[URL_P] = DOWN; r[URL_E] = DOWN;
+      var old = mk(fakeNet(r), { 'pesobryde-rates': savedText(30, '2026-12-18') }); await old.store.load(false);
+      eq(old.store.state.origin, 'saved-after-failure'); eq(staleReason(old.store.state.record, old.store.state.origin, NOW), 'offline');
+      var recent = mk(fakeNet(r), { 'pesobryde-rates': savedText(7, '2026-12-19') }); await recent.store.load(false);
+      eq(recent.store.state.origin, 'saved-after-failure'); eq(staleReason(recent.store.state.record, recent.store.state.origin, NOW), null);
+      eq(recent.store.state.note, 'usingSaved', 'a note says the refresh failed');
+    });
+    tc('TC-27', 'All fail, nothing saved: the error, no rates', async function () {
+      var r = {}; r[URL_F] = DOWN; r[URL_J] = DOWN; r[URL_P] = DOWN; r[URL_E] = DOWN;
+      var m = mk(fakeNet(r), {}); await m.store.load(false);
+      eq(m.store.state.status, 'failed'); eq(m.store.state.record, null); eq(m.store.state.attempts.length, 4);
+    });
+    tc('TC-28', 'Saved rates 2 hours old: no request at all', async function () {
+      var net = fakeNet({}), m = mk(net, { 'pesobryde-rates': savedText(2) });
+      eq(await m.store.load(false), 'saved'); eq(net.calls.length, 0); eq(m.store.state.origin, 'saved');
+    });
+    tc('TC-29', 'Saved rates 7 hours old: a fresh request', async function () {
+      var r = {}; r[URL_F] = { json: jFrank('2026-12-19') };
+      var net = fakeNet(r), m = mk(net, { 'pesobryde-rates': savedText(7) });
+      eq(await m.store.load(false), 'network'); eq(net.calls[0], URL_F);
+    });
+    tc('TC-30', 'A rate date one day ahead of the clock is not an error', function () {
+      eq(staleReason({ asOf: '2026-12-20', fetchedAt: NOW }, 'network', NOW), null);
+    });
+    tc('TC-31', 'Out of date after more than 5 days, not before', function () {
+      eq(staleReason({ asOf: '2026-12-13', fetchedAt: NOW }, 'network', NOW), 'old');
+      eq(staleReason({ asOf: '2026-12-14', fetchedAt: NOW }, 'network', NOW), null);
+    });
+    tc('TC-32', 'Refresh rates twice within a minute: one request', async function () {
+      var r = {}; r[URL_F] = { json: jFrank('2026-12-19') };
+      var net = fakeNet(r), m = mk(net, {}); await m.store.load(false);
+      m.clock.t = NOW + 10000; eq(await m.store.load(true), 'throttled'); eq(net.calls.length, 1);
+      m.clock.t = NOW + 61000; eq(await m.store.load(true), 'network'); eq(net.calls.length, 2);
+    });
+    tc('TC-33', 'Storage that throws: the page still gets rates and says so', async function () {
+      var throwing = makeStorage(function () { throw new Error('blocked'); });
+      var r = {}; r[URL_F] = { json: jFrank('2026-12-19') };
+      var m = mk(fakeNet(r), null, throwing); await m.store.load(false);
+      eq(m.store.state.status, 'ready'); eq(throwing.ok(), false);
+    });
+    tc('TC-34', 'Damaged saved rates are ignored', async function () {
+      var bad = JSON.stringify({ fetchedAt: NOW, sourceId: 'frankfurter', asOf: '2026-12-19', perEur: { PHP: '60' } });
+      var r = {}; r[URL_F] = { json: jFrank('2026-12-19') };
+      var results = [];
+      for (var txt of [bad, 'not json', '{"fetchedAt":"x"}']) {
+        var net = fakeNet(r), m = mk(net, { 'pesobryde-rates': txt }); await m.store.load(false); results.push(net.calls.length);
+      }
+      eq(results.join(' '), '1 1 1');
+    });
+
+    tc('TC-35', 'Reordering and favorites: moves stay moved, the base never shows, a bad saved list is ignored', function () {
+      var g = defaultGroups(), j = function (l) { return l.join(' '); };
+      eq(j(g.fav), 'JPY THB MYR USD EUR'); eq(g.fav.length + g.other.length, 25);
+      var a = reorder(g, 'EUR', 'JPY', false, 'fav');
+      eq(j(a.fav), 'EUR JPY THB MYR USD'); eq(j(a.other), j(g.other));
+      var b = reorder(g, 'JPY', 'MYR', true, 'fav');
+      eq(j(b.fav), 'THB MYR JPY USD EUR');
+      var c = reorder(g, 'MYR', 'SGD', false, 'other');   // out of the favorites, into the others
+      eq(j(c.fav), 'JPY THB USD EUR'); eq(j(c.other.slice(0, 3)), 'PHP MYR SGD');   // PHP is first in the others, MYR lands before SGD
+      var d = reorder(g, 'KRW', 'THB', true, 'fav');      // into the favorites
+      eq(j(d.fav), 'JPY THB KRW MYR USD EUR'); yes(d.other.indexOf('KRW') < 0, 'KRW left the others');
+      eq(j(reorder(g, 'THB', 'THB', false, 'fav').fav), j(g.fav));
+      var e = g; g.fav.slice().forEach(function (code) { e = reorder(e, code, null, false, 'other'); });
+      eq(e.fav.length, 0); eq(e.other.length, 25); eq(e.other[24], 'EUR');
+      eq(j(reorder(e, 'THB', null, false, 'fav').fav), 'THB');   // into an empty list
+      [c, d, e].forEach(function (x) { yes(sameGroups(sanitizeGroups(x), x), 'a valid list is kept'); });
+      ORDER.forEach(function (base) {
+        var r = rowCodes(base, d); eq(r.length, 24, base); yes(r.indexOf(base) < 0, base + ' listed');
+      });
+      var dup = { fav: ['JPY', 'JPY'], other: ORDER.filter(function (x) { return x !== 'JPY' && x !== 'THB'; }) };
+      var bads = [null, 'x', {}, { fav: [], other: ORDER.slice(1) }, { fav: ORDER, other: ['PHP'] }, dup,
+        { fav: ['XXX'], other: ORDER.slice(1) }, { fav: 'JPY', other: ORDER }];
+      bads.forEach(function (bad, i) { yes(sameGroups(sanitizeGroups(bad), defaultGroups()), 'bad list ' + i); });
+    });
+
+    tc('TC-36', 'Every currency has a flag, and every row shows it before the code', function () {
+      ORDER.forEach(function (c) {
+        yes(document.getElementById('pb-f-' + c), c + ' flag missing');
+        var tr = buildRow('PHP', c === 'PHP' ? 'USD' : c, ZERO, FIX), use = tr.cells[0].querySelector('use');
+        yes(use && use.getAttribute('href') === '#pb-f-' + (c === 'PHP' ? 'USD' : c), c + ' row flag');
+      });
+    });
+
+    tc('TC-37', 'PHP leads the favorites when the base is not PHP, and goes back to the others when it is', function () {
+      var j = function (l) { return l.join(' '); }, g = defaultGroups();
+      var away = homeGroups(g, 'USD');      // base PHP to USD
+      eq(j(away.fav), 'PHP JPY THB MYR USD EUR'); eq(j(rowGroups('USD', away).fav), 'PHP JPY THB MYR EUR');
+      eq(j(away.other), j(g.other.filter(function (c) { return c !== 'PHP'; })));
+      eq(j(homeGroups(away, 'KRW').fav), 'PHP JPY THB MYR USD EUR');   // another base: PHP stays first, once
+      var back = homeGroups(away, 'PHP');   // and home again: the lists are the defaults
+      yes(sameGroups(back, g), 'round trip');
+      eq(j(homeGroups(g, 'THB').fav), 'PHP JPY THB MYR USD EUR'); eq(j(rowGroups('THB', homeGroups(g, 'THB')).fav), 'PHP JPY MYR USD EUR');
+      var moved = reorder(away, 'PHP', 'KRW', false, 'other');   // the reader moves PHP away: it stays there until the base changes again
+      eq(j(rowGroups('USD', moved).fav), 'JPY THB MYR EUR'); eq(homeGroups(moved, 'USD').fav[0], 'PHP');
+      ORDER.forEach(function (b) { var x = homeGroups(g, b); eq(x.fav.length + x.other.length, ORDER.length, b); });
+      yes(sameGroups(defaultGroupsFor('PHP'), g), 'defaults for PHP');
+    });
+
+    /* ---------- the UX review fixes ---------- */
+    tc('TC-38', 'Indonesian and Vietnamese number style: dot for thousands, comma for decimals (F-01, F-02)', function () {
+      eq(parseAmount('1.500,50', 'PHP', ID_NUM).minor, 150050); eq(parseAmount('12,50', 'USD', ID_NUM).minor, 1250);
+      eq(parseAmount('12.50', 'USD', ID_NUM).minor, 1250);   // a keypad that only offers "."
+      var p = parseAmount('1,500', 'USD', ID_NUM); eq(p.err, 'tooMany'); eq(p.guess, '1.500');   // no silent 1,500 for 1.5
+      eq(parseAmount('1.500', 'PHP', ID_NUM).minor, 150000); eq(parseAmount('20.000.000', 'VND', ID_NUM).minor, 20000000);
+      eq(parseAmount('Rp150.000', 'IDR', ID_NUM).minor, 150000);
+      eq(formatMinor(B(123456), 2, ID_NUM), '1.234,56'); eq(amountLabel(B(150000), 'IDR', ID_NUM), 'Rp150.000 (IDR)');
+    });
+    tc('TC-39', 'First visit: the first currency follows the browser\u2019s region; PH and unknown regions stay on PHP (F-14)', function () {
+      eq(localeBase(['ja-JP']), 'JPY'); eq(localeBase(['ja']), 'JPY'); eq(localeBase(['id-ID']), 'IDR'); eq(localeBase(['vi-VN']), 'VND');
+      eq(localeBase(['th-TH']), 'THB'); eq(localeBase(['ms-MY']), 'MYR'); eq(localeBase(['en-MY']), 'MYR'); eq(localeBase(['en-SG']), 'SGD');
+      eq(localeBase(['zh-Hans-SG']), 'SGD'); eq(localeBase(['en-PH']), 'PHP'); eq(localeBase(['fil-PH']), 'PHP');
+      eq(localeBase(['en-US']), 'PHP'); eq(localeBase(['en']), 'PHP'); eq(localeBase([]), 'PHP');
+      eq(defaultGroupsFor('JPY').fav[0], 'PHP', 'PHP leads the favorites');
+    });
+    tc('TC-40', 'Languages: picked from the browser, complete, same placeholders, local dates (F-03)', function () {
+      eq(pickLang(['ja-JP', 'en']), 'ja'); eq(pickLang(['in-ID']), 'id'); eq(pickLang(['fil-PH', 'ja']), 'fil'); eq(pickLang(['tl']), 'fil'); eq(pickLang(['ms-MY', 'ja']), 'en');
+      eq(pickLang(['zh-TW', 'vi']), 'vi'); eq(pickLang([null, 'th-TH']), 'th'); eq(pickLang(['de']), 'en');
+      var keys = Object.keys(STRINGS.en), ph = function (x) { return (x.match(/\{\w+\}/g) || []).sort().join(' '); };
+      LANGS.forEach(function (l) {
+        keys.forEach(function (k) {
+          var s = STRINGS[l][k];
+          yes(typeof s === 'string' && s.length > 0, l + ' is missing ' + k);
+          eq(ph(s), ph(STRINGS.en[k]), l + ' ' + k + ' placeholders');
+        });
+        eq(Object.keys(STRINGS[l]).length, keys.length, l + ' extra keys');
+      });
+      var keepLang = lang;
+      try {
+        lang = 'en'; eq(formatDate('2026-12-19'), '19 Dec 2026');
+        lang = 'ja'; if (window.Intl && Intl.DateTimeFormat) { eq(formatDate('2026-12-19'), '2026\u5E7412\u670819\u65E5'); }
+        if (window.Intl && Intl.DisplayNames) { eq(currencyName('JPY'), '\u65E5\u672C\u5186'); }
+      } finally { lang = keepLang; }
+    });
+    tc('TC-41', 'A slow first source does not hold things up: the next one is asked after a short wait (F-11)', async function () {
+      var r = {}; r[URL_F] = { hang: true }; r[URL_J] = { json: jExApi('2026-12-18') };
+      var net = fakeNet(r), t0 = Date.now(), m = mk(net, {}, null, { timeoutMs: 5000, hedgeMs: 25, totalMs: 4000 });
+      eq(await m.store.load(false), 'network'); eq(m.store.state.record.sourceId, 'exchange-api-jsdelivr');
+      yes(Date.now() - t0 < 1500, 'took ' + (Date.now() - t0) + ' ms');
+      eq(net.calls.join(' '), URL_F + ' ' + URL_J);
+    });
+    tc('TC-42', 'Every source hangs: the error comes when the total wait runs out, not after each timeout (F-11)', async function () {
+      var r = {}; [URL_F, URL_J, URL_P, URL_E].forEach(function (u) { r[u] = { hang: true }; });
+      var t0 = Date.now(), m = mk(fakeNet(r), {}, null, { timeoutMs: 5000, hedgeMs: 20, totalMs: 150 });
+      eq(await m.store.load(false), 'failed'); eq(m.store.state.status, 'failed');
+      yes(Date.now() - t0 < 1500, 'took ' + (Date.now() - t0) + ' ms'); eq(m.store.state.attempts.length, 4);
+    });
+    tc('TC-43', 'Favorites by tap: add, remove, and step up or down across the line (F-08)', function () {
+      var g = defaultGroups(), j = function (l) { return l.join(' '); };
+      var a = toggleFav(g, 'INR'); eq(a.fav[a.fav.length - 1], 'INR');
+      var b = toggleFav(a, 'INR'); eq(b.other[0], 'INR'); yes(b.fav.indexOf('INR') < 0, 'INR left the favorites');
+      eq(toggleFav(g, 'JPY').other[0], 'JPY');
+      eq(stepGroups(g, 'PHP', 'JPY', false), null, 'first row cannot go up');
+      eq(j(stepGroups(g, 'PHP', 'EUR', true).other.slice(0, 2)), 'PHP EUR', 'down across the line');   // PHP is the base, hidden
+      eq(j(stepGroups(g, 'PHP', 'SGD', false).fav), 'JPY THB MYR USD EUR SGD', 'up across the line');
+    });
+    tc('TC-44', 'Share text: amount, favorites, source, date and the caveat (F-09)', function () {
+      inEnglish(function () {
+        var txt = shareText(B(100000), 'PHP', defaultGroups(), FIX, 'Frankfurter', '2026-12-19', '');
+        var lines = txt.split('\n');
+        eq(lines[0], '\u20B11,000.00 (PHP) is about:'); eq(lines[1], '\u2248 \u00A52,500 (JPY)'); eq(lines.length, 7);
+        eq(lines[6], 'Frankfurter rates, 19 Dec 2026. Reference rates, not bank rates.');
+      });
+    });
+    tc('TC-45', 'Start over keeps the currency order and can be undone (F-05)', function () {
+      var keep = snapshot();
+      try {
+        state.groups = reorder(defaultGroupsFor('USD'), 'KRW', null, false, 'fav');
+        state.base = 'USD'; state.amount = '25'; elBase.value = 'USD'; elAmount.value = '25';
+        startOver();
+        eq(state.base, firstBase); eq(state.amount, defaultAmount(firstBase)); yes(state.groups.fav.indexOf('KRW') >= 0, 'KRW is still a favorite');
+        yes(!elToast.hidden && !elToastUndo.hidden, 'Undo is shown');
+        elToastUndo.click();
+        eq(state.base, 'USD'); eq(state.amount, '25'); yes(elToast.hidden, 'the toast closed');
+      } finally {
+        hideToast(); restore(keep);
+      }
+    });
+    tc('TC-46', 'Rows keep their table roles for screen readers in every layout (F-18)', function () {
+      var tr = buildRow('PHP', 'JPY', B(2500), FIX);
+      eq(tr.getAttribute('role'), 'row'); eq(tr.cells[0].getAttribute('role'), 'rowheader');
+      for (var i = 1; i < tr.cells.length; i++) { eq(tr.cells[i].getAttribute('role'), 'cell', 'cell ' + i); }
+      eq(APP.querySelector('.pb-table').getAttribute('role'), 'table');
+    });
+
+    return (async function () {
+      var out = [];
+      for (var i = 0; i < tests.length; i++) {
+        try { await tests[i].fn(); out.push({ id: tests[i].id, name: tests[i].name, pass: true }); }
+        catch (e) { out.push({ id: tests[i].id, name: tests[i].name, pass: false, detail: String(e && e.message ? e.message : e) }); }
+      }
+      return out;
+    })();
+  }
+
+  var selfTestRan = false;
+  function showSelfTest() {
+    var panel = $('pb-selftest');
+    var wanted = window.location.hash === '#selftest';
+    panel.hidden = !wanted;
+    if (!wanted || selfTestRan) { return; }
+    selfTestRan = true;
+    runSelfTest().then(function (results) {
+      var pass = results.filter(function (r) { return r.pass; }).length;
+      $('pb-st-summary').textContent = pass + ' of ' + results.length + ' pass' + (pass === results.length ? '.' : '. Some failed.');
+      var list = $('pb-st-list'); list.textContent = '';
+      results.forEach(function (r) {
+        var li = el('li', 'pb-st-item');
+        li.setAttribute('data-pass', r.pass ? 'true' : 'false');
+        li.appendChild(el('span', '', r.id));
+        li.appendChild(el('span', '', r.pass ? 'pass' : 'FAIL'));
+        li.appendChild(el('span', '', r.name));
+        if (!r.pass) { li.appendChild(el('span', 'pb-st-detail', r.detail)); }
+        list.appendChild(li);
+      });
+    });
+  }
+
+  /* ==========================================================================================
+     9. START
+     ========================================================================================== */
+  fillLangList();
+  applyStaticText();
+  restoreForm();
+  fillBaseList();
+  elAmount.value = state.amount;
+  state.errorShown = state.amount !== '';
+  renderStatus();
+  renderAll();
+  window.addEventListener('hashchange', showSelfTest);
+  showSelfTest();
+  store.load(false);
+  registerOffline();
+}());
+</script>
+<!-- END PesoBryde script -->
+</body>
+</html>
