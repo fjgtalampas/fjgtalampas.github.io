@@ -35,7 +35,7 @@
     --tm-n-0: #ffffff;  --tm-n-50: #fafaf7;  --tm-n-100: #f2f1eb; --tm-n-200: #e4e1d8;
     --tm-n-500: #7f7b70; --tm-n-600: #6b685f; --tm-n-700: #5a574f; --tm-n-900: #1f2933;
     --tm-teal-50: #e6f2ef; --tm-teal-600: #0f766e; --tm-teal-800: #115e59;
-    --tm-amber-700: #9a4a07; --tm-amber-50: #fcf1d3;
+    --tm-amber-700: #9a4a07; --tm-amber-100: #fbe7ae; --tm-amber-50: #fcf1d3;
     --tm-green-700: #15803d; --tm-red-700: #b91c1c; --tm-red-50: #fdecec; --tm-blue-700: #1d4ed8;
 
     --tm-bg: var(--tm-n-100); --tm-surface: var(--tm-n-50); --tm-field: var(--tm-n-0);
@@ -205,6 +205,21 @@
   .tm-app .tm-mini-days [data-today="true"] { outline: 2px solid var(--tm-text); outline-offset: -1px; font-weight: 700; }
   @container tm-app (min-width: 46rem) { .tm-app .tm-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tm-3); } .tm-app .tm-mini { padding: var(--tm-2); } }
   @container tm-app (min-width: 62rem) { .tm-app .tm-year { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* Planning highlights. A long weekend is a filled band, the leave day in it has a dashed edge, and quiet travel is a line along the foot. */
+  .tm-app td[data-long], .tm-app .tm-legend i[data-long] { background-color: var(--tm-amber-100); }
+  .tm-app [data-long="leave"] { outline: 2px dashed var(--tm-amber-700); outline-offset: -2px; }
+  .tm-app [data-quiet] { background-image: linear-gradient(var(--tm-blue-700), var(--tm-blue-700)); background-position: bottom; background-size: 100% 3px; background-repeat: no-repeat; }
+  .tm-app td[data-long] > .tm-day:not(:hover)[aria-pressed="true"] { background: none; }   /* the chosen day keeps its ring and the band */
+  .tm-app td[data-quiet] > .tm-day { padding-bottom: 5px; }
+  .tm-app .tm-mini-days [data-long]:not([data-mark="main"]) { background-color: var(--tm-amber-100); }   /* a day off keeps its solid square */
+  .tm-app .tm-mini-days [data-quiet] { background-size: 100% 2px; }
+  .tm-app #tm-plan-key > span { flex-wrap: nowrap; gap: .375rem; }
+  .tm-app #tm-plan-key i { flex: none; }
+  .tm-app .tm-legend i[data-quiet] { background-color: var(--tm-field); border: 1px solid var(--tm-line); }
+
+  .tm-app .tm-going { display: grid; gap: var(--tm-1); }
+  .tm-app .tm-going .tm-field { display: grid; gap: var(--tm-1); max-width: 28rem; min-width: 0; }
 
   /* One holiday: its name, then every country that has it, each with its flag */
   .tm-app .tm-entries { display: grid; gap: var(--tm-3); min-width: 0; }
@@ -395,6 +410,16 @@ Plan your leave before everyone else does.</p>
         <span><i data-mark="other"></i><span data-i18n="keyOther"></span></span>
         <span><i data-mark="working"></i><span data-i18n="statusWorking"></span></span>
       </p>
+      <div class="tm-going" id="tm-going-box" hidden>
+        <label class="tm-field"><span class="tm-label" data-i18n="goingTo">Going to</span><select class="tm-select" id="tm-going"></select></label>
+        <p class="tm-small" id="tm-going-note"></p>
+      </div>
+      <p class="tm-legend tm-small" id="tm-plan-key" hidden>
+        <span id="tm-key-long-item"><i data-long="off"></i><span id="tm-key-long"></span></span>
+        <span id="tm-key-leave-item"><i data-long="leave"></i><span data-i18n="keyLeave"></span></span>
+        <span id="tm-key-quiet-item"><i data-quiet="true"></i><span id="tm-key-quiet"></span></span>
+      </p>
+      <p class="tm-small" id="tm-china" hidden data-i18n="chinaNote"></p>
       <div class="tm-picked" id="tm-picked"></div>
       <div class="tm-legend tm-small">
         <span id="tm-legend"></span>
@@ -435,6 +460,7 @@ Plan your leave before everyone else does.</p>
         <p class="tm-small" data-i18n="footScope"></p>
         <p class="tm-small" id="tm-foot-saved" data-i18n="footSaved"></p>
         <p class="tm-small" data-i18n="footPrivacy"></p>
+        <p class="tm-small" data-i18n="footSeasons"></p>
         <p class="tm-small" id="tm-foot-sources"></p>
       </div>
       <p class="tm-small" id="tm-foot-credit"></p>
@@ -460,6 +486,8 @@ Plan your leave before everyone else does.</p>
   var FIRST_YEAR = 2000, LAST_YEAR = 2050;   // the lists end in 2050
   var KEY_FORM = 'tiempomano', KEY_LANG = 'tiempomano-lang', KEY_DATA = 'tiempomano-data-';   // + country code
   var HEDGE_MS = 2500, TIMEOUT_MS = 8000, TOTAL_MS = 10000, CHECK_GAP_MS = MIN, RETRY_GAP_MS = 10000, RETRY_MS = 5 * MIN, FRESH_MS = 7 * DAY;
+  var LEAVE_DAYS = 1, QUIET_DAYS = 5, NEAR_DAYS = 2;   // leave a long weekend may need; least length of a quiet stretch; busy days each side of a long weekend
+  var KEY_GOING = 'tiempomano-going';
   var AUTHOR = { name: 'fjgtalampas', url: 'https://fjgtalampas.github.io' };
 
   /* ==========================================================================================
@@ -537,6 +565,19 @@ Plan your leave before everyone else does.</p>
   var PH_NAMES = {};
   PH_LINES.forEach(function (line) { var p = line.split('|'); PH_NAMES[p[0]] = { en: p[1], fil: p[2], kind: p[3] }; });
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  // Countries whose weekend is Friday and Saturday. Everywhere else it is Saturday and Sunday.
+  var FRI_SAT = { BH: 1, KW: 1, OM: 1, QA: 1, SA: 1 };
+  // Peak travel seasons and rough weather, for quiet travel. "MM-DD MM-DD" includes both ends and may run over New Year.
+  // Typical dates, not a forecast. Peaks are busy whether you leave from the country or go to it; rough weather counts where you go.
+  // Sources and what is only an estimate: the plan, section 3.4.
+  var SEASONS = {
+    PH: { peak: ['04-09 06-07', '12-16 01-03'], areas: [
+      { id: 'PH-west', name: 'areaWest', rough: ['06-01 10-31'] }, { id: 'PH-central', name: 'areaCentral', rough: ['06-01 12-31'] },
+      { id: 'PH-east', name: 'areaEast', rough: ['11-01 01-31'] }, { id: 'PH-south', name: 'areaSouth', rough: [] }] },
+    JP: { peak: ['03-20 04-10', '04-29 05-05', '07-21 08-31', '12-28 01-04'], areas: [{ id: 'JP', rough: ['06-07 09-30'] }] },
+    TH: { peak: ['04-10 04-17', '12-20 01-05'], areas: [{ id: 'TH', name: 'areaMainland', rough: ['05-15 10-15'] }, { id: 'TH-gulf', name: 'areaGulf', rough: ['10-01 11-30'] }] },
+    FR: { peak: ['07-03 08-31', '12-19 01-03'], areas: [{ id: 'FR', rough: ['12-01 02-29'] }] }
+  };
 
   /* ==========================================================================================
      2. WORDS
@@ -548,6 +589,14 @@ Plan your leave before everyone else does.</p>
       prev_week: 'Previous week', next_week: 'Next week', prev_month: 'Previous month', next_month: 'Next month', prev_year: 'Previous year', next_year: 'Next year',
       gridHelp: 'Arrow keys move by day and week. Page Up and Page Down change the month.', more: '+{n} more',
       noneDay: 'No holidays on this day.', noneIn: 'No holidays in {period}.', noneShort: 'No holidays', listTitle: 'Holidays in {period}', miniLabel: '{month}. Days with holidays: {n}.', miniWait: '{month}. Holidays not loaded.',
+      keyLong: 'Long weekend: {country}', keyLeave: 'Leave day to take', keyQuiet: 'Quiet travel: {n} days or more in a row',
+      goingTo: 'Going to', areaWest: 'Manila, Luzon and Palawan', areaCentral: 'Cebu and Bohol', areaEast: 'Siargao and the east coast', areaSouth: 'Davao and the south', areaMainland: 'Bangkok, Chiang Mai and Phuket', areaGulf: 'Samui and the Gulf islands',
+      goingRule: 'Quiet travel skips holidays, long weekends with {n} days either side, peak season ({peak}) and rough weather ({rough}).', goingRuleDry: 'Quiet travel skips holidays, long weekends with {n} days either side and peak season ({peak}). There is no strong rainy season there.',
+      goingNoData: 'There are no season or weather dates for {place} yet, so it may be busy or rainy on the marked days.', goingNone: 'None in {period}.',
+      whyHoliday: 'holiday', whyNear: 'next to a long weekend', whyPeak: 'peak season', whyRough: 'rough weather',
+      dayLong: 'Long weekend, {range}: {n} days off. {leave}.', noLeave: 'No leave needed', takeLeave: 'Take leave on {dates}', dayQuiet: 'Quiet time for {place}, {range}: {n} days.',
+      dayBusy: 'Not a quiet time for {place}: {why}.', dayShort: 'Not a quiet time for {place}: fewer than {n} quiet days in a row.',
+      labelLong: 'long weekend', labelLeave: 'leave day for a long weekend', labelQuiet: 'quiet travel', miniLong: 'Long weekends: {n}.', chinaNote: 'China often makes some weekends working days, which the long weekends here do not know. Check the official schedule.',
       share: 'Share', nextTitle: 'Next holiday', tomorrow: 'Tomorrow', inDays: 'In {n} days',
       keyMain: 'Day off: {country}', keyOther: 'Day off in another country', keyMonth: 'Holidays in the calendar are non-working days unless marked.', countries: 'Countries', changeCountries: 'Change countries', hideCountries: 'Hide countries', addCountry: 'Add a country', add: 'Add', remove: 'Remove', removeLabel: 'Remove {country}', perYear: 'Days off in {year}: {n}', notLoaded: 'Not loaded',
       noCountries: 'No countries yet. Add one below.', pickCountry: 'Add a country to see its holidays.', added: '{country} added.', removed: '{country} removed.',
@@ -561,6 +610,7 @@ Plan your leave before everyone else does.</p>
       footScope: 'Nationwide holidays only, without state, province or city holidays.\nNon-working means an official day off, but some employers may stay open.\nCheck the official announcement before you book or file a leave.',
       footSaved: 'Your countries and view are saved in this browser.', footNoSave: 'This browser is not saving anything.\nYour countries are reset when you reload.',
       footPrivacy: 'The page only downloads public holiday lists, one per country you choose.\nNothing else is sent.',
+      footSeasons: 'Peak seasons and rough weather are typical dates, not a forecast or a crowd count. They draw on PAGASA, the Japan Meteorological Agency, DepEd, France\u2019s school calendar, Wikipedia and past rainfall from Open-Meteo.com (CC BY 4.0).',
       footSources: 'Holidays from {a}, free and open data (MIT), through {b}, or {c} if it does not answer.', footCredit: 'Made by {author}', about: 'About TiempoMano', hideAbout: 'Hide details'
     },
     fil: {
@@ -569,6 +619,14 @@ Plan your leave before everyone else does.</p>
       prev_week: 'Nakaraang linggo', next_week: 'Susunod na linggo', prev_month: 'Nakaraang buwan', next_month: 'Susunod na buwan', prev_year: 'Nakaraang taon', next_year: 'Susunod na taon',
       gridHelp: 'Gamitin ang arrow keys para lumipat ng araw at linggo. Page Up at Page Down para sa ibang buwan.', more: '+{n} pa',
       noneDay: 'Walang holiday sa araw na ito.', noneIn: 'Walang holiday sa {period}.', noneShort: 'Walang holiday', listTitle: 'Mga holiday sa {period}', miniLabel: '{month}. Mga araw na may holiday: {n}.', miniWait: '{month}. Hindi pa na-load ang mga holiday.',
+      keyLong: 'Long weekend: {country}', keyLeave: 'Araw na ile-leave', keyQuiet: 'Tahimik na biyahe: {n} araw o higit pang sunod-sunod',
+      goingTo: 'Pupunta sa', areaWest: 'Maynila, Luzon at Palawan', areaCentral: 'Cebu at Bohol', areaEast: 'Siargao at silangang baybayin', areaSouth: 'Davao at timog', areaMainland: 'Bangkok, Chiang Mai at Phuket', areaGulf: 'Samui at mga isla sa Gulf',
+      goingRule: 'Hindi kasama sa tahimik na biyahe ang mga holiday, long weekend at {n} araw bago at pagkatapos nito, peak season ({peak}) at masamang panahon ({rough}).', goingRuleDry: 'Hindi kasama sa tahimik na biyahe ang mga holiday, long weekend at {n} araw bago at pagkatapos nito, at peak season ({peak}). Walang matinding tag-ulan doon.',
+      goingNoData: 'Wala pang petsa ng peak season o panahon para sa {place}, kaya puwedeng matao o maulan sa mga may marka.', goingNone: 'Wala sa {period}.',
+      whyHoliday: 'holiday', whyNear: 'katabi ng long weekend', whyPeak: 'peak season', whyRough: 'masamang panahon',
+      dayLong: 'Long weekend, {range}: {n} araw na walang pasok. {leave}.', noLeave: 'Walang leave na kailangan', takeLeave: 'Mag-leave sa {dates}', dayQuiet: 'Tahimik na panahon para sa {place}, {range}: {n} araw.',
+      dayBusy: 'Hindi tahimik na panahon para sa {place}: {why}.', dayShort: 'Hindi tahimik na panahon para sa {place}: wala pang {n} tahimik na araw na sunod-sunod.',
+      labelLong: 'long weekend', labelLeave: 'araw na ile-leave para sa long weekend', labelQuiet: 'tahimik na biyahe', miniLong: 'Mga long weekend: {n}.', chinaNote: 'Madalas gawing may pasok ng China ang ilang weekend, at hindi ito alam ng mga long weekend dito. Tingnan ang opisyal na iskedyul.',
       share: 'I-share', nextTitle: 'Susunod na holiday', tomorrow: 'Bukas', inDays: '{n} araw na lang',
       keyMain: 'Walang pasok: {country}', keyOther: 'Walang pasok sa ibang bansa', keyMonth: 'Walang pasok ang mga holiday sa kalendaryo maliban kung may marka.', countries: 'Mga bansa', changeCountries: 'Palitan ang mga bansa', hideCountries: 'Itago ang mga bansa', addCountry: 'Magdagdag ng bansa', add: 'Idagdag', remove: 'Tanggalin', removeLabel: 'Tanggalin ang {country}', perYear: 'Mga araw na walang pasok sa {year}: {n}', notLoaded: 'Hindi na-load',
       noCountries: 'Wala pang bansa. Magdagdag sa ibaba.', pickCountry: 'Magdagdag ng bansa para makita ang mga holiday nito.', added: 'Idinagdag ang {country}.', removed: 'Tinanggal ang {country}.',
@@ -582,6 +640,7 @@ Plan your leave before everyone else does.</p>
       footScope: 'Mga pambansang holiday lang, hindi kasama ang sa estado, probinsiya o lungsod.\nOpisyal na araw ng pahinga ang "walang pasok", pero puwedeng bukas pa rin ang ilang kompanya.\nTingnan ang opisyal na anunsiyo bago mag-book o mag-file ng leave.',
       footSaved: 'Naka-save sa browser na ito ang mga bansa at ayos na pinili mo.', footNoSave: 'Hindi nagse-save ang browser na ito.\nBabalik sa dati ang mga bansa kapag ni-reload.',
       footPrivacy: 'Mga pampublikong listahan ng holiday lang ang dina-download ng page, isa sa bawat bansang pinili mo.\nWala nang ibang ipinapadala.',
+      footSeasons: 'Karaniwang mga petsa lang ang peak season at masamang panahon, hindi forecast o bilang ng tao. Batay ito sa PAGASA, Japan Meteorological Agency, DepEd, kalendaryo ng eskuwela sa France, Wikipedia at nakaraang ulan mula sa Open-Meteo.com (CC BY 4.0).',
       footSources: 'Mga holiday mula sa {a}, libre at bukas na data (MIT), sa pamamagitan ng {b}, o ng {c} kapag hindi ito sumagot.', footCredit: 'Gawa ni {author}', about: 'Tungkol sa TiempoMano', hideAbout: 'Itago ang detalye'
     }
   };
@@ -725,6 +784,66 @@ Plan your leave before everyone else does.</p>
   function statusOf(h) { return h.kind === 'working' ? 'statusWorking' : h.kind === 'some' ? 'statusSome' : 'statusOff'; }   // a key of the words
 
   /* ==========================================================================================
+     4b. PLANNING: long weekends and quiet stretches (pure)
+     ========================================================================================== */
+  function isWeekend(cc, day) { var wd = parts(day).wd; return wd === 6 || wd === (FRI_SAT[cc] ? 5 : 0); }
+  // Runs of 3 days or more off that touch from..to, as [{ from, to, leave: [working days to take off] }]. off(day): is it a holiday without work?
+  // A run starts and ends on a day off, so leave is only ever a bridge between days off. It holds at least one holiday that falls outside the weekend.
+  // Runs do not overlap: the longest wins, then the one that needs less leave, then the earlier one.
+  function longBreaks(cc, off, from, to, maxLeave) {
+    function free(day) { return isWeekend(cc, day) || off(day); }
+    var all = [], out = [];
+    for (var a = from - 14; a <= to; a++) {
+      if (!free(a) || free(a - 1)) { continue; }
+      var leave = [], holiday = false;
+      for (var b = a; leave.length <= maxLeave && b - a < 40; b++) {
+        if (!free(b)) { leave.push(b); continue; }
+        holiday = holiday || (off(b) && !isWeekend(cc, b));
+        if (holiday && b - a >= 2 && b >= from && !free(b + 1)) { all.push({ from: a, to: b, leave: leave.slice() }); }
+      }
+    }
+    all.sort(function (x, y) { return (y.to - y.from) - (x.to - x.from) || x.leave.length - y.leave.length || x.from - y.from; });
+    all.forEach(function (x) { if (out.every(function (y) { return x.to < y.from || x.from > y.to; })) { out.push(x); } });
+    return out.sort(function (x, y) { return x.from - y.from; });
+  }
+  // Stretches of at least "least" days in from..to where busy(day) is never true.
+  function quietStretches(busy, from, to, least) {
+    var out = [], start = null;
+    for (var day = from; day <= to + 1; day++) {
+      if (day <= to && !busy(day)) { if (start === null) { start = day; } continue; }
+      if (start !== null && day - start >= least) { out.push({ from: start, to: day - 1 }); }
+      start = null;
+    }
+    return out;
+  }
+
+  // Is the day inside one of the "MM-DD MM-DD" spans? A span whose end comes before its start runs over New Year.
+  function inSpans(spans, day) {
+    var md = isoOf(day).slice(5);
+    return (spans || []).some(function (x) { var a = x.slice(0, 5), b = x.slice(6); return a <= b ? md >= a && md <= b : md >= a || md <= b; });
+  }
+  // The places to go: each chosen country, split into areas where its weather differs.
+  function goingOptions(countries) {
+    var out = [];
+    countries.forEach(function (cc) {
+      if (!own(SEASONS, cc)) { out.push({ id: cc, cc: cc }); return; }
+      SEASONS[cc].areas.forEach(function (a) { out.push({ id: a.id, cc: cc, name: a.name, rough: a.rough }); });
+    });
+    return out;
+  }
+
+  // Several lists of spans as one, in calendar order, with those that touch joined.
+  function joinSpans(spans) {
+    var out = [], start = null, first = dayOf(2028, 0, 1), last = dayOf(2028, 11, 31);   // a leap year, so 29 February is there
+    for (var day = first; day <= last + 1; day++) {
+      if (day <= last && inSpans(spans, day)) { if (start === null) { start = day; } continue; }
+      if (start !== null) { out.push([isoOf(start).slice(5), isoOf(day - 1).slice(5)]); start = null; }
+    }
+    if (out.length > 1 && out[0][0] === '01-01' && out[out.length - 1][1] === '12-31') { out[out.length - 1][1] = out.shift()[1]; }   // one span over New Year
+    return out.map(function (x) { return x.join(' '); });
+  }
+
+  /* ==========================================================================================
      5. DOWNLOADS: two free hosts of the same open list, no key
      ========================================================================================== */
   var SOURCE = { name: 'Vacanza Holidays', url: 'https://github.com/vacanza/holidays' };
@@ -793,7 +912,7 @@ Plan your leave before everyone else does.</p>
   function realToday() { var d = new Date(); return clampDay(dayOf(d.getFullYear(), d.getMonth(), d.getDate())); }   // the date on this device
   var today = realToday();
   // countries: codes, in the order shown.
-  var state = { view: 'month', day: today, monday: false, countries: DEFAULTS.slice() };
+  var state = { view: 'month', day: today, monday: false, countries: DEFAULTS.slice(), going: '' };   // going: an id of goingOptions; '' is the first
 
   // Saved text -> { view, monday, countries }, dropping anything damaged, unknown or repeated.
   // Version 1 kept objects and started with the Philippines alone; an untouched list from then becomes the new starting list.
@@ -858,6 +977,58 @@ Plan your leave before everyone else does.</p>
     return gone.some(function (cc) { return listFor(cc).busy; }) ? t('loading') : t('loadFail', { names: gone.map(countryName).join(', ') });
   }
 
+  // Where the reader is going: the saved choice while its country is chosen, else the first place (in the home country).
+  function destination() {
+    var all = goingOptions(state.countries);
+    return all.filter(function (x) { return x.id === state.going; })[0] || all[0];
+  }
+  function placeText(x) { return x.name ? countryName(x.cc) + ' (' + t(x.name) + ')' : countryName(x.cc); }
+  // What to highlight around a year: { long: day -> its long weekend, quiet: day -> its quiet stretch, why(day): what makes a day busy }.
+  // Long weekends are the main country's. Quiet travel looks at the main country and at the destination; without both lists it says nothing.
+  function planMarks(y) {
+    var out = { long: {}, quiet: {}, to: destination(), why: null }, main = mainCountry(), to = out.to;
+    var from = Math.max(FIRST_DAY, dayOf(y, 0, 1) - 92), last = Math.min(LAST_DAY, dayOf(y, 11, 31) + 92);   // past both ends, so a stretch over New Year is whole
+    function offIn(cc) { var days = daysOf(cc); return function (day) { return !!(days[day] && days[day].some(isOff)); }; }
+    function paint(map, x) { for (var day = x.from; day <= x.to; day++) { map[day] = x; } }
+    if (!main || !daysOf(main)) { return out; }
+    var breaks = longBreaks(main, offIn(main), from, last, LEAVE_DAYS);
+    breaks.forEach(function (x) { paint(out.long, x); });
+    if (!daysOf(to.cc)) { return out; }
+    var home = offIn(main), away = offIn(to.cc), near = {};
+    breaks.concat(to.cc === main ? [] : longBreaks(to.cc, away, from, last, 0)).forEach(function (x) { paint(near, { from: x.from - NEAR_DAYS, to: x.to + NEAR_DAYS }); });
+    out.why = function (day) {
+      var why = [];
+      if (home(day) || away(day)) { why.push('whyHoliday'); } else if (near[day]) { why.push('whyNear'); }
+      if (inSpans(own(SEASONS, main) && SEASONS[main].peak, day) || inSpans(own(SEASONS, to.cc) && SEASONS[to.cc].peak, day)) { why.push('whyPeak'); }
+      if (inSpans(to.rough, day)) { why.push('whyRough'); }
+      return why;
+    };
+    quietStretches(function (day) { return out.why(day).length > 0; }, from, last, QUIET_DAYS).forEach(function (x) { paint(out.quiet, x); });
+    return out;
+  }
+  function longKind(plan, day) { var x = plan.long[day]; return !x ? '' : x.leave.indexOf(day) >= 0 ? 'leave' : 'off'; }
+  function markPlan(node, plan, day) {
+    var kind = longKind(plan, day);
+    if (kind) { node.setAttribute('data-long', kind); }
+    return mark(node, 'quiet', !!plan.quiet[day]);
+  }
+  function rangeText(a, b) {
+    var x = parts(a), y = parts(b), years = x.y !== y.y;
+    function end(p) { return p.d + '\u00a0' + MONTHS[lang][p.mo] + (years ? '\u00a0' + p.y : ''); }   // wraps only at the dash
+    return x.mo === y.mo && !years ? x.d + '\u2013' + end(y) : end(x) + '\u00a0\u2013 ' + end(y);
+  }
+  // The highlights of one day, in words.
+  function planText(plan, day) {
+    var x = plan.long[day], q = plan.quiet[day], out = [];
+    if (x) { out.push(t('dayLong', { range: rangeText(x.from, x.to), n: x.to - x.from + 1, leave: x.leave.length ? t('takeLeave', { dates: x.leave.map(function (d) { return dateText(d, false); }).join('; ') }) : t('noLeave') })); }
+    if (q) { out.push(t('dayQuiet', { place: placeText(plan.to), range: rangeText(q.from, q.to), n: q.to - q.from + 1 })); }
+    else if (plan.why) {
+      var why = plan.why(day);
+      out.push(why.length ? t('dayBusy', { place: placeText(plan.to), why: why.map(function (k) { return t(k); }).join(', ') }) : t('dayShort', { place: placeText(plan.to), n: QUIET_DAYS }));
+    }
+    return out;
+  }
+
   /* ==========================================================================================
      7. SCREEN (text always goes in with textContent, never innerHTML)
      ========================================================================================== */
@@ -912,7 +1083,7 @@ Plan your leave before everyone else does.</p>
     return [longDate(day) + (day === today ? ' (' + t('today') + ')' : '')].concat(grouped(items).map(function (g) { return g.name + ', ' + t(g.status).toLowerCase() + ': ' + g.items.map(details).join(', ') + (g.est ? ', ' + t('est') : ''); })).join('. ');
   }
   function monthNode() {
-    var r = rangeOf('month', state.day), table = el('table', 'tm-month'), head = el('tr'), body = el('tbody'), found = {}, thead = el('thead');
+    var r = rangeOf('month', state.day), table = el('table', 'tm-month'), head = el('tr'), body = el('tbody'), found = {}, thead = el('thead'), plan = planMarks(parts(state.day).y);
     holidays(r.from, r.to).forEach(function (x) { found[x.day] = x.items; });
     table.setAttribute('aria-labelledby', 'tm-period'); table.setAttribute('aria-describedby', 'tm-grid-help');
     weekdayOrder().forEach(function (wd) {
@@ -924,17 +1095,18 @@ Plan your leave before everyone else does.</p>
       var tr = el('tr');
       for (var day = w; day < w + 7; day++) {
         var td = el('td');
-        if (day >= r.from && day <= r.to) { td.appendChild(dayButton(day, found[day] || [])); }
+        if (day >= r.from && day <= r.to) { markPlan(td, plan, day).appendChild(dayButton(day, found[day] || [], plan)); }
         tr.appendChild(td);
       }
       body.appendChild(tr);
     }
     return table;
   }
-  function dayButton(day, items) {
+  function dayButton(day, items, plan) {
     var b = el('button', 'tm-day'), chips = el('span', 'tm-chips'), all = grouped(items), room = all.length > 3 ? 2 : 3;
     var codes = items.map(function (h) { return h.cc; }).filter(function (cc, i, list) { return list.indexOf(cc) === i; });
-    b.type = 'button'; b.setAttribute('data-day', day); b.setAttribute('aria-label', dayLabel(day, items));
+    var kind = longKind(plan, day), words = [kind === 'leave' ? t('labelLeave') : kind ? t('labelLong') : '', plan.quiet[day] ? t('labelQuiet') : ''].filter(Boolean);
+    b.type = 'button'; b.setAttribute('data-day', day); b.setAttribute('aria-label', [dayLabel(day, items)].concat(words).join('. '));
     b.setAttribute('aria-pressed', day === state.day ? 'true' : 'false'); b.tabIndex = day === state.day ? 0 : -1;
     if (day === today) { b.setAttribute('aria-current', 'date'); }
     mark(mark(mark(b, 'today', day === today), 'weekend', weekend(day)), 'off', mainOff(items));
@@ -968,18 +1140,21 @@ Plan your leave before everyone else does.</p>
 
   function markOf(items) { return mainOff(items) ? 'main' : items.some(isOff) ? 'other' : 'working'; }   // a day in the year view
   function yearNode() {
-    var y = parts(state.day).y, box = el('div', 'tm-year'), now = parts(today), gap = missing();
+    var y = parts(state.day).y, box = el('div', 'tm-year'), now = parts(today), gap = missing(), plan = planMarks(y);
     for (var mo = 0; mo < 12; mo++) {
       var b = el('button', 'tm-mini'), grid = el('span', 'tm-mini-days'), from = dayOf(y, mo, 1), to = from + monthLength(y, mo) - 1, found = {}, n = 0, day;
       holidays(from, to).forEach(function (x) { found[x.day] = markOf(x.items); n++; });
       b.type = 'button'; b.setAttribute('data-month', mo);
-      b.setAttribute('aria-label', gap && !n ? t('miniWait', { month: monthText(y, mo) }) : t('miniLabel', { month: monthText(y, mo), n: n }));
+      var breaks = [];
+      for (day = from; day <= to; day++) { if (plan.long[day] && breaks.indexOf(plan.long[day]) < 0) { breaks.push(plan.long[day]); } }
+      b.setAttribute('aria-label', gap && !n ? t('miniWait', { month: monthText(y, mo) }) : t('miniLabel', { month: monthText(y, mo), n: n }) + (breaks.length ? ' ' + t('miniLong', { n: breaks.length }) : ''));
       mark(b, 'current', now.y === y && now.mo === mo);
       b.appendChild(el('b', '', MONTHS_LONG[lang][mo]));
       weekdayOrder().forEach(function (wd) { grid.appendChild(el('span', 'tm-wd', DAYS[lang][wd].charAt(0))); });
       for (day = weekStart(from, state.monday); day <= to; day++) {
         var s = el('span', '', day < from ? '' : String(day - from + 1)), h = day < from ? null : found[day];
         if (h) { s.setAttribute('data-mark', h); }
+        if (day >= from) { markPlan(s, plan, day); }
         grid.appendChild(mark(s, 'today', day === today));
       }
       b.appendChild(grid); box.appendChild(b);
@@ -996,6 +1171,7 @@ Plan your leave before everyone else does.</p>
     $('key-month').hidden = state.view !== 'month' || !state.countries.length;
     $('key').hidden = state.view !== 'year' || !state.countries.length;
     if (!$('key').hidden) { put($('key-main'), t('keyMain', { country: countryName(mainCountry()) })); }
+    renderPlanKey();
     $('layout').setAttribute('data-view', state.view);
     ['week', 'month', 'year'].forEach(function (v) { $('as-' + v).setAttribute('aria-pressed', state.view === v ? 'true' : 'false'); });
     put($('period'), periodText(state.view, state.day, state.monday));
@@ -1005,6 +1181,39 @@ Plan your leave before everyone else does.</p>
     });
     put($('week-start'), t(state.monday ? 'startSunday' : 'startMonday'));   // what a click does, not the first day on screen now
     if (act !== $('date') && $('date').value !== isoOf(state.day)) { $('date').value = isoOf(state.day); }   // a field being typed in is left alone
+  }
+  // "04-09 06-07" -> "9 Apr \u2013 7 Jun", in the reader's language.
+  function spanText(x) {
+    function end(md) { return +md.slice(3) + '\u00a0' + MONTHS[lang][md.slice(0, 2) - 1]; }
+    return end(x.slice(0, 5)) + '\u00a0\u2013 ' + end(x.slice(6));
+  }
+  // Where to, and what quiet travel skips for that place.
+  function goingText(to) {
+    var peaks = [mainCountry(), to.cc].reduce(function (all, cc) { return all.concat(own(SEASONS, cc) ? SEASONS[cc].peak : []); }, []);
+    var vars = { n: NEAR_DAYS, peak: joinSpans(peaks).map(spanText).join(', '), rough: (to.rough || []).map(spanText).join(', ') };
+    if (!own(SEASONS, to.cc)) { return t('goingNoData', { place: placeText(to) }); }
+    return t(vars.rough ? 'goingRule' : 'goingRuleDry', vars);
+  }
+  function renderGoing(seen, quiet) {
+    var ready = seen && !!mainCountry() && !!daysOf(mainCountry()), sel = $('going');
+    $('going-box').hidden = !ready;
+    if (!ready) { return; }
+    var to = destination();
+    sel.textContent = '';
+    goingOptions(state.countries).forEach(function (x) { var o = el('option', '', placeText(x)); o.value = x.id; sel.appendChild(o); });
+    sel.value = to.id;
+    put($('going-note'), goingText(to) + (!quiet && daysOf(to.cc) ? ' ' + t('goingNone', { period: periodText(state.view, state.day, state.monday) }) : '') + (daysOf(to.cc) ? '' : ' ' + missing()));
+  }
+  // The key names only the highlights that are on screen.
+  function renderPlanKey() {
+    var box = $('body'), seen = state.view !== 'week';
+    var has = { long: seen && !!box.querySelector('[data-long]'), leave: seen && !!box.querySelector('[data-long="leave"]'), quiet: seen && !!box.querySelector('[data-quiet]') };
+    renderGoing(seen, has.quiet);
+    ['long', 'leave', 'quiet'].forEach(function (k) { $('key-' + k + '-item').hidden = !has[k]; });
+    $('plan-key').hidden = !(has.long || has.quiet);
+    if (has.long) { put($('key-long'), t('keyLong', { country: countryName(mainCountry()) })); }
+    if (has.quiet) { put($('key-quiet'), t('keyQuiet', { n: QUIET_DAYS })); }
+    $('china').hidden = !(has.long && mainCountry() === 'CN');
   }
   function focusBody(month) {
     var n = $('body').querySelector(state.view === 'year' ? '[data-month="' + (month || parts(state.day).mo) + '"]' : '[data-day="' + state.day + '"]');
@@ -1019,6 +1228,7 @@ Plan your leave before everyone else does.</p>
     box.appendChild(el('h3', 'tm-h3', longDate(state.day) + (state.day === today ? ' (' + t('today') + ')' : '')));
     if (hit) { box.appendChild(entriesNode(hit.items)); }
     if (!hit || missing()) { box.appendChild(el('p', 'tm-small', missing() || t('noneDay'))); }
+    planText(planMarks(parts(state.day).y), state.day).forEach(function (line) { box.appendChild(el('p', 'tm-small', line)); });
   }
 
   function renderList() {
@@ -1220,6 +1430,11 @@ Plan your leave before everyone else does.</p>
     hideToast(); applyStaticText(); renderAll();
   });
 
+  $('going').addEventListener('change', function () {
+    state.going = $('going').value; storage.keep(KEY_GOING, state.going, listKeys());
+    renderCalendar(); renderPicked(); announce($('going-note').textContent);
+  });
+
   // --- share: plain text for a chat
   function shareText(period, hits) {
     return [t('shareIntro', { period: period }) + ':'].concat(hits.map(function (hit) {
@@ -1324,7 +1539,7 @@ Plan your leave before everyone else does.</p>
     }
     function apart(fn) {
       var mine = { state: state, lists: lists, storage: storage, today: today }, box = {};
-      state = { view: 'month', day: today, monday: false, countries: [] }; lists = {};
+      state = { view: 'month', day: today, monday: false, countries: [], going: '' }; lists = {};
       storage = makeStorage(function () { return memory(box); });
       try { return fn(box); } finally { state = mine.state; lists = mine.lists; storage = mine.storage; today = mine.today; }
     }
@@ -1508,6 +1723,58 @@ Plan your leave before everyone else does.</p>
       eq(s.keep('choices', new Array(41).join('y'), ['list']), false); eq(s.ok(), false);
     });
 
+    // Holidays given as dates -> what longBreaks finds in May 2027, as "08..12 leave 10,11"
+    function breaks(cc, dates, leave) {
+      var set = dates.map(d);
+      return longBreaks(cc, function (x) { return set.indexOf(x) >= 0; }, d('2027-05-01'), d('2027-05-31'), leave).map(function (b) {
+        return isoOf(b.from).slice(8) + '..' + isoOf(b.to).slice(8) + (b.leave.length ? ' leave ' + b.leave.map(function (x) { return isoOf(x).slice(8); }).join() : '');
+      }).join('; ');
+    }
+    tc('TC-70', 'Long weekends, and leave only as a bridge', function () {
+      eq(breaks('PH', ['2027-05-14'], 0), '14..16'); eq(breaks('PH', ['2027-05-15'], 2), '', 'a holiday on a Saturday gives nothing');
+      eq(breaks('PH', ['2027-05-13'], 0), ''); eq(breaks('PH', ['2027-05-13'], 1), '13..16 leave 14');
+      eq(breaks('PH', ['2027-05-12'], 1), ''); eq(breaks('PH', ['2027-05-12'], 2), '08..12 leave 10,11');
+      eq(breaks('PH', ['2027-05-14', '2027-05-17'], 1), '14..17'); eq(breaks('SA', ['2027-05-13'], 0), '13..15', 'a Friday and Saturday weekend');
+    });
+    tc('TC-71', 'Quiet stretches have no busy day and are long enough', function () {
+      var busy = d('2027-05-10'), x = quietStretches(function (day) { return day === busy; }, d('2027-05-01'), d('2027-05-16'), 7);
+      eq(x.map(function (s) { return isoOf(s.from) + ' ' + isoOf(s.to); }).join(), '2027-05-01 2027-05-09');
+    });
+    tc('TC-72', 'Long weekends and quiet travel: what keeps a day from being quiet', function () {
+      apart(function () {
+        var home = indexList('PH', listWith({ '2027-02-11': 'Labor Day' })), away = indexList('JP', listWith({ '2027-02-23': 'Emperor\'s Birthday' }));
+        function why(p, iso) { return p.why(d(iso)).join(); }
+        state.countries = ['PH', 'JP']; lists.PH = { days: home }; lists.JP = { days: away };
+        var p = planMarks(2027);   // at home, in Manila
+        eq(['2027-02-10', '2027-02-11', '2027-02-12', '2027-02-14'].map(function (x) { return longKind(p, d(x)); }).join(), ',off,leave,off');
+        eq([why(p, '2027-02-09'), why(p, '2027-02-11'), why(p, '2027-02-16'), why(p, '2027-02-17')].join('|'), 'whyNear|whyHoliday|whyNear|');
+        eq([why(p, '2027-04-20'), why(p, '2027-07-07'), why(p, '2027-02-23')].join('|'), 'whyPeak|whyRough|', 'another country\'s holiday does not matter here');
+        eq(isoOf(p.quiet[d('2027-02-01')].from) + ' ' + isoOf(p.quiet[d('2027-02-01')].to), '2027-01-06 2027-02-08', 'two days after the New Year weekend'); yes(!p.quiet[d('2027-02-16')]);
+        state.going = 'JP'; p = planMarks(2027); eq([why(p, '2027-02-23'), why(p, '2027-04-01'), why(p, '2027-09-01')].join('|'), 'whyHoliday|whyPeak|whyRough');
+        lists.JP = { days: null, busy: false, failed: true }; p = planMarks(2027); eq([Object.keys(p.quiet).length, !!p.long[d('2027-02-11')]].join(), '0,true', 'no quiet dates without the destination\'s list');
+        state.going = ''; yes(!!planMarks(2027).quiet[d('2027-02-01')], 'a list not needed does not stop it');
+        state.countries = []; eq(Object.keys(planMarks(2027).long).length, 0);
+      });
+    });
+    tc('TC-73', 'Seasons, also across the new year', function () {
+      function at(span, iso) { return inSpans([span], d(iso)); }
+      eq([at('12-16 01-03', '2027-12-16'), at('12-16 01-03', '2028-01-03'), at('12-16 01-03', '2028-01-04'), at('12-16 01-03', '2027-12-15')].join(), 'true,true,false,false');
+      eq([at('12-01 02-29', '2027-02-28'), at('12-01 02-29', '2028-02-29'), at('12-01 02-29', '2027-03-01')].join(), 'true,true,false');
+      var ids = [];
+      Object.keys(SEASONS).forEach(function (cc) {
+        yes(own(COUNTRIES, cc)); SEASONS[cc].areas.forEach(function (a) { ids.push(a.id); });
+        SEASONS[cc].areas.reduce(function (all, a) { return all.concat(a.rough); }, SEASONS[cc].peak).forEach(function (x) { yes(/^\d\d-\d\d \d\d-\d\d$/.test(x), x); });
+      });
+      eq(ids.filter(function (id, i) { return ids.indexOf(id) === i; }).length, ids.length, 'each place has its own id');
+    });
+    tc('TC-75', 'Seasons that overlap are shown as one', function () {
+      eq(joinSpans(['12-16 01-03', '03-20 04-10', '04-09 06-07', '12-28 01-04']).join(), '03-20 06-07,12-16 01-04'); eq(joinSpans(['12-01 02-29']).join(), '12-01 02-29'); eq(joinSpans([]).length, 0);
+    });
+    tc('TC-74', 'Going to: the chosen countries, and the first place when the saved one is gone', function () {
+      eq(goingOptions(['PH', 'SG', 'TH']).map(function (x) { return x.id; }).join(), 'PH-west,PH-central,PH-east,PH-south,SG,TH,TH-gulf');
+      apart(function () { state.countries = ['PH', 'SG']; state.going = 'JP'; eq(destination().id, 'PH-west'); state.going = 'SG'; eq(placeText(destination()), 'Singapore'); });
+    });
+
     return (async function () {
       var out = [];
       for (var i = 0; i < tests.length; i++) {
@@ -1545,6 +1812,7 @@ Plan your leave before everyone else does.</p>
   $('lang').value = lang;
   var saved = readSaved(storage.get(KEY_FORM));
   if (saved) { state.view = saved.view; state.monday = saved.monday; state.countries = saved.countries; }
+  state.going = storage.get(KEY_GOING) || '';
   applyStaticText(); loadAll(false); renderAll();
   window.addEventListener('hashchange', showSelfTest);
   showSelfTest();
