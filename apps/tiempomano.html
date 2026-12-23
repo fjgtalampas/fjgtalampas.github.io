@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Chrome on Android: follow the phone's own text-size setting. Every size here is in rem, so the page reflows instead of overflowing. -->
+<meta name="text-scale" content="scale">
+<meta name="description" content="Holiday calendar that starts from the Philippines. See official holidays by week, month or year, and add other countries beside them.">
+<meta name="theme-color" content="#f2f1eb">
+<!-- Standalone page only. Leave this tag out if you paste the app into another page: a pasted page keeps its own policy.
+     Allows only this page's own inline code, inline images and the two hosts of the holiday lists. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://raw.githubusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+<!-- Standalone page only: the tab icon, the home-screen icon, and the marker that lets the script set the page's language and title. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f766e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round'%3E%3Crect x='44' y='52' width='92' height='84' rx='10'/%3E%3Cpath d='M44 80h92M64 38v20M116 38v20'/%3E%3C/g%3E%3Ccircle cx='108' cy='108' r='13' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX////+///+/v79/v79/f38/f31+fnw9vbv9vbu9va519VNmZMyioMff3cafHQTeHASeHASeG8ReHARd28Qd28Qd24Qdm4Pdm4Odm4MdW0LdGwLdGsLc2sFcWgCb2YAbWSfJNYIAAAE6klEQVR42u2c63ajIBSFUYeoeGMKY9WIvv9bDuZS8daSziFDZs7+1dWu03ylBM4mG8n7C4ogNEIjNEIjNEIjNEIjNEIjNEIjNEIjNEIjNEIj9H8BLeVzagChuei6upLOawChhRxVUXRjx93WQEKLXmUsTRkrFXdZAwktziUjF6W5LcF3akChfylGKA3DiJK06IWzGkhoPmaEXkeNEjZwVzWg0EKx8AYQhqeik45qIKFlV6QkvAKQKMpshu07NdDQ8QxAbKEfroGGTr4BnSA0QnsIXUutt3YFUMkvdVDjHppXvO20WlUuAMam+1IHNaLitUtoLtU4lMWkMl8sX7yw0H6N/pVNVbuCFmLoM8bSRCtO4vvLTzrpb3yp/Rrd8mV8bLgbaN4PGSNOlGbvjzR99tCVKjRySGkUXmW+ahDaaa+GUjphjxU8dDXmKaGRm5HWrSrNRg4NzVWe3NtKF6IhsacmtjZJN2gOmad5Z7/b2EIPzC2zniJhWp4lIDQfMtfMj5gZO2ipmHvoycz0EgyaqyyKtmtVYLyerTY1gTnUlusesVvuzIGe8cP7H/HIeK5rqDk/lACDXrwNAxKk0/4bp5eFigTT1mCxiSd7NXF6IsH896Slldm1gZZtaRhSwvJb+5Olkz/VGFlVWGqnhs3/upBmVrs5edTEhqd8bM66ozy3Q8E0wonlY9vZaVNzbpVKP6htjQF58LhA/wuLRlya91p3UEWW5UrxWlpqU1NXxsIEDJ3M0Ml8yCL4eRh68ZBrWteIZ0PrH3H+8IncsuYvQP+5EBqhERqhERocun2TcOLPgS6VbX9ko3Z8BnSclwWkKvfQGjtOLFt+O1+QmJ7IFbTLUwR30CGwCI40QiP0fwIdASvAkd7fxk8ZsJirwxoDOq3GAVBqfE5r2lQcThWaAIRGaIT+F6Hr3RSNz9C3RM42ReMv9EciZ5ui8RV6TuTspGg8hV4lclYpGj+hF4mcbYrGS+hNImeVovERei+Rs0jReAi9n8gxUzQ+Qu8ncowUjX/Qh4mcOUXjH/RhImdO0XgHvUrkLIf6tu55B71M5KznxzVF4x30J8G4jxSNb9CLRM522bumaLyDNhM5R6dJHkInrwh9PD2i0E/oBdDmjRgXZ+npkhccQP8g7Fz7ubnoXfxwc2Gebi6y+ZkGP/andJSrNz97j8MtcY6VetgwNc1uwF3brttA+9hP65YpiMLjdslTuzVdq129GYNpcki/jW2mRzZYWkQ2vHsNPY31lJqml18wXb7WZly9C98Pa4aSxdOsiC6OgOoYsnES6eux2CV+PMWmCYkZm2LIr3AAKXk/qnL6zLDQXwjxIke9shKd0p8a9nUlXulQXQr9qaH8S4fqadG+yMcXH7YpDE6FqgSYuBycQS+ujPQKUINxNHJ3MzCXc9Tico4+zwfUjpuBugZlOBDg5EewdTMwF86WDiSigIp23AwI9CcOBDRYc3czMPcRPzmUA71EaXdJzvYS5YEDgb1kSy0H2vaO7YEDgR1o66vj5A8cCOgaYroZwMvuawcCfG3ccDNwjxVYOBDQybxxM5APcDAcCKS2bgbyURmGA4HU1s2APpRkdiCQ2roZ4Me/3B0IpLZuBv5BOxcHAimJD65EaIRGaIRGaIRGaIRGaIRGaIRGaIRGaIRGaIRGaIRGaIRG6FeH/g3hCVcf8c0bYwAAAABJRU5ErkJggg==">
+<meta name="tiempomano-standalone" content="">
+<title>TiempoMano – Holiday calendar</title>
+
+<!-- Standalone page only. Leave this out if you paste the app into another page. -->
+<style>
+  body { margin: 0; background: #f2f1eb; }
+  /* iPhone and iPad: follow Settings > Accessibility > Larger Text. Every size in the app is in rem, so it all scales. */
+  @supports (font: -apple-system-body) and (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
+</style>
+
+<!-- BEGIN TiempoMano style -->
+<style>
+  /* Every rule starts with ".tm-app", so nothing here can leak into a host page. */
+
+  /* ============================================================================================
+     1. TOKENS
+     Layer 1 = palette (raw values, shared with TropaTyme, PesoBryde and JettoLaggo). Layer 2 = roles (what components use).
+     ============================================================================================ */
+  .tm-app {
+    --tm-n-0: #ffffff;  --tm-n-50: #fafaf7;  --tm-n-100: #f2f1eb; --tm-n-200: #e4e1d8;
+    --tm-n-500: #7f7b70; --tm-n-600: #6b685f; --tm-n-700: #5a574f; --tm-n-900: #1f2933;
+    --tm-teal-50: #e6f2ef; --tm-teal-600: #0f766e; --tm-teal-800: #115e59;
+    --tm-amber-700: #9a4a07; --tm-amber-50: #fcf1d3;
+    --tm-green-700: #15803d; --tm-red-700: #b91c1c; --tm-red-50: #fdecec; --tm-blue-700: #1d4ed8;
+
+    --tm-bg: var(--tm-n-100); --tm-surface: var(--tm-n-50); --tm-field: var(--tm-n-0);
+    --tm-text: var(--tm-n-900); --tm-muted: var(--tm-n-700); --tm-faint: var(--tm-n-600);
+    --tm-line: var(--tm-n-200); --tm-edge: var(--tm-n-500);
+    --tm-primary: var(--tm-teal-600); --tm-primary-strong: var(--tm-teal-800); --tm-primary-soft: var(--tm-teal-50); --tm-on-primary: var(--tm-n-0);
+    --tm-success: var(--tm-green-700); --tm-warning: var(--tm-amber-700); --tm-warning-soft: var(--tm-amber-50);
+    --tm-error: var(--tm-red-700); --tm-error-soft: var(--tm-red-50); --tm-info: var(--tm-blue-700); --tm-focus: var(--tm-teal-800);
+
+    --tm-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --tm-fs-xs: .875rem; --tm-fs-sm: .9375rem; --tm-fs-md: 1rem; --tm-fs-lg: 1.125rem; --tm-fs-xl: 1.375rem;   /* one step larger than the siblings: a calendar is read at a glance */
+    --tm-lh: 1.4; --tm-lh-tight: 1.2;
+    --tm-1: .25rem; --tm-2: .5rem; --tm-3: .75rem; --tm-4: 1rem;
+    --tm-r-sm: .375rem; --tm-r-md: .5rem;
+    --tm-target: 2.375rem; --tm-target-sm: 2.125rem; --tm-control: 2.5rem; --tm-gutter: .5rem; --tm-dur: 150ms;
+
+    box-sizing: border-box; container: tm-app / inline-size;
+    width: 100%; max-width: 80rem; margin: 0 auto;
+    padding: var(--tm-2) max(var(--tm-gutter), env(safe-area-inset-right)) var(--tm-4) max(var(--tm-gutter), env(safe-area-inset-left));
+    background: var(--tm-bg); color: var(--tm-text); color-scheme: light; text-align: left;
+    font: 400 var(--tm-fs-md) / var(--tm-lh) var(--tm-font);
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  /* Touch screens: every button at least 44 px tall */
+  @media (pointer: coarse) {
+    .tm-app { --tm-target: 2.75rem; --tm-target-sm: 2.75rem; --tm-control: 2.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tm-app { --tm-dur: 0s; } }
+
+  /* ============================================================================================
+     2. BASE
+     ============================================================================================ */
+  .tm-app *, .tm-app *::before, .tm-app *::after { box-sizing: border-box; }
+  .tm-app [hidden] { display: none !important; } /* the one !important: component display rules must never beat the hidden attribute */
+  .tm-app h1, .tm-app h2, .tm-app h3, .tm-app p, .tm-app ul { margin: 0; }
+  .tm-app ul { padding: 0; list-style: none; }
+  .tm-app button, .tm-app select, .tm-app input { letter-spacing: normal; text-transform: none; }   /* a host page may style these */
+  .tm-app :focus-visible { outline: 3px solid var(--tm-focus); outline-offset: 2px; }
+  .tm-app .tm-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .tm-app .tm-flag { flex: none; width: 1.25rem; height: .8333rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(31, 41, 51, .3); }
+  .tm-app .tm-ico { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tm-app .tm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .tm-app a { color: var(--tm-primary-strong); text-underline-offset: .15em; }
+  .tm-app .tm-small { font-size: var(--tm-fs-xs); color: var(--tm-muted); }
+
+  /* ============================================================================================
+     3. COMPONENTS
+     ============================================================================================ */
+  /* Header */
+  .tm-app .tm-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tm-1) var(--tm-3); margin: 0 0 var(--tm-2); padding: var(--tm-2) var(--tm-3); border-radius: var(--tm-r-md); background: var(--tm-primary); color: var(--tm-on-primary); }
+  .tm-app .tm-header > .tm-ico { width: 1.875rem; height: 1.875rem; }
+  .tm-app .tm-brand { display: grid; flex: 1 1 10rem; min-width: 0; }
+  .tm-app .tm-title { font-size: var(--tm-fs-xl); line-height: var(--tm-lh-tight); font-weight: 700; }
+  .tm-app .tm-subtitle { font-size: var(--tm-fs-xs); line-height: 1.25; white-space: pre-line; }   /* one sentence per line */
+  /* Wide enough for the description to sit beside the name, as in TropaTyme and PesoBryde. The buttons drop a row before the sentences are squeezed. */
+  @container tm-app (min-width: 36rem) { .tm-app .tm-brand { display: flex; flex-basis: auto; align-items: center; gap: var(--tm-3); } }
+  .tm-app .tm-head-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tm-2); margin-left: auto; }
+  .tm-app .tm-header .tm-button { min-height: var(--tm-target-sm); padding: 2px var(--tm-2); border-color: var(--tm-on-primary); background: transparent; color: var(--tm-on-primary); }
+  .tm-app .tm-header .tm-button:hover { background: var(--tm-primary-strong); }
+  .tm-app .tm-header .tm-button[aria-pressed="true"] { background: var(--tm-on-primary); color: var(--tm-primary-strong); }
+  .tm-app .tm-lang { display: inline-flex; align-items: center; gap: var(--tm-1); }
+  .tm-app .tm-lang-select { min-height: var(--tm-target-sm); margin: 0; padding: 2px var(--tm-1); border: 1px solid var(--tm-on-primary); border-radius: var(--tm-r-sm); background: var(--tm-primary); color: var(--tm-on-primary); font: 600 var(--tm-fs-sm) / var(--tm-lh-tight) var(--tm-font); cursor: pointer; }
+  .tm-app .tm-header :focus-visible { outline-color: var(--tm-on-primary); }
+  @container tm-app (max-width: 27rem) { .tm-app .tm-lang > .tm-ico { display: none; } .tm-app .tm-head-tools { gap: var(--tm-1); } }
+
+  /* Toast */
+  .tm-app .tm-toast { position: fixed; z-index: 10; left: 50%; bottom: max(var(--tm-4), env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: var(--tm-1) var(--tm-3); width: max-content; max-width: min(34rem, calc(100% - 2rem)); padding: var(--tm-2) var(--tm-3); border: 1px solid var(--tm-line); border-left: 5px solid var(--tm-info); border-radius: var(--tm-r-sm); background: var(--tm-field); box-shadow: 0 4px 16px rgba(31, 41, 51, .2); font-size: var(--tm-fs-sm); }
+  .tm-app .tm-toast[data-at="top"] { top: max(var(--tm-4), env(safe-area-inset-top)); bottom: auto; }   /* a country was added or removed: keep clear of the controls at the end of the page */
+  .tm-app .tm-toast-text { flex: 1 1 12rem; min-width: 0; font-weight: 600; }
+  .tm-app .tm-toast .tm-ico { color: var(--tm-info); }
+
+  /* Layout: one column at every width, so the calendar always gets the full page */
+  .tm-app .tm-layout { display: grid; gap: var(--tm-3); grid-template-columns: minmax(0, 1fr); }
+  .tm-app .tm-card { display: flex; flex-direction: column; gap: var(--tm-3); min-width: 0; padding: var(--tm-3); border: 1px solid var(--tm-line); border-radius: var(--tm-r-md); background: var(--tm-surface); }
+  @container tm-app (min-width: 46rem) { .tm-app .tm-card { padding: var(--tm-4); } }
+
+  /* Fields and buttons */
+  .tm-app .tm-label { font-weight: 600; font-size: var(--tm-fs-sm); }
+  .tm-app .tm-input, .tm-app .tm-select { width: 100%; min-width: 0; min-height: var(--tm-control); margin: 0; padding: var(--tm-1) var(--tm-2); border: 1px solid var(--tm-edge); border-radius: var(--tm-r-sm); background: var(--tm-field); color: var(--tm-text); font: 400 var(--tm-fs-md) / var(--tm-lh-tight) var(--tm-font); }
+  @media (pointer: coarse) { .tm-app .tm-input, .tm-app .tm-select { font-size: max(1rem, 16px); } }
+  .tm-app .tm-select { cursor: pointer; }
+  .tm-app .tm-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--tm-1); min-height: var(--tm-target); margin: 0; padding: var(--tm-1) var(--tm-3); cursor: pointer; border: 1px solid var(--tm-primary); border-radius: var(--tm-r-sm); background: var(--tm-field); color: var(--tm-primary-strong); font: 600 var(--tm-fs-sm) / var(--tm-lh-tight) var(--tm-font); text-align: center; transition: background-color var(--tm-dur); }
+  .tm-app .tm-button:hover { background: var(--tm-primary-soft); }
+  .tm-app .tm-button[aria-pressed="true"] { background: var(--tm-primary); color: var(--tm-on-primary); }
+  .tm-app .tm-button[aria-disabled="true"] { cursor: not-allowed; border-color: var(--tm-line); background: var(--tm-surface); color: var(--tm-muted); }
+  .tm-app .tm-link { display: inline-block; min-height: 1.5rem; margin: 0; padding: 0; border: 0; background: none; color: var(--tm-primary-strong); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+  @media (pointer: coarse) { .tm-app .tm-link { display: inline-flex; align-items: center; min-height: var(--tm-target); padding: 0 .25rem; } .tm-app .tm-days .tm-link { margin: -.5rem 0 -.5rem -.25rem; } }
+
+  /* The calendar's controls */
+  .tm-app .tm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tm-2); }
+  .tm-app .tm-views { display: flex; }
+  .tm-app .tm-views .tm-button { border-radius: 0; margin-left: -1px; }
+  .tm-app .tm-views .tm-button:first-child { margin-left: 0; border-radius: var(--tm-r-sm) 0 0 var(--tm-r-sm); }
+  .tm-app .tm-views .tm-button:last-child { border-radius: 0 var(--tm-r-sm) var(--tm-r-sm) 0; }
+  .tm-app .tm-views :focus-visible { position: relative; z-index: 1; }
+  .tm-app .tm-goto { display: flex; align-items: center; gap: var(--tm-2); margin-left: auto; }
+  .tm-app .tm-goto .tm-input { width: auto; min-height: var(--tm-target); }
+  .tm-app .tm-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--tm-2); }
+  .tm-app .tm-bar .tm-button { width: 2.75rem; padding: 0; }
+  .tm-app .tm-period { font-size: 1.5rem; line-height: var(--tm-lh-tight); font-weight: 700; text-align: center; }
+  .tm-app .tm-note { color: var(--tm-warning); font-size: var(--tm-fs-sm); font-weight: 600; }
+  /* "pan-y" keeps the page scrolling when a finger moves up or down over the calendar; a sideways swipe turns the page of the calendar. */
+  .tm-app .tm-body { touch-action: pan-y; --tm-fs-xs: .8125rem; --tm-fs-md: .875rem; --tm-fs-lg: 1rem; }   /* smaller than the rest of the page, so whole names fit; 13 px at the least */
+
+  /* Month */
+  .tm-app .tm-month { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .tm-app .tm-month th { padding: var(--tm-1) 0; color: var(--tm-muted); font-size: var(--tm-fs-xs); font-weight: 600; text-align: center; }
+  .tm-app .tm-month td { padding: 0; border-top: 1px solid var(--tm-line); vertical-align: top; }
+  .tm-app .tm-day { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-height: 3rem; margin: 0; padding: 2px 0; border: 0; border-radius: var(--tm-r-sm); background: none; color: var(--tm-text); font: 400 var(--tm-fs-xs) / var(--tm-lh-tight) var(--tm-font); cursor: pointer; }
+  .tm-app .tm-day:hover, .tm-app .tm-day[aria-pressed="true"] { background: var(--tm-primary-soft); }
+  .tm-app .tm-day[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--tm-primary); }
+  .tm-app .tm-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75em; height: 1.75em; border-radius: 1em; font-size: var(--tm-fs-lg); font-variant-numeric: tabular-nums; }
+  .tm-app [data-weekend="true"] > .tm-num { color: var(--tm-muted); }
+  .tm-app [data-off="true"] > .tm-num { color: var(--tm-error); font-weight: 700; }   /* a day off, as on a printed calendar */
+  .tm-app [data-today="true"] > .tm-num { background: var(--tm-primary); color: var(--tm-on-primary); font-weight: 700; }
+  .tm-app .tm-flags { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+  .tm-app .tm-rest { font-size: var(--tm-fs-xs); font-weight: 600; line-height: 1; }
+  .tm-app .tm-day > .tm-flags .tm-flag { width: 1.0625rem; height: .7083rem; }
+  .tm-app .tm-day > .tm-flags { padding-bottom: 3px; }
+  .tm-app .tm-chips, .tm-app .tm-key-month { display: none; }
+  @container tm-app (min-width: 46rem) {
+    .tm-app .tm-month th { padding-left: var(--tm-2); text-align: left; }
+    .tm-app .tm-day { align-items: stretch; min-height: 6.5rem; padding: var(--tm-1); }
+    .tm-app .tm-num { align-self: flex-start; }
+    .tm-app .tm-day > .tm-flags { display: none; }
+    .tm-app .tm-chips { display: grid; gap: 3px; width: 100%; grid-template-columns: minmax(0, 1fr); }
+    /* Dark text on a plain, light block: the main country's days off are tinted, the others are white */
+    .tm-app .tm-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 2px .375rem; padding: 3px .375rem; border: 1px solid var(--tm-line); border-radius: var(--tm-r-sm); background: var(--tm-field); color: var(--tm-text); font-weight: 500; line-height: 1.3; text-align: left; }
+    .tm-app .tm-chip[data-main="true"] { border-color: transparent; background: #d3e9e4; font-weight: 600; }
+    .tm-app .tm-chip[data-working="true"] { border-style: dashed; border-color: var(--tm-edge); background: none; }
+    .tm-app .tm-chip .tm-flags { justify-content: flex-start; }
+    .tm-app .tm-chip-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; flex: 1 1 5rem; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
+    .tm-app .tm-chip-status { flex: 1 0 100%; color: var(--tm-muted); font-weight: 500; }
+    .tm-app .tm-key-month:not([hidden]) { display: block; }
+    .tm-app .tm-more { padding-left: .375rem; color: var(--tm-muted); font-weight: 600; text-align: left; }
+  }
+
+  /* Week: a list of days on phones, seven columns when there is room */
+  .tm-app .tm-week { display: grid; }
+  .tm-app .tm-week > li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: var(--tm-2); align-items: center; min-height: 3.25rem; padding: var(--tm-1) 0; border-top: 1px solid var(--tm-line); }
+  .tm-app .tm-weekday { display: flex; flex-direction: column; align-items: center; font-size: var(--tm-fs-xs); }
+  .tm-app .tm-weekday > :not(.tm-num) { color: var(--tm-muted); }
+  @container tm-app (min-width: 46rem) {
+    .tm-app .tm-week { grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--tm-line); }
+    .tm-app .tm-week > li { display: flex; flex-direction: column; align-items: stretch; min-height: 18rem; padding: var(--tm-2) var(--tm-1); border-top: 0; }
+    .tm-app .tm-week > li + li { border-left: 1px solid var(--tm-line); }
+    .tm-app .tm-week .tm-num { align-self: center; }
+    .tm-app .tm-week .tm-entry { padding: var(--tm-1) var(--tm-2); border: 1px solid var(--tm-line); border-radius: var(--tm-r-sm); background: var(--tm-field); }
+    .tm-app .tm-week .tm-whos { flex-direction: column; }
+  }
+
+  /* Year: twelve small months. Each is one button that opens the month. */
+  .tm-app .tm-year { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tm-2); }
+  .tm-app .tm-mini { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; width: 100%; height: 100%; margin: 0; padding: var(--tm-1); border: 1px solid var(--tm-line); border-radius: var(--tm-r-sm); background: var(--tm-field); color: var(--tm-text); font: 400 var(--tm-fs-xs) / var(--tm-lh-tight) var(--tm-font); text-align: left; cursor: pointer; }
+  .tm-app .tm-mini:hover { border-color: var(--tm-primary); }
+  .tm-app .tm-mini b { display: block; padding: 0 var(--tm-1) var(--tm-1); font-size: var(--tm-fs-md); }
+  .tm-app .tm-mini[data-current="true"] b { color: var(--tm-primary-strong); text-decoration: underline; text-underline-offset: .2em; }
+  .tm-app .tm-mini-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; font-variant-numeric: tabular-nums; }
+  .tm-app .tm-mini-days span { display: flex; align-items: center; justify-content: center; height: 1.6em; border-radius: 3px; }
+  .tm-app .tm-mini-days .tm-wd { color: var(--tm-muted); font-weight: 600; }
+  /* Main country's day off: solid. Another country's: tinted. A special working day: outline. */
+  .tm-app [data-mark="main"] { background: var(--tm-primary); color: var(--tm-on-primary); font-weight: 700; }
+  .tm-app [data-mark="other"] { background: #d3e9e4; color: var(--tm-primary-strong); font-weight: 700; }
+  .tm-app [data-mark="working"] { box-shadow: inset 0 0 0 1px var(--tm-primary); }
+  .tm-app .tm-legend i { flex: none; width: 1rem; height: 1rem; border-radius: 3px; }
+  .tm-app .tm-mini-days [data-today="true"] { outline: 2px solid var(--tm-text); outline-offset: -1px; font-weight: 700; }
+  @container tm-app (min-width: 46rem) { .tm-app .tm-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tm-3); } .tm-app .tm-mini { padding: var(--tm-2); } }
+  @container tm-app (min-width: 62rem) { .tm-app .tm-year { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* One holiday: its name, then every country that has it, each with its flag */
+  .tm-app .tm-entries { display: grid; gap: var(--tm-3); min-width: 0; }
+  .tm-app .tm-entry { min-width: 0; }
+  .tm-app .tm-whos { display: flex; flex-wrap: wrap; gap: 2px var(--tm-3); }
+  .tm-app .tm-who { display: inline-flex; align-items: baseline; gap: .375rem; min-width: 0; }
+  .tm-app .tm-who .tm-flag { position: relative; top: .1rem; }
+  .tm-app .tm-entry p { min-width: 0; overflow-wrap: anywhere; }
+  .tm-app .tm-entry b { font-weight: 600; }
+  .tm-app .tm-tag[data-status] { background: #d3e9e4; color: var(--tm-primary-strong); }
+  .tm-app .tm-tag[data-status="statusSome"] { background: none; box-shadow: inset 0 0 0 1px var(--tm-primary); }
+  .tm-app .tm-tag[data-status="statusWorking"] { background: none; color: var(--tm-text); outline: 1px dashed var(--tm-edge); outline-offset: -1px; }
+  .tm-app .tm-tag { display: inline-block; padding: 0 var(--tm-1); border-radius: var(--tm-r-sm); background: var(--tm-warning-soft); color: var(--tm-warning); font-size: var(--tm-fs-xs); font-weight: 700; }
+  .tm-app .tm-picked { display: grid; gap: var(--tm-2); padding: var(--tm-2); border-radius: var(--tm-r-sm); background: var(--tm-primary-soft); }
+  .tm-app .tm-h3 { font-size: var(--tm-fs-md); font-weight: 700; }
+  .tm-app .tm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tm-1) var(--tm-3); }
+  .tm-app .tm-legend > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--tm-1) var(--tm-3); min-width: 0; }
+  .tm-app #tm-key > span { flex-wrap: nowrap; gap: .375rem; }
+
+  /* Lists of days */
+  .tm-app .tm-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tm-2); }
+  .tm-app .tm-h2 { min-width: 0; font-size: var(--tm-fs-lg); font-weight: 700; }
+  .tm-app .tm-head .tm-h2 { flex: 1 1 8rem; }
+  .tm-app .tm-days > li { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); gap: var(--tm-2); align-items: baseline; padding: var(--tm-2) 0; border-top: 1px solid var(--tm-line); }
+  .tm-app .tm-days .tm-group { display: block; padding: var(--tm-3) 0 var(--tm-1); border-top: 0; border-bottom: 2px solid var(--tm-primary); color: var(--tm-primary-strong); }
+  .tm-app .tm-days .tm-group + li { border-top: 0; }
+  .tm-app .tm-group h3 { font-size: var(--tm-fs-sm); line-height: var(--tm-lh-tight); font-weight: 700; }
+  .tm-app .tm-days [data-past="true"] .tm-entry b { font-weight: 400; }
+
+  /* The next day off says how far away it is */
+  .tm-app .tm-soon { display: inline-block; padding: 1px var(--tm-2); border-radius: 1rem; background: var(--tm-primary); color: var(--tm-on-primary); font-size: var(--tm-fs-xs); font-weight: 700; }
+  @container tm-app (min-width: 46rem) { .tm-app .tm-days > li { grid-template-columns: 9rem minmax(0, 1fr); } }
+
+  /* Countries */
+  .tm-app .tm-countries li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--tm-2); align-items: center; padding: var(--tm-1) 0; border-top: 1px solid var(--tm-line); }
+  .tm-app .tm-add { display: grid; gap: var(--tm-1); }
+  .tm-app .tm-add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--tm-2); align-items: center; }
+
+  /* With room, the countries sit in columns, and the status beside "Add a country" */
+  @container tm-app (min-width: 46rem) {
+    .tm-app .tm-countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 0 var(--tm-4); }
+    .tm-app .tm-country-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--tm-4); align-items: end; }
+  }
+  .tm-app .tm-country-tools { display: grid; gap: var(--tm-3); }
+
+  /* Status: meaning always comes from the words and the icon, never colour alone */
+  .tm-app .tm-status { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tm-1) var(--tm-2); align-items: center; padding: var(--tm-1) var(--tm-2); border: 1px solid var(--tm-line); border-left: 5px solid var(--tm-info); border-radius: var(--tm-r-sm); background: var(--tm-field); font-size: var(--tm-fs-sm); }
+  .tm-app .tm-status > .tm-ico { color: var(--tm-info); }
+  .tm-app .tm-status .tm-button { grid-column: 2; justify-self: start; min-height: var(--tm-target-sm); padding: 2px var(--tm-2); }
+  .tm-app .tm-status[data-kind="ok"] { border-left-color: var(--tm-success); }
+  .tm-app .tm-status[data-kind="ok"] > .tm-ico { color: var(--tm-success); }
+  .tm-app .tm-status[data-kind="warn"] { border-left-color: var(--tm-warning); background: var(--tm-warning-soft); }
+  .tm-app .tm-status[data-kind="warn"] > .tm-ico { color: var(--tm-warning); }
+
+  /* Very narrow, or a phone with large text: everything stacks instead of running off the side */
+  @container tm-app (max-width: 19rem) {
+    .tm-app .tm-card { padding: .5rem; }
+    .tm-app .tm-year, .tm-app .tm-add-row, .tm-app .tm-days > li { grid-template-columns: minmax(0, 1fr); }
+    .tm-app .tm-goto { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-left: 0; }
+    .tm-app .tm-goto .tm-input { width: 100%; }
+    .tm-app .tm-views { flex-wrap: wrap; } .tm-app .tm-head-tools { margin-left: 0; }
+    .tm-app .tm-button { max-width: 100%; }
+    .tm-app .tm-num { min-width: 0; font-size: var(--tm-fs-xs); }
+    .tm-app .tm-month th { overflow: hidden; }
+    .tm-app .tm-period { font-size: var(--tm-fs-xl); }
+    .tm-app .tm-countries li { grid-template-columns: auto minmax(0, 1fr); } .tm-app .tm-countries .tm-button { grid-column: 2; justify-self: start; }
+    .tm-app p, .tm-app h1, .tm-app h2, .tm-app h3, .tm-app .tm-legend { overflow-wrap: anywhere; }
+  }
+
+  .tm-app .tm-foot { display: grid; gap: 2px; text-align: center; }
+  .tm-app .tm-foot p { white-space: pre-line; }   /* one sentence per line */
+  .tm-app .tm-alert { margin: 0 0 var(--tm-2); padding: var(--tm-3); border: 1px solid var(--tm-error); border-left-width: 5px; border-radius: var(--tm-r-sm); background: var(--tm-error-soft); }
+
+  /* Self-test (only shown at #selftest) */
+  .tm-app .tm-selftest { margin: 0 0 var(--tm-2); padding: var(--tm-3); border: 2px solid var(--tm-primary); border-radius: var(--tm-r-md); background: var(--tm-field); }
+  .tm-app .tm-st-item { display: grid; grid-template-columns: 4rem 2.5rem 1fr; gap: var(--tm-2); font-size: var(--tm-fs-xs); }
+  .tm-app .tm-st-item[data-pass="false"] { color: var(--tm-error); font-weight: 700; }
+  .tm-app .tm-st-detail { grid-column: 3; }
+</style>
+<!-- END TiempoMano style -->
+</head>
+<body>
+
+<!-- BEGIN TiempoMano markup -->
+<div class="tm-app" id="tm-app" lang="en">
+
+  <!-- Tabler Icons (MIT), outline set, inlined as a sprite so the page works offline. Each icon is decorative and sits next to text or a label. -->
+  <svg class="tm-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tm-i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3l0 4"/><path d="M8 3l0 4"/><path d="M4 11l16 0"/><path d="M8 15h2v2h-2z"/></symbol>
+    <symbol id="tm-i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol>
+    <symbol id="tm-i-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol>
+    <symbol id="tm-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+    <symbol id="tm-i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol>
+    <symbol id="tm-i-check" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol>
+    <symbol id="tm-i-rotate" viewBox="0 0 24 24"><path d="M15 4.55a8 8 0 0 0 -6 14.9m0 -4.45v5h-5"/><path d="M18.37 7.16l0 .01"/><path d="M13 19.94l0 .01"/><path d="M16.84 18.37l0 .01"/><path d="M19.37 15.1l0 .01"/><path d="M19.94 11l0 .01"/></symbol>
+    <symbol id="tm-i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
+    <symbol id="tm-i-share" viewBox="0 0 24 24"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></symbol>
+    <symbol id="tm-i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
+
+    <!-- Flags: simple drawings from PesoBryde, not exact. Drawn here because Windows has no flag emoji. The country's name is always given too. -->
+    <symbol id="tm-f-PH" viewBox="0 0 30 20"><rect fill="#0038a8" x="0" y="0" width="30" height="10"/><rect fill="#ce1126" x="0" y="10" width="30" height="10"/><polygon fill="#fff" points="0,0 0,20 17.3,10"/><circle fill="#fcd116" cx="5" cy="10" r="2.2"/><g fill="#fcd116"><polygon points="1.90,1.80 2.24,2.84 3.33,2.84 2.44,3.48 2.78,4.51 1.90,3.87 1.02,4.51 1.36,3.48 0.47,2.84 1.56,2.84"/><polygon points="1.90,15.20 2.24,16.24 3.33,16.24 2.44,16.88 2.78,17.91 1.90,17.27 1.02,17.91 1.36,16.88 0.47,16.24 1.56,16.24"/><polygon points="13.20,8.50 13.54,9.54 14.63,9.54 13.74,10.18 14.08,11.21 13.20,10.57 12.32,11.21 12.66,10.18 11.77,9.54 12.86,9.54"/></g></symbol>
+    <symbol id="tm-f-JP" viewBox="0 0 30 20"><rect fill="#fff" x="0" y="0" width="30" height="20"/><circle fill="#bc002d" cx="15" cy="10" r="6"/></symbol>
+    <symbol id="tm-f-TH" viewBox="0 0 30 20"><rect fill="#a51931" x="0" y="0" width="30" height="20"/><rect fill="#f4f5f8" x="0" y="3.33" width="30" height="13.34"/><rect fill="#2d2a4a" x="0" y="6.67" width="30" height="6.66"/></symbol>
+    <symbol id="tm-f-MY" viewBox="0 0 30 20"><rect fill="#cc0001" x="0" y="0.0" width="30" height="1.448"/><rect fill="#fff" x="0" y="1.428" width="30" height="1.448"/><rect fill="#cc0001" x="0" y="2.857" width="30" height="1.448"/><rect fill="#fff" x="0" y="4.285" width="30" height="1.448"/><rect fill="#cc0001" x="0" y="5.714" width="30" height="1.448"/><rect fill="#fff" x="0" y="7.142" width="30" height="1.448"/><rect fill="#cc0001" x="0" y="8.571" width="30" height="1.448"/><rect fill="#fff" x="0" y="10.0" width="30" height="1.448"/><rect fill="#cc0001" x="0" y="11.428" width="30" height="1.448"/><rect fill="#fff" x="0" y="12.857" width="30" height="1.448"/><rect fill="#cc0001" x="0" y="14.285" width="30" height="1.448"/><rect fill="#fff" x="0" y="15.714" width="30" height="1.448"/><rect fill="#cc0001" x="0" y="17.142" width="30" height="1.448"/><rect fill="#fff" x="0" y="18.571" width="30" height="1.448"/><rect fill="#010066" x="0" y="0" width="15" height="11.43"/><circle fill="#fc0" cx="5.3" cy="5.7" r="3.5"/><circle fill="#010066" cx="6.3" cy="5.7" r="2.9"/><g fill="#fc0"><polygon points="9.60,3.20 10.16,4.93 11.98,4.93 10.51,6.00 11.07,7.72 9.60,6.66 8.13,7.72 8.69,6.00 7.22,4.93 9.04,4.93"/></g></symbol>
+    <symbol id="tm-f-US" viewBox="0 0 30 20"><rect fill="#b22234" x="0" y="0.0" width="30" height="1.558"/><rect fill="#fff" x="0" y="1.538" width="30" height="1.558"/><rect fill="#b22234" x="0" y="3.076" width="30" height="1.558"/><rect fill="#fff" x="0" y="4.615" width="30" height="1.558"/><rect fill="#b22234" x="0" y="6.153" width="30" height="1.558"/><rect fill="#fff" x="0" y="7.692" width="30" height="1.558"/><rect fill="#b22234" x="0" y="9.230" width="30" height="1.558"/><rect fill="#fff" x="0" y="10.769" width="30" height="1.558"/><rect fill="#b22234" x="0" y="12.307" width="30" height="1.558"/><rect fill="#fff" x="0" y="13.846" width="30" height="1.558"/><rect fill="#b22234" x="0" y="15.384" width="30" height="1.558"/><rect fill="#fff" x="0" y="16.923" width="30" height="1.558"/><rect fill="#b22234" x="0" y="18.461" width="30" height="1.558"/><rect fill="#3c3b6e" x="0" y="0" width="13" height="10.77"/><g fill="#fff"><circle cx="1.6" cy="1.4" r=".6"/><circle cx="3.8" cy="1.4" r=".6"/><circle cx="6.0" cy="1.4" r=".6"/><circle cx="8.2" cy="1.4" r=".6"/><circle cx="10.4" cy="1.4" r=".6"/><circle cx="2.7" cy="3.2" r=".6"/><circle cx="4.9" cy="3.2" r=".6"/><circle cx="7.1" cy="3.2" r=".6"/><circle cx="9.3" cy="3.2" r=".6"/><circle cx="1.6" cy="5.0" r=".6"/><circle cx="3.8" cy="5.0" r=".6"/><circle cx="6.0" cy="5.0" r=".6"/><circle cx="8.2" cy="5.0" r=".6"/><circle cx="10.4" cy="5.0" r=".6"/><circle cx="2.7" cy="6.8" r=".6"/><circle cx="4.9" cy="6.8" r=".6"/><circle cx="7.1" cy="6.8" r=".6"/><circle cx="9.3" cy="6.8" r=".6"/><circle cx="1.6" cy="8.6" r=".6"/><circle cx="3.8" cy="8.6" r=".6"/><circle cx="6.0" cy="8.6" r=".6"/><circle cx="8.2" cy="8.6" r=".6"/><circle cx="10.4" cy="8.6" r=".6"/></g></symbol>
+    <symbol id="tm-f-FR" viewBox="0 0 30 20"><rect fill="#002654" x="0" y="0" width="10" height="20"/><rect fill="#fff" x="10" y="0" width="10" height="20"/><rect fill="#ce1126" x="20" y="0" width="10" height="20"/></symbol>
+    <symbol id="tm-f-SG" viewBox="0 0 30 20"><rect fill="#ed2939" x="0" y="0" width="30" height="10"/><rect fill="#fff" x="0" y="10" width="30" height="10"/><circle fill="#fff" cx="6.4" cy="5" r="3.7"/><circle fill="#ed2939" cx="7.7" cy="5" r="3.1"/><g fill="#fff"><polygon points="10.60,0.90 10.82,1.59 11.55,1.59 10.96,2.02 11.19,2.71 10.60,2.28 10.01,2.71 10.24,2.02 9.65,1.59 10.38,1.59"/><polygon points="13.55,3.04 13.77,3.73 14.50,3.73 13.91,4.16 14.14,4.85 13.55,4.42 12.96,4.85 13.18,4.16 12.60,3.73 13.32,3.73"/><polygon points="12.42,6.51 12.65,7.20 13.37,7.20 12.79,7.63 13.01,8.32 12.42,7.89 11.83,8.32 12.06,7.63 11.47,7.20 12.20,7.20"/><polygon points="8.78,6.51 9.00,7.20 9.73,7.20 9.14,7.63 9.37,8.32 8.78,7.89 8.19,8.32 8.41,7.63 7.83,7.20 8.55,7.20"/><polygon points="7.65,3.04 7.88,3.73 8.60,3.73 8.02,4.16 8.24,4.85 7.65,4.42 7.06,4.85 7.29,4.16 6.70,3.73 7.43,3.73"/></g></symbol>
+    <symbol id="tm-f-ID" viewBox="0 0 30 20"><rect fill="#f00" x="0" y="0" width="30" height="10"/><rect fill="#fff" x="0" y="10" width="30" height="10"/></symbol>
+    <symbol id="tm-f-VN" viewBox="0 0 30 20"><rect fill="#da251d" x="0" y="0" width="30" height="20"/><g fill="#ff0"><polygon points="15.00,4.40 16.39,8.68 20.90,8.68 17.25,11.33 18.64,15.62 15.00,12.97 11.36,15.62 12.75,11.33 9.10,8.68 13.61,8.68"/></g></symbol>
+    <symbol id="tm-f-CN" viewBox="0 0 30 20"><rect fill="#de2910" x="0" y="0" width="30" height="20"/><g fill="#ffde00"><polygon points="5.50,1.80 6.22,4.01 8.54,4.01 6.66,5.38 7.38,7.59 5.50,6.22 3.62,7.59 4.34,5.38 2.46,4.01 4.78,4.01"/><polygon points="11.00,0.90 11.25,1.66 12.05,1.66 11.40,2.13 11.65,2.89 11.00,2.42 10.35,2.89 10.60,2.13 9.95,1.66 10.75,1.66"/><polygon points="13.00,3.50 13.25,4.26 14.05,4.26 13.40,4.73 13.65,5.49 13.00,5.02 12.35,5.49 12.60,4.73 11.95,4.26 12.75,4.26"/><polygon points="13.00,6.70 13.25,7.46 14.05,7.46 13.40,7.93 13.65,8.69 13.00,8.22 12.35,8.69 12.60,7.93 11.95,7.46 12.75,7.46"/><polygon points="11.00,9.30 11.25,10.06 12.05,10.06 11.40,10.53 11.65,11.29 11.00,10.82 10.35,11.29 10.60,10.53 9.95,10.06 10.75,10.06"/></g></symbol>
+    <symbol id="tm-f-HK" viewBox="0 0 30 20"><rect fill="#de2910" x="0" y="0" width="30" height="20"/><g fill="#fff"><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(0 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(72 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(144 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(216 15 10)"/><ellipse cx="15" cy="6.6" rx="1.7" ry="3.2" transform="rotate(288 15 10)"/></g><circle fill="#de2910" cx="15" cy="10" r="0.9"/></symbol>
+    <symbol id="tm-f-TW" viewBox="0 0 30 20"><rect fill="#fe0000" x="0" y="0" width="30" height="20"/><rect fill="#000095" x="0" y="0" width="15" height="10"/><g fill="#fff"><polygon points="7.50,0.70 8.30,2.01 9.65,1.28 9.69,2.81 11.22,2.85 10.49,4.20 11.80,5.00 10.49,5.80 11.22,7.15 9.69,7.19 9.65,8.72 8.30,7.99 7.50,9.30 6.70,7.99 5.35,8.72 5.31,7.19 3.78,7.15 4.51,5.80 3.20,5.00 4.51,4.20 3.78,2.85 5.31,2.81 5.35,1.28 6.70,2.01"/></g><circle fill="#000095" cx="7.5" cy="5" r="2.6"/><circle fill="#fff" cx="7.5" cy="5" r="2.2"/></symbol>
+    <symbol id="tm-f-KR" viewBox="0 0 30 20"><rect fill="#fff" x="0" y="0" width="30" height="20"/><path fill="#cd2e3a" d="M10 10a5 5 0 0 1 10 0z"/><path fill="#0047a0" d="M10 10a5 5 0 0 0 10 0z"/><circle fill="#cd2e3a" cx="12.5" cy="10" r="2.5"/><circle fill="#0047a0" cx="17.5" cy="10" r="2.5"/><g fill="#000"><g transform="translate(7.1 4.7) rotate(-236.1)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g><g transform="translate(22.9 4.7) rotate(-123.9)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g><g transform="translate(7.1 15.3) rotate(56.1)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g><g transform="translate(22.9 15.3) rotate(-56.1)"><rect x="-2.3" y="-1.5" width="4.6" height=".75"/><rect x="-2.3" y="-0.4" width="4.6" height=".75"/><rect x="-2.3" y="0.7" width="4.6" height=".75"/></g></g></symbol>
+    <symbol id="tm-f-CA" viewBox="0 0 30 20"><rect fill="#d52b1e" x="0" y="0" width="30" height="20"/><rect fill="#fff" x="7.5" y="0" width="15" height="20"/><path fill="#d52b1e" d="M15 2.5L16.8 6.2L18.8 5.4L18.1 9.6L20.6 8L20.2 10.2L23 11.4L19.8 13.8L20.5 15.2L15.6 14.6L15.6 18L14.4 18L14.4 14.6L9.5 15.2L10.2 13.8L7 11.4L9.8 10.2L9.4 8L11.9 9.6L11.2 5.4L13.2 6.2Z"/></symbol>
+    <symbol id="tm-f-AU" viewBox="0 0 30 20"><rect fill="#00247d" x="0" y="0" width="30" height="20"/><svg x="0" y="0" width="15" height="10" viewBox="0 0 30 20"><rect fill="#012169" x="0" y="0" width="30" height="20"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect fill="#fff" x="12" y="0" width="6" height="20"/><rect fill="#fff" x="0" y="7" width="30" height="6"/><rect fill="#c8102e" x="13.2" y="0" width="3.6" height="20"/><rect fill="#c8102e" x="0" y="8.2" width="30" height="3.6"/></svg><g fill="#fff"><polygon points="7.50,12.10 8.15,14.10 10.26,14.10 8.55,15.34 9.20,17.35 7.50,16.11 5.80,17.35 6.45,15.34 4.74,14.10 6.85,14.10"/><polygon points="22.00,2.30 22.27,3.13 23.14,3.13 22.44,3.64 22.71,4.47 22.00,3.96 21.29,4.47 21.56,3.64 20.86,3.13 21.73,3.13"/><polygon points="17.50,7.30 17.77,8.13 18.64,8.13 17.94,8.64 18.21,9.47 17.50,8.96 16.79,9.47 17.06,8.64 16.36,8.13 17.23,8.13"/><polygon points="26.00,7.00 26.27,7.83 27.14,7.83 26.44,8.34 26.71,9.17 26.00,8.66 25.29,9.17 25.56,8.34 24.86,7.83 25.73,7.83"/><polygon points="22.00,15.00 22.27,15.83 23.14,15.83 22.44,16.34 22.71,17.17 22.00,16.66 21.29,17.17 21.56,16.34 20.86,15.83 21.73,15.83"/><polygon points="23.60,11.10 23.76,11.58 24.27,11.58 23.85,11.88 24.01,12.37 23.60,12.07 23.19,12.37 23.35,11.88 22.93,11.58 23.44,11.58"/></g></symbol>
+    <symbol id="tm-f-NZ" viewBox="0 0 30 20"><rect fill="#00247d" x="0" y="0" width="30" height="20"/><svg x="0" y="0" width="15" height="10" viewBox="0 0 30 20"><rect fill="#012169" x="0" y="0" width="30" height="20"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect fill="#fff" x="12" y="0" width="6" height="20"/><rect fill="#fff" x="0" y="7" width="30" height="6"/><rect fill="#c8102e" x="13.2" y="0" width="3.6" height="20"/><rect fill="#c8102e" x="0" y="8.2" width="30" height="3.6"/></svg><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="22.00,3.10 22.34,4.14 23.43,4.14 22.54,4.78 22.88,5.81 22.00,5.17 21.12,5.81 21.46,4.78 20.57,4.14 21.66,4.14"/><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="17.80,7.90 18.14,8.94 19.23,8.94 18.34,9.58 18.68,10.61 17.80,9.97 16.92,10.61 17.26,9.58 16.37,8.94 17.46,8.94"/><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="26.20,7.30 26.54,8.34 27.63,8.34 26.74,8.98 27.08,10.01 26.20,9.37 25.32,10.01 25.66,8.98 24.77,8.34 25.86,8.34"/><polygon fill="#cc142b" stroke="#fff" stroke-width=".45" points="22.00,14.50 22.34,15.54 23.43,15.54 22.54,16.18 22.88,17.21 22.00,16.57 21.12,17.21 21.46,16.18 20.57,15.54 21.66,15.54"/></symbol>
+    <symbol id="tm-f-GB" viewBox="0 0 30 20"><rect fill="#012169" x="0" y="0" width="30" height="20"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect fill="#fff" x="12" y="0" width="6" height="20"/><rect fill="#fff" x="0" y="7" width="30" height="6"/><rect fill="#c8102e" x="13.2" y="0" width="3.6" height="20"/><rect fill="#c8102e" x="0" y="8.2" width="30" height="3.6"/></symbol>
+    <symbol id="tm-f-CH" viewBox="0 0 30 20"><rect fill="#da291c" x="0" y="0" width="30" height="20"/><rect fill="#fff" x="13.2" y="3.8" width="3.6" height="12.4"/><rect fill="#fff" x="8.8" y="8.2" width="12.4" height="3.6"/></symbol>
+    <symbol id="tm-f-KW" viewBox="0 0 30 20"><rect fill="#007a3d" x="0" y="0" width="30" height="6.67"/><rect fill="#fff" x="0" y="6.67" width="30" height="6.66"/><rect fill="#ce1126" x="0" y="13.33" width="30" height="6.67"/><polygon fill="#000" points="0,0 7.5,6.67 7.5,13.33 0,20"/></symbol>
+    <symbol id="tm-f-BH" viewBox="0 0 30 20"><rect fill="#ce1126" x="0" y="0" width="30" height="20"/><polygon fill="#fff" points="0,0 7.5,0 11,2 7.5,4 11,6 7.5,8 11,10 7.5,12 11,14 7.5,16 11,18 7.5,20 0,20"/></symbol>
+    <symbol id="tm-f-OM" viewBox="0 0 30 20"><rect fill="#fff" x="0" y="0" width="30" height="6.67"/><rect fill="#db161b" x="0" y="6.67" width="30" height="6.66"/><rect fill="#008000" x="0" y="13.33" width="30" height="6.67"/><rect fill="#db161b" x="0" y="0" width="7.5" height="20"/><circle fill="#fff" cx="3.75" cy="3.4" r="1.6"/></symbol>
+    <symbol id="tm-f-QA" viewBox="0 0 30 20"><rect fill="#8d1b3d" x="0" y="0" width="30" height="20"/><polygon fill="#fff" points="0,0 8,0 11,1.11 8,2.22 11,3.33 8,4.44 11,5.56 8,6.67 11,7.78 8,8.89 11,10.0 8,11.11 11,12.22 8,13.33 11,14.44 8,15.56 11,16.67 8,17.78 11,18.89 8,20.0 0,20"/></symbol>
+    <symbol id="tm-f-AE" viewBox="0 0 30 20"><rect fill="#00732f" x="7.5" y="0" width="22.5" height="6.67"/><rect fill="#fff" x="7.5" y="6.67" width="22.5" height="6.66"/><rect fill="#000" x="7.5" y="13.33" width="22.5" height="6.67"/><rect fill="#f00" x="0" y="0" width="7.5" height="20"/></symbol>
+    <symbol id="tm-f-SA" viewBox="0 0 30 20"><rect fill="#006c35" x="0" y="0" width="30" height="20"/><g fill="#fff"><rect fill="#fff" x="7" y="4.6" width="16" height="1.6"/><rect fill="#fff" x="9" y="7.6" width="12" height="1.6"/><rect fill="#fff" x="8" y="10.6" width="14" height="1.6"/><rect fill="#fff" x="6" y="14.4" width="18" height="1.1"/><rect fill="#fff" x="20.5" y="13.7" width="3.5" height="2.5"/></g></symbol>
+    <symbol id="tm-f-IN" viewBox="0 0 30 20"><rect fill="#f93" x="0" y="0" width="30" height="6.67"/><rect fill="#fff" x="0" y="6.67" width="30" height="6.66"/><rect fill="#138808" x="0" y="13.33" width="30" height="6.67"/><circle fill="none" stroke="#008" stroke-width=".6" cx="15" cy="10" r="2.3"/><circle fill="#008" cx="15" cy="10" r=".5"/></symbol>
+  </svg>
+
+  <!-- Shown until the script has started. If it never does, this explains why. -->
+  <p class="tm-alert" id="tm-broken" hidden><b>TiempoMano can’t run in this browser.</b> Update it, or open the page in a current version of Chrome, Edge, Firefox or Safari.<br><span lang="fil">Hindi gumagana ang TiempoMano sa browser na ito. I-update ito, o buksan ang page sa bagong bersyon ng Chrome, Edge, Firefox o Safari.</span></p>
+  <noscript><p class="tm-alert">Turn on JavaScript to see the calendar.<br><span lang="fil">I-on ang JavaScript para makita ang kalendaryo.</span></p></noscript>
+
+  <section class="tm-selftest" id="tm-selftest" aria-labelledby="tm-st-heading" hidden lang="en">
+    <h2 id="tm-st-heading">Self-test</h2>
+    <p id="tm-st-summary" role="status">Running…</p>
+    <ul id="tm-st-list"></ul>
+  </section>
+
+  <header class="tm-header">
+    <svg class="tm-ico" aria-hidden="true"><use href="#tm-i-calendar"/></svg>
+    <div class="tm-brand">
+      <h1 class="tm-title">TiempoMano</h1>
+      <p class="tm-subtitle" data-i18n="subtitle">Holidays at hand, by week, month or year.
+Plan your leave before everyone else does.</p>
+    </div>
+    <div class="tm-head-tools" id="tm-head-tools" hidden>
+      <label class="tm-lang"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-world"/></svg><span class="tm-sr" data-i18n="language">Language</span><select class="tm-lang-select" id="tm-lang"><option value="en" lang="en">English</option><option value="fil" lang="fil">Filipino</option></select></label>
+      <button class="tm-button" type="button" id="tm-monday" aria-pressed="false" data-i18n="mondayFirst">Monday first</button>
+      <button class="tm-button" type="button" id="tm-reset"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-rotate"/></svg><span data-i18n="startOver">Start over</span></button>
+    </div>
+  </header>
+
+  <!-- "Removed · Undo", "Copied". Right after the header, so it is early in the Tab order. -->
+  <div class="tm-toast" id="tm-toast" hidden>
+    <svg class="tm-ico" aria-hidden="true"><use href="#tm-i-info"/></svg>
+    <span class="tm-toast-text" id="tm-toast-text"></span>
+    <button class="tm-link" type="button" id="tm-toast-undo" hidden data-i18n="undo">Undo</button>
+    <button class="tm-link" type="button" id="tm-toast-close" data-i18n="dismiss">Dismiss</button>
+  </div>
+
+  <div class="tm-layout" id="tm-layout" data-view="month" hidden>   <!-- the script shows it once it has started -->
+
+    <!-- The calendar -->
+    <section class="tm-card tm-cal" aria-labelledby="tm-period">
+      <div class="tm-tools">
+        <div class="tm-views" role="group" data-i18n-attr="aria-label:viewLabel">
+          <button class="tm-button" type="button" id="tm-as-week" aria-pressed="false" data-i18n="week">Week</button>
+          <button class="tm-button" type="button" id="tm-as-month" aria-pressed="true" data-i18n="month">Month</button>
+          <button class="tm-button" type="button" id="tm-as-year" aria-pressed="false" data-i18n="year">Year</button>
+        </div>
+        <button class="tm-button" type="button" id="tm-today" data-i18n="today">Today</button>
+        <label class="tm-goto"><span class="tm-label" data-i18n="goTo">Go to date</span><input class="tm-input" id="tm-date" type="date" min="2000-01-01" max="2050-12-31" autocomplete="off"></label>
+      </div>
+      <p class="tm-note" id="tm-date-note" hidden data-i18n="badDate"></p>
+      <div class="tm-bar">
+        <button class="tm-button" type="button" id="tm-prev"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-left"/></svg></button>
+        <h2 class="tm-period" id="tm-period"></h2>
+        <button class="tm-button" type="button" id="tm-next"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-right"/></svg></button>
+      </div>
+      <div class="tm-body" id="tm-body"></div>
+      <p class="tm-sr" id="tm-grid-help" data-i18n="gridHelp"></p>
+      <p class="tm-small tm-key-month" id="tm-key-month" data-i18n="keyMonth" hidden></p>
+      <p class="tm-legend tm-small" id="tm-key" hidden>
+        <span><i data-mark="main"></i><span id="tm-key-main"></span></span>
+        <span><i data-mark="other"></i><span data-i18n="keyOther"></span></span>
+        <span><i data-mark="working"></i><span data-i18n="statusWorking"></span></span>
+      </p>
+      <div class="tm-picked" id="tm-picked"></div>
+      <div class="tm-legend tm-small">
+        <span id="tm-legend"></span>
+        <button class="tm-link" type="button" id="tm-to-countries" data-i18n="changeCountries">Change countries</button>
+      </div>
+    </section>
+
+    <!-- The holidays of the week, month or year, in words, with the next one marked -->
+    <section class="tm-card tm-list" id="tm-list" aria-labelledby="tm-h-list">
+      <div class="tm-head">
+        <h2 class="tm-h2" id="tm-h-list"></h2>
+        <button class="tm-button" type="button" id="tm-share"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-share"/></svg><span data-i18n="share">Share</span></button>
+      </div>
+      <p class="tm-small" id="tm-projected" hidden></p>
+      <ul class="tm-days" id="tm-days"></ul>
+      <p class="tm-small" id="tm-days-empty" hidden></p>
+    </section>
+
+    <section class="tm-card" aria-labelledby="tm-h-countries">
+      <h2 class="tm-h2" id="tm-h-countries" tabindex="-1" data-i18n="countries">Countries</h2>
+      <ul class="tm-countries" id="tm-countries"></ul>
+      <p class="tm-small" id="tm-no-countries" hidden data-i18n="noCountries"></p>
+      <div class="tm-country-tools">
+      <div class="tm-add" id="tm-add">
+        <label class="tm-label" for="tm-add-pick" data-i18n="addCountry">Add a country</label>
+        <div class="tm-add-row"><select class="tm-select" id="tm-add-pick"></select><button class="tm-button" type="button" id="tm-add-go" data-i18n="add">Add</button></div>
+      </div>
+      <div class="tm-status" id="tm-status" data-kind="info">
+        <svg class="tm-ico" aria-hidden="true"><use id="tm-status-icon" href="#tm-i-refresh"/></svg>
+        <p id="tm-status-text" role="status"></p>
+        <button class="tm-button" type="button" id="tm-check"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-refresh"/></svg><span id="tm-check-text"></span></button>
+      </div>
+      </div>
+    </section>
+
+    <footer class="tm-foot">
+      <p class="tm-small" data-i18n="footScope"></p>
+      <p class="tm-small" id="tm-foot-saved" data-i18n="footSaved"></p>
+      <p class="tm-small" id="tm-foot-nosave" hidden data-i18n="footNoSave"></p>
+      <p class="tm-small" data-i18n="footPrivacy"></p>
+      <p class="tm-small" id="tm-foot-sources"></p>
+      <p class="tm-small" id="tm-foot-credit"></p>
+    </footer>
+  </div>
+
+  <div class="tm-sr" id="tm-live-region" aria-live="polite" aria-atomic="true"></div>
+</div>
+<!-- END TiempoMano markup -->
+
+<!-- BEGIN TiempoMano script -->
+<!-- Shows the "can't run" note. The main script hides it again at its very end, so it stays if that script cannot start. -->
+<script>document.getElementById('tm-broken').hidden = false;</script>
+<script>
+(function () {
+  'use strict';
+  var APP = document.getElementById('tm-app');
+  var BROKEN = document.getElementById('tm-broken');
+  if (!window.Promise || !window.fetch || !window.AbortController || !Element.prototype.closest) { return; }
+
+  var MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  var HOME = 'PH';
+  var FIRST_YEAR = 2000, LAST_YEAR = 2050;   // the lists end in 2050
+  var KEY_FORM = 'tiempomano', KEY_LANG = 'tiempomano-lang', KEY_DATA = 'tiempomano-data-';   // + country code
+  var HEDGE_MS = 2500, TIMEOUT_MS = 8000, TOTAL_MS = 10000, CHECK_GAP_MS = MIN, RETRY_GAP_MS = 10000, RETRY_MS = 5 * MIN, FRESH_MS = 7 * DAY;
+  var AUTHOR = { name: 'fjgtalampas', url: 'https://fjgtalampas.github.io' };
+
+  /* ==========================================================================================
+     1. DATA: countries, and what to leave out of their lists
+     ========================================================================================== */
+  // code | name, in PesoBryde's order of currencies. The euro is not a country, so France stands in its place. The first line is the home country.
+  var COUNTRY_LINES = ['PH|Philippines', 'JP|Japan', 'TH|Thailand', 'MY|Malaysia', 'US|U.S.A.', 'FR|France', 'SG|Singapore', 'ID|Indonesia', 'VN|Vietnam', 'CN|China', 'HK|Hong Kong', 'TW|Taiwan', 'KR|South Korea',
+    'CA|Canada', 'AU|Australia', 'NZ|New Zealand', 'GB|U.K.', 'CH|Switzerland', 'KW|Kuwait', 'BH|Bahrain', 'OM|Oman', 'QA|Qatar', 'AE|U.A.E.', 'SA|Saudi Arabia', 'IN|India'];
+  // The starting list, the home country first.
+  var DEFAULTS = ['PH', 'JP', 'TH', 'MY', 'FR'];
+  var COUNTRIES = {}, CODES = [];
+  COUNTRY_LINES.forEach(function (line) { var p = line.split('|'); COUNTRIES[p[0]] = p[1]; CODES.push(p[0]); });
+  var SAME_NAME = { HK: 1, AE: 1, GB: 1, US: 1 };   // written the same way in Filipino
+
+  // The source lists also hold days that are not public holidays: bank days, school days, observances such as Groundhog Day.
+  // These names are left out. "Name<2026" leaves it out before 2026, the year it became a public holiday.
+  // "Name@2003,2009" leaves it out in those years only (or on those dates, as "Name@2026-12-04"), when it was optional.
+  // Made by comparing the source's "public" category with all of its categories, for 2000 to 2050.
+  var LEAVE_OUT = {
+    TH: ['Royal Thai Armed Forces Day', 'Teacher\'s Day', 'Additional Closing Day for Bank for Agriculture and Agricultural Cooperatives', 'Mid-Year Closing Day', 'Royal Ploughing Ceremony'],
+    JP: ['Bank Holiday'],
+    KR: ['Workers\' Day'],
+    CN: ['Youth Day', 'International Women\'s Day', 'Children\'s Day', 'Army Day'],
+    TW: ['Armed Forces Day', 'Armed Forces Day (observed)', 'Women\'s Day (observed)', 'Children\'s Day (observed)<2011', 'Labor Day<2026'],
+    US: ['Birthday of Martin Luther King, Jr.', 'Valentine\'s Day', 'Saint Patrick\'s Day', 'Good Friday', 'Easter Sunday', 'Mother\'s Day', 'Father\'s Day', 'Halloween', 'Christmas Eve',
+      'New Year\'s Eve', 'Groundhog Day', 'Election Day', 'Christmas Eve (half-day closing)', 'Day After Christmas', 'National Day of Mourning for former President Ronald Reagan',
+      'National Day of Mourning for former President Gerald R. Ford', 'National Day of Mourning for former President George H. W. Bush', 'National Day of Mourning for former President Jimmy Carter'],
+    AE: ['Pope Francis\' Visit Day'],
+    QA: ['New Year\'s Day', 'March Bank Holiday'],
+    IN: ['Ali\'s Birthday', 'Basant Panchami', 'Basant Panchami / Shri Panchami', 'Bhai Duj', 'Bohag Bihu', 'Chaitra Sukladi', 'Cheti Chand',
+      'Christmas Eve', 'Diwali (South India)', 'Dolyatra', 'Dussehra (Mahashtami)', 'Dussehra (Saptami)', 'Dussehra (Mahanavami)', 'Easter Sunday',
+      'Ganesh Chaturthi', 'Ganesh Chaturthi / Vinayak Chaturthi', 'Govardhan Puja', 'Gudi Padwa', 'Guru Gobind Singh\'s Birthday', 'Guru Rabindranath\'s Birthday', 'Guru Ravi Das\'s Birthday',
+      'Guru Tegh Bahadur\'s Martyrdom Day', 'Holika Dahan', 'Janmashtami (Smarta)', 'Jumu\'atul-Wida', 'Karaka Chaturthi (Karwa Chouth)', 'Lohri', 'Magh Bihu',
+      'Maharishi Valmiki\'s Birthday', 'Makar Sankranti', 'Meshadi (Tamil New Year\'s Day)', 'Naraka Chaturdashi', 'New Year\'s Day', 'Onam', 'Parsi New Year',
+      'Pongal', 'Pratihar Shashthi or Surya Shashthi (Chhath Puja)', 'Raksha Bandhan', 'Rath Yatra', 'Shivaji\'s Birthday', 'Shri Panchami', 'Swami Dayanand Saraswati\'s Birthday',
+      'Ugadi', 'Vaisakhadi', 'Vaisakhi', 'Vinayak Chaturthi', 'Vishu', 'Holi@2002,2011', 'Janmashtami (Vaishnava)@2008,2017',
+      'Maha Shivaratri@2003,2009,2010,2013,2014,2015,2016,2020,2021,2023,2024,2026', 'Ram Navami@2002,2012,2018,2022,2025,2029']   // what is left are the central government's holidays
+  };
+  // Official days when people still work, by the same rules. The Philippine ones are in PH_LINES.
+  var WORKING = {
+    TH: ['Thai Veterans Day', 'International Women\'s Day', 'National Artist Day', 'National Forest Conservation Day', 'HM King Ramkhamhaeng Memorial Day', 'National Science Day',
+      'National Aviation Day', 'Thai National Flag Day', 'Loy Krathong'],
+    TW: ['Taoism Day', 'Teacher\'s Day', 'Arbor Day', 'Dr. Sun Yat-sen\'s Memorial Day', 'Revolutionary Martyrs Memorial Day', 'Youth Day',
+      'Chinese Cultural Renaissance Day', 'Dr. Sun Yat-sen\'s Birthday', 'Women\'s Day', 'The Buddha\'s Birthday', 'Anti-Aggression Day', 'Commemoration Day of the Lifting of Martial Law',
+      'Taiwan United Nations Day', 'Late President Chiang Kai-shek\'s Memorial Day', 'Late President Chiang Kai-shek\'s Birthday', 'Taiwan Retrocession Day', 'Children\'s Day<2011', 'Confucius\' Birthday<2025',
+      'Constitution Day<2025']
+  };
+  // Days off that only part of the country gets: Indonesia's joint holidays, Canada's federal holidays outside every province's list,
+  // Hong Kong's general holidays before they became statutory, and the U.A.E.'s extra days for the public sector.
+  var FOR_SOME = {
+    ID: ['New Year\'s Joint Holiday', 'Lunar New Year Joint Holiday', 'Day of Silence Joint Holiday', 'Eid al-Fitr Joint Holiday', 'Good Friday Joint Holiday', 'Ascension Joint Holiday',
+      'Vesak Joint Holiday', 'Eid al-Adha Joint Holiday', 'Islamic New Year Joint Holiday', 'Independence Day Joint Holiday', 'Prophet\'s Birthday Joint Holiday', 'Christmas Joint Holiday',
+      'Eid al-Fitr Joint Holiday (observed)'],
+    CA: ['Victoria Day', 'Canada Day (observed)', 'National Day for Truth and Reconciliation', 'National Day for Truth and Reconciliation (observed)', 'Thanksgiving Day', 'Remembrance Day',
+      'Remembrance Day (observed)', 'Boxing Day', 'Boxing Day (observed)', 'Christmas Day (observed)@2005-12-27,2011-12-27,2016-12-27,2022-12-27,2033-12-27,2039-12-27,2044-12-27,2050-12-27'],
+    HK: ['Good Friday<2028', 'The day following Good Friday<2030', 'Easter Monday<2026', 'The Buddha\'s Birthday<2022', 'The first weekday after Christmas Day<2024', 'The second weekday after Christmas Day',
+      'The day following New Year\'s Day', 'The day following Easter Monday', 'The day following Tomb-Sweeping Day', 'The day following Labor Day', 'The day following the Buddha\'s Birthday', 'The day following Dragon Boat Festival',
+      'The day following Hong Kong S.A.R. Establishment Day', 'The day following National Day', 'The day following Double Ninth Festival'],
+    AE: ['Eid al-Fitr Holiday@2022-05-05,2022-05-06,2022-05-07,2022-05-08', 'Eid al-Adha Holiday@2026-05-25', 'National Day@2023-12-04,2026-12-04']
+  };
+  // Philippine holidays: name in the source | name in the proclamations | Filipino | kind.
+  // Kinds follow the yearly proclamations: "regular", "special" (non-working) or "working". A name that is not listed here is "special".
+  var PH_LINES = ['New Year\'s Day|New Year\u2019s Day|Bagong Taon|regular', 'Chinese New Year|Chinese New Year|Bagong Taon ng mga Tsino|special',
+    'EDSA People Power Revolution Anniversary|EDSA People Power Revolution Anniversary|Anibersaryo ng Rebolusyon sa EDSA|special', 'Eid al-Fitr|Eid\u2019l Fitr|Eid\u2019l Fitr|regular',
+    'Maundy Thursday|Maundy Thursday|Huwebes Santo|regular', 'Good Friday|Good Friday|Biyernes Santo|regular', 'Black Saturday|Black Saturday|Sabado de Gloria|special',
+    'Day of Valor|Araw ng Kagitingan|Araw ng Kagitingan|regular', 'Labor Day|Labor Day|Araw ng Paggawa|regular', 'Eid al-Adha|Eid\u2019l Adha|Eid\u2019l Adha|regular',
+    'Independence Day|Independence Day|Araw ng Kalayaan|regular', 'Founding Anniversary of Iglesia ni Cristo|Founding Anniversary of Iglesia ni Cristo|Anibersaryo ng Pagkakatatag ng Iglesia ni Cristo|working',
+    'Ninoy Aquino Day|Ninoy Aquino Day|Araw ng Kabayanihan ni Ninoy Aquino|special', 'National Heroes Day|National Heroes Day|Araw ng mga Bayani|regular',
+    'Nativity Of Mary|Feast of the Nativity of the Blessed Virgin Mary|Kapistahan ng Kapanganakan ng Mahal na Birheng Maria|working', 'All Saints\' Eve|All Saints\u2019 Day Eve|Bisperas ng Araw ng mga Santo|special',
+    'All Saints\' Day|All Saints\u2019 Day|Araw ng mga Santo|special', 'All Souls\' Day|All Souls\u2019 Day|Araw ng mga Kaluluwa|special',
+    'Sheikh Karim\'ul Makhdum Day|Sheikh Karim\u2019ul Makhdum Day|Araw ni Sheikh Karim\u2019ul Makhdum|working', 'Bonifacio Day|Bonifacio Day|Araw ng Kabayanihan ni Bonifacio|regular',
+    'Immaculate Conception|Feast of the Immaculate Conception of Mary|Kapistahan ng Kalinis-linisang Paglilihi kay Maria|special', 'Christmas Eve|Christmas Eve|Bisperas ng Pasko|special',
+    'Christmas Day|Christmas Day|Araw ng Pasko|regular', 'Rizal Day|Rizal Day|Araw ng Kabayanihan ni Rizal|regular', 'New Year\'s Eve|Last Day of the Year|Huling Araw ng Taon|special',
+    'Additional special (non-working) day|Additional special day|Karagdagang espesyal na araw|special', 'Elections special (non-working) day|Election day|Araw ng halalan|special'];
+  var PH_NAMES = {};
+  PH_LINES.forEach(function (line) { var p = line.split('|'); PH_NAMES[p[0]] = { en: p[1], fil: p[2], kind: p[3] }; });
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  /* ==========================================================================================
+     2. WORDS
+     ========================================================================================== */
+  var TEXT = {
+    en: {
+      docTitle: 'TiempoMano \u2013 Holiday calendar', subtitle: 'Holidays at hand, by week, month or year.\nPlan your leave before everyone else does.', language: 'Language', mondayFirst: 'Monday first', startOver: 'Start over',
+      undo: 'Undo', dismiss: 'Dismiss', viewLabel: 'Calendar view', week: 'Week', month: 'Month', year: 'Year', today: 'Today', goTo: 'Go to date', badDate: 'Choose a date from 2000 to 2050.',
+      prev_week: 'Previous week', next_week: 'Next week', prev_month: 'Previous month', next_month: 'Next month', prev_year: 'Previous year', next_year: 'Next year',
+      gridHelp: 'Arrow keys move by day and week. Page Up and Page Down change the month.', more: '+{n} more',
+      noneDay: 'No holidays on this day.', noneIn: 'No holidays in {period}.', noneShort: 'No holidays', listTitle: 'Holidays in {period}', miniLabel: '{month}. Days with holidays: {n}.', miniWait: '{month}. Holidays not loaded.',
+      share: 'Share', nextTitle: 'Next holiday', tomorrow: 'Tomorrow', inDays: 'In {n} days',
+      keyMain: 'Day off: {country}', keyOther: 'Day off in another country', keyMonth: 'Holidays in the calendar are non-working days unless marked.', countries: 'Countries', changeCountries: 'Change countries', addCountry: 'Add a country', add: 'Add', remove: 'Remove', removeLabel: 'Remove {country}', perYear: 'Days off in {year}: {n}', notLoaded: 'Not loaded',
+      noCountries: 'No countries yet. Add one below.', pickCountry: 'Add a country to see its holidays.', added: '{country} added.', removed: '{country} removed.',
+      startedOver: 'Started over: this month, with the starting countries.', undone: 'Undone.',
+      regular: 'Regular holiday', special: 'Special non-working day', working: 'Special working day', statusOff: 'Non-working day', statusSome: 'Non-working for some', statusWorking: 'Working day', est: 'Date may change',
+      projected: 'Dates for {year} are worked out in advance. Governments can still add or move holidays.',
+      shortIN: 'After 2035, India\u2019s list is missing most festival dates.',
+      loading: 'Loading the holidays\u2026', loadFail: 'Couldn\u2019t load the holidays for {names}. Check your connection and try again.', stale: 'Couldn\u2019t check for changes. Showing the lists saved on {date}.',
+      upToDate: 'Lists checked on {date}.', justChecked: 'Checked less than a minute ago.', justTried: 'Tried a few seconds ago. Wait a moment.', check: 'Check again', tryAgain: 'Try again', nothingToLoad: 'Nothing to load yet.',
+      shareIntro: 'Holidays in {period}', copied: 'Copied. Paste it in your chat.', copyFailed: 'Couldn\u2019t copy. Try again.',
+      footScope: 'Nationwide holidays only, without state, province or city holidays.\nNon-working means an official day off, but some employers may stay open.\nCheck the official announcement before you book or file a leave.',
+      footSaved: 'Your countries and view are saved in this browser.', footNoSave: 'This browser is not saving anything.\nYour countries are reset when you reload.',
+      footPrivacy: 'The page only downloads public holiday lists, one per country you choose.\nNothing else is sent.',
+      footSources: 'Holidays from {a}, free and open data (MIT), through {b}, or {c} if it does not answer.', footCredit: 'Made by {author}'
+    },
+    fil: {
+      docTitle: 'TiempoMano \u2013 Kalendaryo ng mga holiday', subtitle: 'Mga holiday, abot-kamay: kada linggo, buwan o taon.\nPlanuhin ang leave mo bago ka maunahan ng iba.', language: 'Wika', mondayFirst: 'Lunes ang una', startOver: 'Magsimula ulit',
+      undo: 'Ibalik', dismiss: 'Isara', viewLabel: 'Ayos ng kalendaryo', week: 'Linggo', month: 'Buwan', year: 'Taon', today: 'Ngayon', goTo: 'Pumunta sa petsa', badDate: 'Pumili ng petsa mula 2000 hanggang 2050.',
+      prev_week: 'Nakaraang linggo', next_week: 'Susunod na linggo', prev_month: 'Nakaraang buwan', next_month: 'Susunod na buwan', prev_year: 'Nakaraang taon', next_year: 'Susunod na taon',
+      gridHelp: 'Gamitin ang arrow keys para lumipat ng araw at linggo. Page Up at Page Down para sa ibang buwan.', more: '+{n} pa',
+      noneDay: 'Walang holiday sa araw na ito.', noneIn: 'Walang holiday sa {period}.', noneShort: 'Walang holiday', listTitle: 'Mga holiday sa {period}', miniLabel: '{month}. Mga araw na may holiday: {n}.', miniWait: '{month}. Hindi pa na-load ang mga holiday.',
+      share: 'I-share', nextTitle: 'Susunod na holiday', tomorrow: 'Bukas', inDays: '{n} araw na lang',
+      keyMain: 'Walang pasok: {country}', keyOther: 'Walang pasok sa ibang bansa', keyMonth: 'Walang pasok ang mga holiday sa kalendaryo maliban kung may marka.', countries: 'Mga bansa', changeCountries: 'Palitan ang mga bansa', addCountry: 'Magdagdag ng bansa', add: 'Idagdag', remove: 'Tanggalin', removeLabel: 'Tanggalin ang {country}', perYear: 'Mga araw na walang pasok sa {year}: {n}', notLoaded: 'Hindi na-load',
+      noCountries: 'Wala pang bansa. Magdagdag sa ibaba.', pickCountry: 'Magdagdag ng bansa para makita ang mga holiday nito.', added: 'Idinagdag ang {country}.', removed: 'Tinanggal ang {country}.',
+      startedOver: 'Nagsimula ulit: ngayong buwan, kasama ang mga panimulang bansa.', undone: 'Ibinalik.',
+      regular: 'Regular holiday', special: 'Special non-working day', working: 'Special working day', statusOff: 'Walang pasok', statusSome: 'Walang pasok ang ilan', statusWorking: 'May pasok', est: 'Puwedeng magbago ang petsa',
+      projected: 'Tantiya pa lang ang mga petsa para sa {year}. Puwede pang magdagdag o maglipat ng holiday ang mga pamahalaan.',
+      shortIN: 'Pagkatapos ng 2035, kulang ang karamihan ng petsa ng mga pista sa listahan ng India.',
+      loading: 'Nilo-load ang mga holiday\u2026', loadFail: 'Hindi ma-load ang mga holiday para sa {names}. Tingnan ang koneksiyon at subukan ulit.', stale: 'Hindi matingnan kung may nagbago. Ipinapakita ang mga listahang na-save noong {date}.',
+      upToDate: 'Tiningnan ang mga listahan noong {date}.', justChecked: 'Wala pang isang minuto mula nang tingnan.', justTried: 'Kakasubok lang. Maghintay sandali.', check: 'Tingnan ulit', tryAgain: 'Subukan ulit', nothingToLoad: 'Wala pang ilo-load.',
+      shareIntro: 'Mga holiday sa {period}', copied: 'Nakopya. I-paste sa chat mo.', copyFailed: 'Hindi makopya. Subukan ulit.',
+      footScope: 'Mga pambansang holiday lang, hindi kasama ang sa estado, probinsiya o lungsod.\nOpisyal na araw ng pahinga ang "walang pasok", pero puwedeng bukas pa rin ang ilang kompanya.\nTingnan ang opisyal na anunsiyo bago mag-book o mag-file ng leave.',
+      footSaved: 'Naka-save sa browser na ito ang mga bansa at ayos na pinili mo.', footNoSave: 'Hindi nagse-save ang browser na ito.\nBabalik sa dati ang mga bansa kapag ni-reload.',
+      footPrivacy: 'Mga pampublikong listahan ng holiday lang ang dina-download ng page, isa sa bawat bansang pinili mo.\nWala nang ibang ipinapadala.',
+      footSources: 'Mga holiday mula sa {a}, libre at bukas na data (MIT), sa pamamagitan ng {b}, o ng {c} kapag hindi ito sumagot.', footCredit: 'Gawa ni {author}'
+    }
+  };
+  var LOCALE = { en: 'en-PH', fil: 'fil-PH' };
+  var DAYS = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], fil: ['Lin', 'Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab'] };
+  var DAYS_LONG = { en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], fil: ['Linggo', 'Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado'] };
+  var MONTHS = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    fil: ['Ene', 'Peb', 'Mar', 'Abr', 'May', 'Hun', 'Hul', 'Ago', 'Set', 'Okt', 'Nob', 'Dis'] };
+  var MONTHS_LONG = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    fil: ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Setyembre', 'Oktubre', 'Nobyembre', 'Disyembre'] };
+  var lang = 'en';
+  function t(key, vars) {
+    var s = own(TEXT[lang], key) ? TEXT[lang][key] : TEXT.en[key];
+    return vars ? s.replace(/\{(\w+)\}/g, function (all, k) { return own(vars, k) ? String(vars[k]) : all; }) : s;
+  }
+  function pickLang(list) {
+    for (var i = 0; i < list.length; i++) {
+      var p = String(list[i] || '').toLowerCase().split('-')[0];
+      if (p === 'fil' || p === 'tl') { return 'fil'; }
+      if (p === 'en') { return 'en'; }
+    }
+    return 'en';
+  }
+
+  /* ==========================================================================================
+     3. DATES (pure: a day is a whole number, the days since 1 January 1970, so no time zone or summer time can shift it)
+     ========================================================================================== */
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function dayOf(y, mo, d) { return Date.UTC(y, mo, d) / DAY; }   // mo: 0 = January
+  function parts(day) { var x = new Date(day * DAY); return { y: x.getUTCFullYear(), mo: x.getUTCMonth(), d: x.getUTCDate(), wd: x.getUTCDay() }; }
+  function isoOf(day) { var p = parts(day); return p.y + '-' + two(p.mo + 1) + '-' + two(p.d); }
+  function dayFromIso(s) {   // "2026-12-25" -> day, or null when there is no such date
+    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s));
+    if (!m) { return null; }
+    var day = dayOf(+m[1], m[2] - 1, +m[3]);
+    return isoOf(day) === m[0] ? day : null;
+  }
+  var FIRST_DAY = dayOf(FIRST_YEAR, 0, 1), LAST_DAY = dayOf(LAST_YEAR, 11, 31);
+  function clampDay(day) { return Math.max(FIRST_DAY, Math.min(LAST_DAY, day)); }
+  function monthLength(y, mo) { return dayOf(y, mo + 1, 1) - dayOf(y, mo, 1); }
+  // The same day n months on; 31 January becomes 28 or 29 February.
+  function addMonths(day, n) {
+    var p = parts(day), at = p.y * 12 + p.mo + n, y = Math.floor(at / 12), mo = mod(at, 12);
+    return dayOf(y, mo, Math.min(p.d, monthLength(y, mo)));
+  }
+  function weekStart(day, monday) { return day - mod(parts(day).wd - (monday ? 1 : 0), 7); }
+  // The first and last day of what a view shows.
+  function rangeOf(view, day, monday) {
+    var p = parts(day);
+    if (view === 'week') { var a = weekStart(day, monday); return { from: a, to: a + 6 }; }
+    if (view === 'month') { var b = dayOf(p.y, p.mo, 1); return { from: b, to: b + monthLength(p.y, p.mo) - 1 }; }
+    return { from: dayOf(p.y, 0, 1), to: dayOf(p.y, 11, 31) };
+  }
+  function step(view, day, n) { return view === 'week' ? day + 7 * n : addMonths(day, view === 'month' ? n : 12 * n); }
+  // The day to land on after a step, or null when the whole period is outside 2000 to 2050.
+  function landing(view, day, n, monday) {
+    var to = step(view, day, n), r = rangeOf(view, to, monday);
+    return r.to < FIRST_DAY || r.from > LAST_DAY ? null : clampDay(to);
+  }
+
+  function dateText(day, year) { var p = parts(day); return DAYS[lang][p.wd] + ', ' + p.d + ' ' + MONTHS[lang][p.mo] + (year ? ' ' + p.y : ''); }
+  function longDate(day) { var p = parts(day); return DAYS_LONG[lang][p.wd] + ', ' + p.d + ' ' + MONTHS_LONG[lang][p.mo] + ' ' + p.y; }
+  function monthText(y, mo) { return MONTHS_LONG[lang][mo] + ' ' + y; }
+  function periodText(view, day, monday) {
+    var r = rangeOf(view, day, monday), a = parts(r.from), b = parts(r.to);
+    if (view === 'year') { return String(a.y); }
+    if (view === 'month') { return monthText(a.y, a.mo); }
+    return a.d + (a.mo === b.mo ? '' : ' ' + MONTHS[lang][a.mo]) + (a.y === b.y ? '' : ' ' + a.y) + (a.mo === b.mo ? '\u2013' : ' \u2013 ') + b.d + ' ' + MONTHS[lang][b.mo] + ' ' + b.y;
+  }
+  function countdownText(n) { return n === 0 ? t('today') : n === 1 ? t('tomorrow') : t('inDays', { n: n }); }
+
+  /* ==========================================================================================
+     4. HOLIDAYS (outside data is checked before use)
+     ========================================================================================== */
+  var countryNames = null;
+  function countryName(cc) {
+    if (lang === 'en' || SAME_NAME[cc]) { return COUNTRIES[cc]; }
+    try {
+      countryNames = countryNames || new Intl.DisplayNames([LOCALE.fil, 'en'], { type: 'region' });
+      return countryNames.of(cc) || COUNTRIES[cc];
+    } catch (e) { return COUNTRIES[cc]; }   // no Intl.DisplayNames
+  }
+
+  // The downloaded list, { "2026-12-25": "Christmas Day", ... }, cut to 2000 to 2050. Throws when anything in it looks wrong: a damaged list is refused whole.
+  function checkList(j) {
+    if (!j || typeof j !== 'object' || Array.isArray(j)) { throw new Error('Not a list'); }
+    var out = {}, n = 0, last = 0;
+    Object.keys(j).forEach(function (k) {
+      var day = dayFromIso(k), name = j[k];
+      if (day === null || typeof name !== 'string' || !name.trim() || name.length > 500) { throw new Error('Bad entry ' + k.slice(0, 20)); }
+      if (day >= FIRST_DAY && day <= LAST_DAY) { out[k] = name; n++; last = Math.max(last, day); }
+    });
+    if (n < 100 || last < dayOf(LAST_YEAR, 0, 1)) { throw new Error('Incomplete list'); }
+    return out;
+  }
+  function listed(rules, name, day) {   // does a rule of LEAVE_OUT, WORKING or FOR_SOME cover this holiday?
+    return (rules || []).some(function (rule) {
+      var p = /^(.*?)(?:([<@])([\d,-]+))?$/.exec(rule), year = parts(day).y, when = (p[3] || '').split(',');
+      return p[1] === name && (!p[2] || (p[2] === '<' ? year < +p[3] : when.indexOf(String(year)) >= 0 || when.indexOf(isoOf(day)) >= 0));
+    });
+  }
+  function kindOf(cc, name, day) {   // Philippines: regular, special, working. Others: public, some, working.
+    if (cc !== 'PH') { return listed(WORKING[cc], name, day) ? 'working' : listed(FOR_SOME[cc], name, day) ? 'some' : 'public'; }
+    if (name === 'EDSA People Power Revolution Anniversary') { return parts(day).y >= 2025 ? 'working' : 'special'; }   // a working day since Proclamation No. 727 (2024)
+    return own(PH_NAMES, name) ? PH_NAMES[name].kind : 'special';
+  }
+  // One entry of the list -> its holidays. "A; B" is two holidays on one day. "(estimated)" becomes a mark, because the date depends on the moon.
+  function readEntry(cc, day, text) {
+    return text.split('; ').map(function (raw) {
+      var m = /^(.*?) \((?:(.+), )?estimated\)$/.exec(raw), name = m ? m[1] + (m[2] ? ' (' + m[2] + ')' : '') : raw;
+      return { cc: cc, day: day, name: name, est: !!m, kind: kindOf(cc, name, day) };
+    }).filter(function (h) { return !listed(LEAVE_OUT[cc], h.name, day); });
+  }
+  function indexList(cc, list) {   // day -> holidays
+    var out = {};
+    Object.keys(list).forEach(function (k) { var day = dayFromIso(k), all = readEntry(cc, day, list[k]); if (all.length) { out[day] = all; } });
+    return out;
+  }
+  // Holidays many countries share get their Filipino name everywhere.
+  var SHARED = ['New Year\'s Day', 'Good Friday', 'Labor Day', 'Christmas Eve', 'Christmas Day', 'Eid al-Fitr', 'Eid al-Adha', 'Chinese New Year'];
+  function sourceName(h) { return h.name === 'Christmas' ? 'Christmas Day' : h.name; }
+  function holidayName(h) {
+    var name = sourceName(h);
+    if (own(PH_NAMES, name) && (h.cc === 'PH' || (lang === 'fil' && SHARED.indexOf(name) >= 0))) { return PH_NAMES[name][lang]; }
+    return name.replace(/'/g, '\u2019');
+  }
+  // One day's holidays, with the countries that share a name put together: [{ key, name, est, status, items }]. Working and non-working days stay apart.
+  // The source's names are compared, so Eid'l Fitr (the Philippine spelling) joins Eid al-Fitr; the first country's spelling is shown.
+  function grouped(items) {
+    var out = [];
+    items.forEach(function (h) {
+      var key = sourceName(h), g = out.filter(function (x) { return x.key === key && x.est === h.est && x.status === statusOf(h); })[0];
+      if (!g) { g = { key: key, name: holidayName(h), est: h.est, status: statusOf(h), items: [] }; out.push(g); }
+      g.items.push(h);
+    });
+    return out;
+  }
+  function details(h) { return [countryName(h.cc), h.cc === 'PH' ? t(h.kind) : ''].filter(Boolean).join(' \u00b7 '); }
+  function isOff(h) { return h.kind !== 'working'; }
+  function statusOf(h) { return h.kind === 'working' ? 'statusWorking' : h.kind === 'some' ? 'statusSome' : 'statusOff'; }   // a key of the words
+
+  /* ==========================================================================================
+     5. DOWNLOADS: two free hosts of the same open list, no key
+     ========================================================================================== */
+  var SOURCE = { name: 'Vacanza Holidays', url: 'https://github.com/vacanza/holidays' };
+  // GitHub first: the project is larger than jsDelivr's 50 MB limit, so jsDelivr refuses some of the lists (seen December 2026).
+  var HOSTS = [
+    { id: 'github', name: 'GitHub', url: 'https://github.com', base: 'https://raw.githubusercontent.com/vacanza/holidays/main/snapshots/countries/' },
+    { id: 'jsdelivr', name: 'jsDelivr', url: 'https://www.jsdelivr.com', base: 'https://cdn.jsdelivr.net/gh/vacanza/holidays@main/snapshots/countries/' }
+  ];
+  async function askHost(env, host, cc, ctrl) {
+    var timer = setTimeout(function () { ctrl.abort(); }, env.timeoutMs);
+    try {
+      var res = await env.fetch(host.base + cc + '_COMMON.json', { signal: ctrl.signal, cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!res || !res.ok) { throw new Error('HTTP ' + (res && res.status)); }
+      return { host: host, list: checkList(await res.json()) };
+    } finally { clearTimeout(timer); }
+  }
+  // Asks in order. The next host starts when one fails or is slow; the first good answer wins. Never throws; null when none answers in time.
+  function fetchList(env, cc) {
+    return new Promise(function (resolve) {
+      var live = [], next = 0, finished = false, total = setTimeout(function () { finish(null); }, env.totalMs);
+      function finish(answer) {
+        if (finished) { return; }
+        finished = true; clearTimeout(total);
+        live.forEach(function (a) { clearTimeout(a.hedge); a.ctrl.abort(); });
+        resolve(answer);
+      }
+      function launch() {
+        if (finished || next >= HOSTS.length) { return; }
+        var a = { ctrl: new AbortController(), hedge: setTimeout(launch, env.hedgeMs) };
+        live.push(a);
+        askHost(env, HOSTS[next++], cc, a.ctrl).then(finish, function () {
+          clearTimeout(a.hedge);
+          live.splice(live.indexOf(a), 1);
+          if (next < HOSTS.length) { launch(); } else if (!live.length) { finish(null); }
+        });
+      }
+      launch();
+    });
+  }
+
+  /* ==========================================================================================
+     6. STATE (the chosen day is never saved: the page always opens on today)
+     ========================================================================================== */
+  function makeStorage(getStore) {
+    var ok = true;
+    function guard(fn, fallback) { try { return fn(); } catch (e) { return fallback; } }
+    var api = {
+      get: function (k) { return guard(function () { return getStore().getItem(k); }, null); },
+      set: function (k, v) { return guard(function () { getStore().setItem(k, v); return true; }, false); },
+      remove: function (k) { guard(function () { getStore().removeItem(k); }); },
+      // For the reader's choices. With no room for them, the saved lists give way: they can be downloaded again.
+      keep: function (k, v, spare) {
+        ok = api.set(k, v);
+        if (!ok && spare) { spare.forEach(api.remove); ok = api.set(k, v); }
+        return ok;
+      },
+      ok: function () { return ok; }   // were the choices last saved?
+    };
+    return api;
+  }
+  function listKeys() { return CODES.map(function (cc) { return KEY_DATA + cc; }); }
+  var storage = makeStorage(function () { return window.localStorage; });
+  storage.keep('tiempomano-probe', '1', listKeys()); storage.remove('tiempomano-probe');   // finds out early if this browser refuses storage
+  var STANDALONE = !!document.querySelector('meta[name="tiempomano-standalone"]');
+
+  function realToday() { var d = new Date(); return clampDay(dayOf(d.getFullYear(), d.getMonth(), d.getDate())); }   // the date on this device
+  var today = realToday();
+  // countries: codes, in the order shown.
+  var state = { view: 'month', day: today, monday: false, countries: DEFAULTS.slice() };
+
+  // Saved text -> { view, monday, countries }, dropping anything damaged, unknown or repeated.
+  // Version 1 kept objects and started with the Philippines alone; an untouched list from then becomes the new starting list.
+  function readSaved(text) {
+    var o;
+    try { o = JSON.parse(text); } catch (e) { return null; }
+    if (!o || typeof o !== 'object' || !Array.isArray(o.countries)) { return null; }
+    var list = o.countries.map(function (c) { return c && typeof c === 'object' ? c.cc : c; })
+      .filter(function (cc, i, all) { return typeof cc === 'string' && own(COUNTRIES, cc) && all.indexOf(cc) === i; });
+    if (o.v === 1 && list.join() === HOME) { list = DEFAULTS.slice(); }
+    return { view: ['week', 'month', 'year'].indexOf(o.view) >= 0 ? o.view : 'month', monday: o.monday === true, countries: list };
+  }
+  function savedText(s) { return JSON.stringify({ v: 2, view: s.view, monday: s.monday, countries: s.countries }); }
+  function persist() { storage.keep(KEY_FORM, savedText(state), listKeys()); renderFootSaved(); }
+  function snapshot() { return { view: state.view, day: state.day, countries: state.countries.slice() }; }
+  function chosen(cc) { return state.countries.indexOf(cc) >= 0; }
+  // The country whose days off are drawn strongest: the Philippines, or the first one when it is not in the list.
+  function mainCountry() { return chosen(HOME) ? HOME : state.countries[0]; }
+  function mainOff(items) { return items.some(function (h) { return h.cc === mainCountry() && isOff(h); }); }
+
+  // cc -> { days, raw, at, busy, failed }. days: day -> holidays, or null until a list is loaded. raw: the checked list, as saved. at: when it was last downloaded.
+  var lists = {};
+  function listFor(cc) {
+    if (!lists[cc]) { lists[cc] = { days: null, raw: null, at: 0, busy: false, failed: false, tried: -Infinity }; readSavedList(cc); }
+    return lists[cc];
+  }
+  function readSavedList(cc) {
+    try {
+      var o = JSON.parse(storage.get(KEY_DATA + cc));
+      if (o && typeof o.at === 'number' && isFinite(o.at)) { lists[cc].raw = checkList(o.list); lists[cc].days = indexList(cc, lists[cc].raw); lists[cc].at = o.at; }
+    } catch (e) { storage.remove(KEY_DATA + cc); }   // damaged: load it again
+  }
+  function isFresh(at, now) { return now >= at && now - at < FRESH_MS; }
+
+  // The holidays from one day to another, as [{ day, items }]. get(cc) gives a country's days, or null.
+  function collect(countries, get, from, to) {
+    var out = [];
+    for (var day = from; day <= to; day++) {
+      var items = [];
+      countries.forEach(function (cc) { var days = get(cc); if (days && days[day]) { items = items.concat(days[day]); } });
+      if (items.length) { out.push({ day: day, items: items }); }
+    }
+    return out;
+  }
+  function daysOf(cc) { return listFor(cc).days; }
+  function holidays(from, to) { return collect(state.countries, daysOf, from, to); }
+  // The next days off, soonest first. Working holidays do not count.
+  function upcoming(countries, get, from, n) {
+    var out = [];
+    for (var day = from; day <= LAST_DAY && out.length < n; day++) {
+      var hit = collect(countries, get, day, day)[0], items = hit ? hit.items.filter(isOff) : [];
+      if (items.length) { out.push({ day: day, items: items }); }
+      if (day - from > 800) { break; }
+    }
+    return out;
+  }
+  // What is missing: '' when every chosen country has a list, else the message to show instead of "No holidays".
+  function missing() {
+    if (!state.countries.length) { return t('pickCountry'); }
+    var gone = state.countries.filter(function (cc) { return !daysOf(cc); });
+    if (!gone.length) { return ''; }
+    return gone.some(function (cc) { return listFor(cc).busy; }) ? t('loading') : t('loadFail', { names: gone.map(countryName).join(', ') });
+  }
+
+  /* ==========================================================================================
+     7. SCREEN (text always goes in with textContent, never innerHTML)
+     ========================================================================================== */
+  function $(id) { return document.getElementById('tm-' + id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function link(text, href) { var a = el('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  function put(node, text) { if (node.textContent !== text) { node.textContent = text; } }
+  // A message with links in it: "Holidays from {a}." with {a} a link.
+  function fill(node, key, vars) {
+    node.textContent = '';
+    t(key).split(/(\{\w+\})/).forEach(function (bit) {
+      var m = /^\{(\w+)\}$/.exec(bit), v = m && own(vars, m[1]) ? vars[m[1]] : bit;
+      node.appendChild(typeof v === 'string' ? document.createTextNode(v) : v);
+    });
+  }
+  function announce(msg) { var n = $('live-region'); n.textContent = ''; window.setTimeout(function () { n.textContent = msg; }, 50); }
+  function mark(node, name, on) { if (on) { node.setAttribute('data-' + name, 'true'); } return node; }
+  function weekend(day) { var wd = parts(day).wd; return wd === 0 || wd === 6; }
+
+  function svg(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
+  function flagNode(cc) { var n = svg('svg', { 'class': 'tm-flag', 'aria-hidden': 'true' }); n.appendChild(svg('use', { href: '#tm-f-' + cc })); return n; }   // the name is always beside it, or in the label
+  function flagsNode(codes, max) {   // a few flags, then "+3"
+    var box = el('span', 'tm-flags'), show = codes.length > max ? max - 1 : codes.length;
+    codes.slice(0, show).forEach(function (cc) { box.appendChild(flagNode(cc)); });
+    if (codes.length > show) { box.appendChild(el('span', 'tm-rest', '+' + (codes.length - show))); }
+    return box;
+  }
+  function whoNode(cc, text) { var n = el('span', 'tm-who'); n.appendChild(flagNode(cc)); n.appendChild(el('span', '', text)); return n; }
+  function statusNode(g, cls) { var n = el('span', cls, t(g.status)); n.setAttribute('data-status', g.status); return n; }
+  function entryNode(g) {   // one name, and every country that has it
+    var box = el('div', 'tm-entry'), who = el('p', 'tm-small tm-whos'), p = el('p', '');
+    p.appendChild(el('b', '', g.name));
+    p.appendChild(document.createTextNode(' ')); p.appendChild(statusNode(g, 'tm-tag'));
+    if (g.est) { p.appendChild(document.createTextNode(' ')); p.appendChild(el('span', 'tm-tag', t('est'))); }
+    g.items.forEach(function (h) { who.appendChild(whoNode(h.cc, details(h))); who.appendChild(document.createTextNode(' ')); });
+    box.appendChild(p); box.appendChild(who);
+    return box;
+  }
+  function entriesNode(items) { var box = el('div', 'tm-entries'); grouped(items).forEach(function (g) { box.appendChild(entryNode(g)); }); return box; }
+  function dayRow(hit, next) {   // "Fri, 25 Dec" as a button, beside its holidays. The next day off also says how far away it is.
+    var li = el('li'), left = el('div'), b = el('button', 'tm-link', dateText(hit.day, false));
+    b.type = 'button'; b.setAttribute('data-day', hit.day); left.appendChild(b); li.appendChild(left); li.appendChild(entriesNode(hit.items));
+    if (next) { left.appendChild(el('br')); left.appendChild(el('span', 'tm-soon', countdownText(hit.day - today))); }
+    return mark(li, 'past', hit.day < today);
+  }
+  function groupRow(text) { var g = el('li', 'tm-group'); g.appendChild(el('h3', '', text)); return g; }
+
+  function weekdayOrder() { return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return (i + (state.monday ? 1 : 0)) % 7; }); }
+  function numberNode(day) { return el('span', 'tm-num', String(parts(day).d)); }
+
+  function dayLabel(day, items) {
+    return [longDate(day) + (day === today ? ' (' + t('today') + ')' : '')].concat(grouped(items).map(function (g) { return g.name + ', ' + t(g.status).toLowerCase() + ': ' + g.items.map(details).join(', ') + (g.est ? ', ' + t('est') : ''); })).join('. ');
+  }
+  function monthNode() {
+    var r = rangeOf('month', state.day), table = el('table', 'tm-month'), head = el('tr'), body = el('tbody'), found = {}, thead = el('thead');
+    holidays(r.from, r.to).forEach(function (x) { found[x.day] = x.items; });
+    table.setAttribute('aria-labelledby', 'tm-period'); table.setAttribute('aria-describedby', 'tm-grid-help');
+    weekdayOrder().forEach(function (wd) {
+      var th = el('th'), short = el('span', '', DAYS[lang][wd]); th.scope = 'col'; short.setAttribute('aria-hidden', 'true');
+      th.appendChild(short); th.appendChild(el('span', 'tm-sr', DAYS_LONG[lang][wd])); head.appendChild(th);
+    });
+    thead.appendChild(head); table.appendChild(thead); table.appendChild(body);
+    for (var w = weekStart(r.from, state.monday); w <= r.to; w += 7) {
+      var tr = el('tr');
+      for (var day = w; day < w + 7; day++) {
+        var td = el('td');
+        if (day >= r.from && day <= r.to) { td.appendChild(dayButton(day, found[day] || [])); }
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    }
+    return table;
+  }
+  function dayButton(day, items) {
+    var b = el('button', 'tm-day'), chips = el('span', 'tm-chips'), all = grouped(items), room = all.length > 3 ? 2 : 3;
+    var codes = items.map(function (h) { return h.cc; }).filter(function (cc, i, list) { return list.indexOf(cc) === i; });
+    b.type = 'button'; b.setAttribute('data-day', day); b.setAttribute('aria-label', dayLabel(day, items));
+    b.setAttribute('aria-pressed', day === state.day ? 'true' : 'false'); b.tabIndex = day === state.day ? 0 : -1;
+    if (day === today) { b.setAttribute('aria-current', 'date'); }
+    mark(mark(mark(b, 'today', day === today), 'weekend', weekend(day)), 'off', mainOff(items));
+    b.appendChild(numberNode(day));
+    all.slice(0, room).forEach(function (g) {
+      var c = el('span', 'tm-chip');
+      c.appendChild(flagsNode(g.items.map(function (h) { return h.cc; }), 5)); c.appendChild(el('span', 'tm-chip-name', g.name));
+      if (g.status !== 'statusOff') { c.appendChild(statusNode(g, 'tm-chip-status')); }
+      c.title = g.name + ' (' + t(g.status).toLowerCase() + ': ' + g.items.map(function (h) { return countryName(h.cc); }).join(', ') + ')';
+      mark(mark(c, 'main', mainOff(g.items)), 'working', g.status === 'statusWorking'); chips.appendChild(c);
+    });
+    if (all.length > room) { chips.appendChild(el('span', 'tm-more', t('more', { n: all.length - room }))); }
+    if (items.length) { b.appendChild(flagsNode(codes, 4)); b.appendChild(chips); }   // flags alone on phones, names when there is room
+    return b;
+  }
+
+  function weekNode() {
+    var r = rangeOf('week', state.day, state.monday), ul = el('ul', 'tm-week'), gap = missing();
+    for (var day = r.from; day <= r.to; day++) {
+      var li = el('li'), top = el('p', 'tm-weekday'), items = (holidays(day, day)[0] || { items: [] }).items;
+      mark(mark(mark(top, 'today', day === today), 'weekend', weekend(day)), 'off', mainOff(items));
+      var name = el('span', '', DAYS[lang][parts(day).wd]), num = numberNode(day);
+      name.setAttribute('aria-hidden', 'true'); num.setAttribute('aria-hidden', 'true');
+      top.appendChild(el('span', 'tm-sr', longDate(day) + (day === today ? ' (' + t('today') + ')' : '')));
+      top.appendChild(name); top.appendChild(num); li.appendChild(top);
+      if (items.length) { li.appendChild(entriesNode(items)); } else if (!gap) { li.appendChild(el('p', 'tm-sr', t('noneShort'))); }
+      ul.appendChild(li);
+    }
+    return ul;
+  }
+
+  function markOf(items) { return mainOff(items) ? 'main' : items.some(isOff) ? 'other' : 'working'; }   // a day in the year view
+  function yearNode() {
+    var y = parts(state.day).y, box = el('div', 'tm-year'), now = parts(today), gap = missing();
+    for (var mo = 0; mo < 12; mo++) {
+      var b = el('button', 'tm-mini'), grid = el('span', 'tm-mini-days'), from = dayOf(y, mo, 1), to = from + monthLength(y, mo) - 1, found = {}, n = 0, day;
+      holidays(from, to).forEach(function (x) { found[x.day] = markOf(x.items); n++; });
+      b.type = 'button'; b.setAttribute('data-month', mo);
+      b.setAttribute('aria-label', gap && !n ? t('miniWait', { month: monthText(y, mo) }) : t('miniLabel', { month: monthText(y, mo), n: n }));
+      mark(b, 'current', now.y === y && now.mo === mo);
+      b.appendChild(el('b', '', MONTHS_LONG[lang][mo]));
+      weekdayOrder().forEach(function (wd) { grid.appendChild(el('span', 'tm-wd', DAYS[lang][wd].charAt(0))); });
+      for (day = weekStart(from, state.monday); day <= to; day++) {
+        var s = el('span', '', day < from ? '' : String(day - from + 1)), h = day < from ? null : found[day];
+        if (h) { s.setAttribute('data-mark', h); }
+        grid.appendChild(mark(s, 'today', day === today));
+      }
+      b.appendChild(grid); box.appendChild(b);
+    }
+    return box;
+  }
+
+  // Draws the calendar again. Keyboard focus inside it survives.
+  function renderCalendar() {
+    var act = document.activeElement, box = $('body'), inside = act && box.contains(act), month = inside ? act.getAttribute('data-month') : null;
+    box.textContent = '';
+    box.appendChild(state.view === 'week' ? weekNode() : state.view === 'month' ? monthNode() : yearNode());
+    if (inside) { focusBody(month); }
+    $('key-month').hidden = state.view !== 'month' || !state.countries.length;
+    $('key').hidden = state.view !== 'year' || !state.countries.length;
+    if (!$('key').hidden) { put($('key-main'), t('keyMain', { country: countryName(mainCountry()) })); }
+    $('layout').setAttribute('data-view', state.view);
+    ['week', 'month', 'year'].forEach(function (v) { $('as-' + v).setAttribute('aria-pressed', state.view === v ? 'true' : 'false'); });
+    put($('period'), periodText(state.view, state.day, state.monday));
+    [['prev', -1], ['next', 1]].forEach(function (x) {
+      $(x[0]).setAttribute('aria-label', t(x[0] + '_' + state.view)); $(x[0]).title = t(x[0] + '_' + state.view);
+      $(x[0]).setAttribute('aria-disabled', landing(state.view, state.day, x[1], state.monday) === null ? 'true' : 'false');
+    });
+    $('monday').setAttribute('aria-pressed', state.monday ? 'true' : 'false');
+    if (act !== $('date') && $('date').value !== isoOf(state.day)) { $('date').value = isoOf(state.day); }   // a field being typed in is left alone
+  }
+  function focusBody(month) {
+    var n = $('body').querySelector(state.view === 'year' ? '[data-month="' + (month || parts(state.day).mo) + '"]' : '[data-day="' + state.day + '"]');
+    if (n) { n.focus(); }
+  }
+
+  function renderPicked() {
+    var box = $('picked'), hit = holidays(state.day, state.day)[0];
+    box.hidden = state.view !== 'month';
+    if (box.hidden) { return; }
+    box.textContent = '';
+    box.appendChild(el('h3', 'tm-h3', longDate(state.day) + (state.day === today ? ' (' + t('today') + ')' : '')));
+    if (hit) { box.appendChild(entriesNode(hit.items)); }
+    if (!hit || missing()) { box.appendChild(el('p', 'tm-small', missing() || t('noneDay'))); }
+  }
+
+  function renderList() {
+    var r = rangeOf(state.view, state.day, state.monday), period = periodText(state.view, state.day, state.monday), y = parts(state.day).y, hits = holidays(r.from, r.to), box = $('days'), mo = -1, gap = missing(), next = upcoming(state.countries, daysOf, today, 1)[0];
+    put($('h-list'), t('listTitle', { period: period }));
+    var notes = [y > parts(today).y + 1 ? t('projected', { year: y }) : '', y > 2035 && chosen('IN') ? t('shortIN') : ''].filter(Boolean);
+    $('projected').hidden = !notes.length || !hits.length;
+    put($('projected'), notes.join(' '));
+    box.textContent = '';
+    hits.forEach(function (hit) {
+      var m = parts(hit.day).mo;
+      if (state.view === 'year' && m !== mo) { mo = m; box.appendChild(groupRow(MONTHS_LONG[lang][m])); }
+      box.appendChild(dayRow(hit, next && hit.day === next.day));
+    });
+    // No day off left in the current week, month or year: the next one follows at the end.
+    if (next && today >= r.from && today <= r.to && next.day > r.to) { box.appendChild(groupRow(t('nextTitle'))); box.appendChild(dayRow(next, true)); }
+    $('days-empty').hidden = !!hits.length && !gap;
+    put($('days-empty'), gap || t('noneIn', { period: period }));
+    $('share').hidden = !hits.length;
+  }
+
+  function renderCountries() {
+    var box = $('countries'), y = parts(state.day).y, sel = $('add-pick'), had = sel.value, act = document.activeElement, focused = act && box.contains(act) ? act.getAttribute('data-cc') : null;
+    box.textContent = '';
+    state.countries.forEach(function (cc) {
+      var li = el('li'), p = el('p'), b = el('button', 'tm-button', t('remove')), days = daysOf(cc);
+      p.appendChild(el('b', '', countryName(cc))); p.appendChild(el('br'));
+      p.appendChild(el('span', 'tm-small', days ? t('perYear', { year: y, n: collect([cc], daysOf, dayOf(y, 0, 1), dayOf(y, 11, 31)).filter(function (x) { return x.items.some(isOff); }).length }) : listFor(cc).busy ? t('loading') : t('notLoaded')));
+      b.type = 'button'; b.setAttribute('data-cc', cc); b.setAttribute('aria-label', t('removeLabel', { country: countryName(cc) }));
+      li.appendChild(flagNode(cc)); li.appendChild(p); li.appendChild(b); box.appendChild(li);
+      if (focused === cc) { b.focus(); }
+    });
+    $('no-countries').hidden = state.countries.length > 0;
+    sel.textContent = '';
+    CODES.filter(function (cc) { return !chosen(cc); }).forEach(function (cc) { var o = el('option', '', countryName(cc)); o.value = cc; sel.appendChild(o); });
+    $('add').hidden = !sel.options.length;
+    if (had && !chosen(had)) { sel.value = had; }
+    var legend = $('legend');
+    legend.textContent = '';
+    state.countries.forEach(function (cc) { legend.appendChild(whoNode(cc, countryName(cc))); });
+  }
+
+  var note = '';   // a key of the words, shown after the status for a few seconds
+  function renderStatus() {
+    var all = state.countries.map(listFor), some = function (f) { return all.some(f); };
+    var busy = some(function (x) { return x.busy; }), kind = 'ok', ic = 'check', text;
+    var gone = state.countries.filter(function (cc) { return !daysOf(cc); }), oldest = Math.min.apply(null, all.filter(function (x) { return x.days; }).map(function (x) { return x.at; }));
+    var when = isFinite(oldest) ? localDate(oldest) : '';
+    if (!all.length) { kind = 'info'; ic = 'info'; text = t('nothingToLoad'); }
+    else if (busy) { kind = 'info'; ic = 'refresh'; text = t('loading'); }
+    else if (gone.length) { kind = 'warn'; ic = 'alert'; text = missing(); }
+    else if (some(function (x) { return x.failed; })) { kind = 'warn'; ic = 'alert'; text = t('stale', { date: when }); }
+    else { text = t('upToDate', { date: when }); }
+    $('status').setAttribute('data-kind', kind);
+    $('status-icon').setAttribute('href', '#tm-i-' + ic);
+    put($('status-text'), text + (note ? ' ' + t(note) : ''));
+    put($('check-text'), t(kind === 'warn' ? 'tryAgain' : 'check'));
+    $('check').hidden = !all.length;
+    $('check').setAttribute('aria-disabled', busy ? 'true' : 'false');
+  }
+  function localDate(ms) { var d = new Date(ms); return dateText(dayOf(d.getFullYear(), d.getMonth(), d.getDate()), true); }
+
+  function renderFootSaved() { $('foot-saved').hidden = !storage.ok(); $('foot-nosave').hidden = storage.ok(); }
+  function applyStaticText() {
+    Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
+    Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n-attr]'), function (n) { var kv = n.getAttribute('data-i18n-attr').split(':'); n.setAttribute(kv[0], t(kv[1])); });
+    fill($('foot-sources'), 'footSources', { a: link(SOURCE.name, SOURCE.url), b: link(HOSTS[0].name, HOSTS[0].url), c: link(HOSTS[1].name, HOSTS[1].url) });
+    fill($('foot-credit'), 'footCredit', { author: link(AUTHOR.name, AUTHOR.url) });
+    APP.setAttribute('lang', lang);
+    if (STANDALONE) { document.documentElement.lang = lang; document.title = t('docTitle'); }
+  }
+  function renderAll() { renderCalendar(); renderPicked(); renderList(); renderCountries(); renderStatus(); renderFootSaved(); }
+
+  /* ==========================================================================================
+     8. EVENTS
+     ========================================================================================== */
+  // --- moving around
+  function goTo(day, view) {
+    var changed = view && view !== state.view;
+    state.day = clampDay(day); if (view) { state.view = view; }
+    $('date-note').hidden = true;
+    if (changed) { persist(); }
+    renderCalendar(); renderPicked(); renderList(); renderCountries();
+  }
+  function sayPeriod() { var n = holidays.apply(null, spanNow()).length; announce(periodText(state.view, state.day, state.monday) + '. ' + (missing() || (n ? t('miniLabel', { month: '', n: n }).replace(/^\. /, '') : t('noneShort')))); }
+  function spanNow() { var r = rangeOf(state.view, state.day, state.monday); return [r.from, r.to]; }
+  function turn(n) {
+    var day = landing(state.view, state.day, n, state.monday);
+    if (day === null) { return; }
+    goTo(day); sayPeriod();
+  }
+  $('prev').addEventListener('click', function () { turn(-1); });
+  $('next').addEventListener('click', function () { turn(1); });
+  ['week', 'month', 'year'].forEach(function (v) { $('as-' + v).addEventListener('click', function () { goTo(state.day, v); sayPeriod(); }); });
+  $('today').addEventListener('click', function () { goTo(today); $('date').value = isoOf(today); sayPeriod(); });
+  $('date').addEventListener('change', function () {
+    var day = dayFromIso($('date').value);
+    if (day === null || day < FIRST_DAY || day > LAST_DAY) { $('date-note').hidden = false; return; }
+    goTo(day, state.view === 'year' ? 'month' : state.view); sayPeriod();
+  });
+  $('date').addEventListener('blur', function () { $('date').value = isoOf(state.day); $('date-note').hidden = true; });
+
+  var quietUntil = 0;   // the end of a swipe is not a tap
+  $('body').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || Date.now() < quietUntil) { return; }
+    if (b.hasAttribute('data-month')) {
+      var p = parts(state.day), mo = +b.getAttribute('data-month'), now = parts(today);
+      goTo(now.y === p.y && now.mo === mo ? today : dayOf(p.y, mo, 1), 'month'); focusBody(); sayPeriod();
+    } else { goTo(+b.getAttribute('data-day')); }
+  });
+  $('body').addEventListener('keydown', function (e) {
+    if (state.view !== 'month' || !e.target.closest('.tm-day') || e.altKey || e.ctrlKey || e.metaKey) { return; }
+    var from = weekStart(state.day, state.monday), to = { ArrowLeft: state.day - 1, ArrowRight: state.day + 1, ArrowUp: state.day - 7, ArrowDown: state.day + 7,
+      Home: from, End: from + 6, PageUp: addMonths(state.day, -1), PageDown: addMonths(state.day, 1) }[e.key];
+    if (to === undefined) { return; }
+    e.preventDefault(); goTo(to);
+  });
+  var swipe = null;
+  $('body').addEventListener('pointerdown', function (e) { swipe = e.pointerType === 'touch' && e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; });
+  $('body').addEventListener('pointerup', function (e) {
+    var s = swipe; swipe = null;
+    if (!s || s.id !== e.pointerId) { return; }
+    var dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { quietUntil = Date.now() + 400; turn(dx < 0 ? 1 : -1); }
+  });
+  $('body').addEventListener('pointercancel', function () { swipe = null; });
+  // The dates in the lists open that day in the month.
+  $('layout').addEventListener('click', function (e) {
+    var b = e.target.closest('.tm-days [data-day]');
+    if (b) { goTo(+b.getAttribute('data-day'), 'month'); focusBody(); announce($('picked').textContent); }
+  });
+  $('monday').addEventListener('click', function () { state.monday = !state.monday; persist(); renderCalendar(); renderList(); });
+  $('to-countries').addEventListener('click', function () { $('h-countries').scrollIntoView({ block: 'start' }); $('add-pick').focus({ preventScroll: true }); });
+
+  // --- countries
+  $('add-go').addEventListener('click', function () {
+    var cc = $('add-pick').value;
+    if (!own(COUNTRIES, cc) || chosen(cc)) { return; }
+    if (cc === HOME) { state.countries.unshift(cc); } else { state.countries.push(cc); }
+    saveList(cc); persist(); load(cc, false); renderAll();
+    showToast(t('added', { country: countryName(cc) }), function () { drop(cc); }, true); announce(t('added', { country: countryName(cc) }));
+  });
+  function drop(cc) { state.countries = state.countries.filter(function (x) { return x !== cc; }); storage.remove(KEY_DATA + cc); persist(); renderAll(); }
+  $('countries').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cc]');
+    if (!b) { return; }
+    var cc = b.getAttribute('data-cc'), prev = snapshot(), i = state.countries.indexOf(cc), name = countryName(cc);
+    drop(cc);
+    showToast(t('removed', { country: name }), function () { restore(prev, false); }, true); announce(t('removed', { country: name }));
+    var left = $('countries').querySelectorAll('button');
+    (left.length ? left[Math.min(i, left.length - 1)] : $('add-pick')).focus();
+  });
+
+  // --- the toast: one message at a time, with Undo when there is something to undo. It stays while the keyboard is on it.
+  var toastTimer = null, undoFn = null;
+  function hideToast() { window.clearTimeout(toastTimer); $('toast').hidden = true; undoFn = null; }
+  function hideToastSoon() { if ($('toast').contains(document.activeElement)) { toastTimer = window.setTimeout(hideToastSoon, 2000); } else { hideToast(); } }
+  function showToast(msg, undo, top) {
+    $('toast').setAttribute('data-at', top ? 'top' : 'bottom');
+    $('toast-text').textContent = msg; undoFn = undo || null; $('toast-undo').hidden = !undo; $('toast').hidden = false;
+    window.clearTimeout(toastTimer); toastTimer = window.setTimeout(hideToastSoon, 10000);
+  }
+  $('toast-undo').addEventListener('click', function () { var f = undoFn; hideToast(); if (f) { f(); announce(t('undone')); } $('today').focus(); });
+  $('toast-close').addEventListener('click', function () { hideToast(); $('today').focus(); });
+  // Puts the countries back. The day and the view come back only for Start over, the one action that changes them.
+  function bringBack(s, all) { state.countries = s.countries.slice(); if (all) { state.day = s.day; state.view = s.view; } }
+  function restore(s, all) {
+    bringBack(s, all);
+    state.countries.forEach(function (cc) { saveList(cc); load(cc, false); });
+    persist(); renderAll();
+  }
+  // Start over: this month, with the starting countries. The language and the first day of the week stay.
+  $('reset').addEventListener('click', function () {
+    var prev = snapshot();
+    state.countries.forEach(function (cc) { if (DEFAULTS.indexOf(cc) < 0) { storage.remove(KEY_DATA + cc); } });
+    state.view = 'month'; state.day = today; state.countries = DEFAULTS.slice();
+    $('date-note').hidden = true; state.countries.forEach(function (cc) { saveList(cc); load(cc, false); }); persist(); renderAll();
+    showToast(t('startedOver'), function () { restore(prev, true); }); announce(t('startedOver'));
+  });
+  $('lang').addEventListener('change', function () {
+    lang = $('lang').value === 'fil' ? 'fil' : 'en'; storage.keep(KEY_LANG, lang, listKeys());
+    hideToast(); applyStaticText(); renderAll();
+  });
+
+  // --- share: plain text for a chat
+  function shareText(period, hits) {
+    return [t('shareIntro', { period: period }) + ':'].concat(hits.map(function (hit) {
+      return '\u2022 ' + dateText(hit.day, false) + ': ' + grouped(hit.items).map(function (g) { return g.name + ' (' + t(g.status).toLowerCase() + ': ' + g.items.map(details).join(', ') + (g.est ? ', ' + t('est').toLowerCase() : '') + ')'; }).join('; ');
+    })).join('\n');
+  }
+  function copyText(text) {
+    function done(ok) { showToast(t(ok ? 'copied' : 'copyFailed')); announce(t(ok ? 'copied' : 'copyFailed')); }
+    function older() {
+      var ta = el('textarea'), ok = false;
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      APP.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      APP.removeChild(ta); $('share').focus(); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, older); } else { older(); }
+  }
+  $('share').addEventListener('click', function () {
+    var text = shareText(periodText(state.view, state.day, state.monday), holidays.apply(null, spanNow()));
+    if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {   // phones: the system share sheet
+      navigator.share({ title: 'TiempoMano', text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') { copyText(text); } });
+    } else { copyText(text); }
+  });
+
+  // --- loading the lists
+  function saveList(cc) { var x = lists[cc]; if (x && x.raw && chosen(cc)) { storage.set(KEY_DATA + cc, JSON.stringify({ at: x.at, list: x.raw })); } }
+  function load(cc, force) {
+    var x = listFor(cc);
+    if (x.busy || (!force && x.days && isFresh(x.at, Date.now()))) { return; }
+    x.busy = true; x.tried = performance.now(); note = '';   // a download that starts makes the note old news
+    fetchList({ fetch: window.fetch.bind(window), timeoutMs: TIMEOUT_MS, hedgeMs: HEDGE_MS, totalMs: TOTAL_MS }, cc).then(function (answer) {
+      settle(x, cc, answer, Date.now());
+      if (answer) { saveList(cc); }
+      renderAll();
+    });
+  }
+  function settle(x, cc, answer, now) {   // what a download leaves behind. After a failure the last good list stays.
+    x.busy = false; x.failed = !answer;
+    if (answer) { x.raw = answer.list; x.days = indexList(cc, answer.list); x.at = now; }
+  }
+  function loadAll(force) { state.countries.forEach(function (cc) { load(cc, force); }); }
+  // Which countries "Check again" asks now: the failed ones if any, else all. A failed list may be asked again
+  // after 10 seconds, a good one after a minute. Downloads the page made by itself count too.
+  function toCheck(countries, get, now) {
+    var failed = countries.filter(function (cc) { return get(cc).failed; });
+    return (failed.length ? failed : countries).filter(function (cc) { var x = get(cc); return now - x.tried >= (x.failed ? RETRY_GAP_MS : CHECK_GAP_MS); });
+  }
+  $('check').addEventListener('click', function () {
+    if ($('check').getAttribute('aria-disabled') === 'true') { return; }
+    var due = toCheck(state.countries, listFor, performance.now());
+    if (!due.length) {
+      note = state.countries.some(function (cc) { return listFor(cc).failed; }) ? 'justTried' : 'justChecked';
+      renderStatus(); window.setTimeout(function () { note = ''; renderStatus(); }, 4000); return;
+    }
+    due.forEach(function (cc) { load(cc, true); }); renderAll();
+  });
+  function retryFailed(waitMs) {
+    state.countries.forEach(function (cc) { var x = listFor(cc); if (x.failed && performance.now() - x.tried >= waitMs) { load(cc, true); } });
+    renderStatus();
+  }
+  window.addEventListener('online', function () { retryFailed(0); });
+
+  // --- the tick: a new day at midnight, old lists, and another try after a failure
+  function newDay(now) {   // true when the date has changed. The chosen day follows if it was today.
+    if (now === today) { return false; }
+    if (state.day === today) { state.day = now; }
+    today = now;
+    return true;
+  }
+  function tick() {
+    if (newDay(realToday())) { renderAll(); }
+    if (!document.hidden) { retryFailed(RETRY_MS); state.countries.forEach(function (cc) { if (!listFor(cc).failed) { load(cc, false); } }); }
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); } });
+
+  /* ==========================================================================================
+     9. SELF-TEST: open this page with #selftest added to the address. No network is used.
+     ========================================================================================== */
+  function runSelfTest() {
+    var tests = [], keepLang = lang;
+    function tc(id, name, fn) { tests.push({ id: id, name: name, fn: fn }); }
+    function eq(a, b, what) { if (String(a) !== String(b)) { throw new Error((what ? what + ': ' : '') + 'expected ' + b + ', got ' + a); } }
+    function yes(c, what) { if (!c) { throw new Error(what || 'expected true'); } }
+    function fails(fn, what) { var ok = false; try { fn(); } catch (e) { ok = true; } yes(ok, 'should be refused: ' + what); }
+    function d(s) { var x = dayFromIso(s); if (x === null) { throw new Error('bad test date ' + s); } return x; }
+    // A small list that passes the checks: two fixed days a year, plus what a test needs.
+    function listWith(extra) { var o = {}; for (var y = FIRST_YEAR; y <= LAST_YEAR; y++) { o[y + '-01-01'] = 'New Year\'s Day'; o[y + '-12-25'] = 'Christmas Day'; } return Object.assign(o, extra || {}); }
+    function names(cc, iso, text) { return readEntry(cc, d(iso), text).map(function (h) { return h.name + '/' + h.kind + (h.est ? '/est' : ''); }).join(' + '); }
+    function getter(all) { return function (cc) { return all[cc] || null; }; }
+    var PH = ['PH'], BOTH = ['PH', 'JP'];
+    // Runs a check with its own choices, lists and storage, then puts the reader's back. Nothing the reader saved is touched.
+    function memory(box, room) {   // a storage in memory, with room for so many characters
+      return {
+        getItem: function (k) { return own(box, k) ? box[k] : null; },
+        setItem: function (k, v) {
+          var used = Object.keys(box).reduce(function (n, x) { return n + (x === k ? 0 : x.length + box[x].length); }, 0);
+          if (room && used + k.length + String(v).length > room) { throw new Error('full'); }
+          box[k] = String(v);
+        },
+        removeItem: function (k) { delete box[k]; }
+      };
+    }
+    function apart(fn) {
+      var mine = { state: state, lists: lists, storage: storage, today: today }, box = {};
+      state = { view: 'month', day: today, monday: false, countries: [] }; lists = {};
+      storage = makeStorage(function () { return memory(box); });
+      try { return fn(box); } finally { state = mine.state; lists = mine.lists; storage = mine.storage; today = mine.today; }
+    }
+
+    tc('TC-01', 'Known weekdays', function () { eq(parts(d('2026-12-25')).wd, 5); eq(parts(d('2000-01-01')).wd, 6); eq(parts(d('2050-12-31')).wd, 6); });
+    tc('TC-02', 'Every day from 2000 to 2050 goes to text and back', function () { for (var x = FIRST_DAY; x <= LAST_DAY; x++) { eq(dayFromIso(isoOf(x)), x); } eq(LAST_DAY - FIRST_DAY + 1, 18628); });
+    tc('TC-03', 'Dates that do not exist are refused', function () { ['2026-02-29', '2026-13-01', '2026-00-10', '2026-1-1', '', 'null', '2026-04-31'].forEach(function (x) { eq(dayFromIso(x), null, x); }); eq(isoOf(d('2028-02-29')), '2028-02-29'); });
+    tc('TC-04', 'Month steps keep the day, or use the last one', function () {
+      eq(isoOf(addMonths(d('2027-01-31'), 1)), '2027-02-28'); eq(isoOf(addMonths(d('2028-01-31'), 1)), '2028-02-29'); eq(isoOf(addMonths(d('2026-12-15'), 1)), '2027-01-15');
+      eq(isoOf(addMonths(d('2027-01-15'), -1)), '2026-12-15'); eq(isoOf(addMonths(d('2028-02-29'), 12)), '2029-02-28');
+    });
+    tc('TC-05', 'Weeks start on Sunday or Monday', function () {
+      eq(isoOf(weekStart(d('2026-12-25'), false)), '2026-12-20'); eq(isoOf(weekStart(d('2026-12-25'), true)), '2026-12-21');
+      eq(isoOf(weekStart(d('2026-12-20'), false)), '2026-12-20'); eq(isoOf(weekStart(d('2026-12-20'), true)), '2026-12-14');
+    });
+    tc('TC-06', 'What each view covers', function () {
+      function r(v, s) { var x = rangeOf(v, d(s), false); return isoOf(x.from) + ' ' + isoOf(x.to); }
+      eq(r('week', '2026-12-31'), '2026-12-27 2027-01-02'); eq(r('month', '2028-02-10'), '2028-02-01 2028-02-29'); eq(r('year', '2026-07-01'), '2026-01-01 2026-12-31');
+    });
+    tc('TC-07', 'The calendar stops at 2000 and 2050', function () {
+      eq(landing('month', d('2050-12-05'), 1, false), null); eq(landing('month', d('2000-01-05'), -1, false), null); eq(landing('year', d('2050-01-05'), 1, false), null);
+      eq(isoOf(landing('year', d('2049-06-05'), 1, false)), '2050-06-05'); eq(isoOf(landing('week', d('2000-01-08'), -1, false)), '2000-01-01');
+    });
+    tc('TC-08', 'Names of weeks, months and years', function () {
+      eq(periodText('week', d('2026-12-23'), false), '20\u201326 Dec 2026'); eq(periodText('week', d('2026-12-31'), false), '27 Dec 2026 \u2013 2 Jan 2027'); eq(periodText('week', d('2026-10-01'), false), '27 Sep \u2013 3 Oct 2026');
+      eq(periodText('month', d('2026-12-23'), false), 'December 2026'); eq(periodText('year', d('2026-12-23'), false), '2026');
+    });
+    tc('TC-09', 'Filipino days and months', function () { lang = 'fil'; eq(longDate(d('2026-12-25')), 'Biyernes, 25 Disyembre 2026'); eq(dateText(d('2026-12-25'), true), 'Biy, 25 Dis 2026'); });
+    tc('TC-10', 'Countdown in words', function () { eq([0, 1, 2].map(countdownText).join(), 'Today,Tomorrow,In 2 days'); });
+
+    tc('TC-20', 'Philippine kinds follow the proclamations', function () {
+      eq(names('PH', '2027-04-09', 'Day of Valor'), 'Day of Valor/regular'); eq(names('PH', '2027-08-21', 'Ninoy Aquino Day'), 'Ninoy Aquino Day/special');
+      eq(names('PH', '2027-07-27', 'Founding Anniversary of Iglesia ni Cristo'), 'Founding Anniversary of Iglesia ni Cristo/working'); eq(names('PH', '2030-05-05', 'Something new'), 'Something new/special');
+    });
+    tc('TC-21', 'EDSA anniversary: a day off until 2024, a working day from 2025', function () { var e = 'EDSA People Power Revolution Anniversary'; eq(kindOf('PH', e, d('2023-02-25')), 'special'); eq(kindOf('PH', e, d('2024-02-25')), 'special'); eq(kindOf('PH', e, d('2025-02-25')), 'working'); });
+    tc('TC-22', 'Dates that depend on the moon are marked', function () {
+      eq(names('PH', '2027-03-09', 'Eid al-Fitr (estimated)'), 'Eid al-Fitr/regular/est'); eq(names('BN', '2027-03-13', 'Eid al-Fitr (observed, estimated)'), 'Eid al-Fitr (observed)/public/est'); eq(names('PH', '2026-03-20', 'Eid al-Fitr'), 'Eid al-Fitr/regular');
+    });
+    tc('TC-23', 'Two holidays on one day are both kept', function () { eq(names('PH', '2039-04-09', 'Black Saturday; Day of Valor'), 'Black Saturday/special + Day of Valor/regular'); });
+    tc('TC-24', 'Days that are not public holidays are left out', function () {
+      eq(names('US', '2027-02-02', 'Groundhog Day'), ''); eq(names('US', '2027-07-04', 'Independence Day'), 'Independence Day/public'); eq(names('JP', '2027-01-02', 'Bank Holiday'), '');
+      eq(names('TW', '2027-09-03', 'Armed Forces Day'), ''); eq(names('SG', '2027-03-26', 'Good Friday'), 'Good Friday/public'); eq(names('IN', '2027-01-01', 'New Year\'s Day'), '');
+    });
+    tc('TC-25', 'A day counts only in the years it is a public holiday', function () {
+      eq(names('TW', '2025-05-01', 'Labor Day'), ''); eq(names('TW', '2026-05-01', 'Labor Day'), 'Labor Day/public');
+      eq(names('IN', '2026-02-15', 'Maha Shivaratri'), ''); eq(names('IN', '2027-03-06', 'Maha Shivaratri'), 'Maha Shivaratri/public');
+    });
+    tc('TC-26', 'Philippine names in the proclamations\u2019 words and in Filipino', function () {
+      var h = readEntry('PH', d('2027-04-09'), 'Day of Valor')[0]; eq(holidayName(h), 'Araw ng Kagitingan'); h = readEntry('PH', d('2027-12-31'), 'New Year\'s Eve')[0]; eq(holidayName(h), 'Last Day of the Year');
+      lang = 'fil'; eq(holidayName(h), 'Huling Araw ng Taon'); eq(holidayName(readEntry('SG', d('2027-08-09'), 'National Day')[0]), 'National Day');
+    });
+    tc('TC-27', 'A good list is accepted and cut to 2000 to 2050', function () { var l = checkList(listWith({ '1999-12-31': 'Old', '2051-01-01': 'Far' })); eq(Object.keys(l).length, 102);
+      var least = listWith(); delete least['2000-01-01']; delete least['2000-12-25']; eq(Object.keys(checkList(least)).length, 100, 'the shortest list'); delete least['2001-01-01']; fails(function () { checkList(least); }, '99 entries'); });
+    tc('TC-28', 'Damaged lists are refused whole', function () {
+      [null, [], 'x', {}, { '2026-01-01': 'One' }].forEach(function (x) { fails(function () { checkList(x); }, JSON.stringify(x)); });
+      [{ '2026-02-30': 'x' }, { '2026-05-05': 5 }, { '2026-05-05': ' ' }, { '2026-05-05': new Array(502).join('a') }, { hello: 'x' }].forEach(function (x) { fails(function () { checkList(listWith(x)); }, JSON.stringify(x).slice(0, 40)); });
+      var early = listWith(); Object.keys(early).forEach(function (k) { if (k > '2040') { delete early[k]; } }); for (var i = 1; i < 28; i++) { early['2030-02-' + two(i)] = 'x'; } fails(function () { checkList(early); }, 'a list that ends early');
+    });
+    tc('TC-29', 'Every country has a name, and the rules name known countries', function () {
+      yes(CODES.length > 20 && CODES.every(function (cc) { return /^[A-Z]{2}$/.test(cc) && COUNTRIES[cc]; })); yes(Object.keys(LEAVE_OUT).every(function (cc) { return own(COUNTRIES, cc); })); eq(CODES[0], HOME); eq(CODES.length, 25);
+      yes(CODES.every(function (cc) { return !!document.getElementById('tm-f-' + cc); }), 'every country has a flag'); eq(DEFAULTS[0], HOME); yes(DEFAULTS.every(function (cc) { return own(COUNTRIES, cc); }));
+      yes(PH_LINES.every(function (l) { var p = l.split('|'); return p.length === 4 && /^(regular|special|working)$/.test(p[3]); }));
+    });
+
+    var DATA = { PH: indexList('PH', listWith({ '2026-11-07': 'Sheikh Karim\'ul Makhdum Day', '2026-12-30': 'Rizal Day' })), JP: indexList('JP', listWith({ '2026-11-23': 'Labor Thanksgiving Day', '2026-12-31': 'Bank Holiday' })) };
+    tc('TC-30', 'Holidays of several countries share a day, in the order chosen', function () {
+      var x = collect(BOTH, getter(DATA), d('2026-12-01'), d('2026-12-31')); eq(x.map(function (h) { return isoOf(h.day) + h.items.map(function (i) { return i.cc; }).join('+'); }).join(' '), '2026-12-25PH+JP 2026-12-30PH');
+    });
+    tc('TC-31', 'The next holiday skips working days and crosses the year', function () {
+      function n(s, c) { return upcoming(c, getter(DATA), d(s), 2).map(function (h) { return isoOf(h.day); }).join(); }
+      eq(n('2026-11-01', PH), '2026-12-25,2026-12-30'); eq(n('2026-11-01', BOTH), '2026-11-23,2026-12-25'); eq(n('2026-12-25', PH), '2026-12-25,2026-12-30'); eq(n('2026-12-31', PH), '2027-01-01,2027-12-25');
+      eq(n('2050-12-26', PH), ''); eq(n('2026-01-01', []), '');
+    });
+    tc('TC-32', 'Saved choices: good, damaged and hand-edited', function () {
+      var s = readSaved(savedText({ view: 'year', monday: true, countries: BOTH })); eq(JSON.stringify(s), JSON.stringify({ view: 'year', monday: true, countries: BOTH }));
+      s = readSaved('{"v":2,"view":"x","countries":["PH","PH","constructor",null,5,"JP"]}'); eq(s.view + s.monday + s.countries.join(), 'monthfalsePH,JP');
+      ['', 'null', '{', '[]', '{"countries":3}'].forEach(function (x) { eq(readSaved(x), null, x); }); eq(readSaved('{"v":2,"countries":[]}').countries.length, 0); eq(readSaved('{"v":2,"countries":["PH"]}').countries.join(), 'PH');
+    });
+    tc('TC-33', 'A list from before flags: an untouched one gets the starting countries, a changed one is kept', function () {
+      eq(readSaved('{"v":1,"countries":[{"cc":"PH","slot":0}]}').countries.join(), DEFAULTS.join()); eq(readSaved('{"v":1,"countries":[{"cc":"JP","slot":1},{"cc":"DE","slot":2}]}').countries.join(), 'JP');
+    });
+    tc('TC-37', 'Other countries: working, non-working, and non-working for some', function () {
+      function st(cc, iso, name) { return readEntry(cc, d(iso), name).map(statusOf).join(); }
+      eq(st('TH', '2026-11-24', 'Loy Krathong'), 'statusWorking'); eq(st('TH', '2026-12-10', 'Constitution Day'), 'statusOff'); eq(st('PH', '2027-02-25', 'EDSA People Power Revolution Anniversary'), 'statusWorking');
+      eq(st('TW', '2024-12-25', 'Constitution Day'), 'statusWorking'); eq(st('TW', '2027-02-06', 'Chinese New Year; Taoism Day'), 'statusOff,statusWorking'); eq(st('TW', '2025-12-25', 'Constitution Day'), 'statusOff'); eq(st('ID', '2026-12-24', 'Christmas Joint Holiday'), 'statusSome');
+      eq(st('AE', '2026-12-03', 'National Day'), 'statusOff'); eq(st('AE', '2026-12-04', 'National Day'), 'statusSome'); eq(st('HK', '2027-03-26', 'Good Friday'), 'statusSome'); eq(st('HK', '2028-04-14', 'Good Friday'), 'statusOff');
+      yes([WORKING, FOR_SOME].every(function (o) { return Object.keys(o).every(function (cc) { return own(COUNTRIES, cc); }); }));
+      eq(grouped([].concat(readEntry('IN', d('2027-03-26'), 'Good Friday'), readEntry('HK', d('2027-03-26'), 'Good Friday'))).length, 2);
+    });
+    tc('TC-36', 'Countries that share a holiday are put together', function () {
+      var x = [].concat(readEntry('PH', d('2026-12-25'), 'Christmas Day'), readEntry('IN', d('2026-12-25'), 'Christmas'), readEntry('JP', d('2026-12-25'), 'Other')), g = grouped(x);
+      eq(g.map(function (a) { return a.name + a.items.length; }).join(), 'Christmas Day2,Other1');
+      x = [].concat(readEntry('PH', d('2027-03-10'), 'Eid al-Fitr (estimated)'), readEntry('MY', d('2027-03-10'), 'Eid al-Fitr')); eq(grouped(x).length, 2, 'a sure and an unsure date stay apart'); x[0].est = x[1].est; lang = 'en'; eq(grouped(x).length, 1, 'two spellings of one holiday'); lang = 'fil'; eq(holidayName(x[1]), 'Eid\u2019l Fitr');
+    });
+    tc('TC-34', 'Blocked storage does not break the page', function () { var s = makeStorage(function () { throw new Error('denied'); }); eq(s.keep('a', 'b'), false); eq(s.get('a'), null); eq(s.ok(), false); });
+    tc('TC-35', 'Saved lists are used for a week', function () { var n = 1e12; yes(isFresh(n - 6 * DAY, n)); yes(!isFresh(n - 8 * DAY, n)); yes(!isFresh(n + HOUR, n), 'a time in the future is not trusted'); });
+
+    // A fake network and a fast clock. Each route: a body, a number (HTTP status), "hang", or [delay, body].
+    function net(routes, asked, seen) {
+      return function (url, opts) {
+        var host = HOSTS.filter(function (h) { return url.indexOf(h.base) === 0; })[0], r = routes[host.id];
+        asked.push(host.id + ' ' + url.slice(host.base.length));
+        if (seen) { seen.push(opts); }
+        return new Promise(function (ok, no) {
+          opts.signal.addEventListener('abort', function () { no(new Error('aborted')); });
+          if (r === 'hang') { return; }
+          var body = Array.isArray(r) ? r[1] : r;
+          setTimeout(function () { var bad = typeof body === 'number'; ok({ ok: !bad, status: bad ? body : 200, json: function () { return Promise.resolve(bad ? listWith() : body); } }); }, Array.isArray(r) ? r[0] : 0);
+        });
+      };
+    }
+    function ask(routes, asked) { return fetchList({ fetch: net(routes, asked), timeoutMs: 700, hedgeMs: 250, totalMs: 1400 }, 'PH'); }
+    tc('TC-40', 'The first host answers: the other is not asked', async function () { var asked = [], a = await ask({ github: listWith(), jsdelivr: listWith() }, asked); eq(asked.join(), 'github PH_COMMON.json'); eq(a.host.id, 'github'); });
+    tc('TC-41', 'An error or a damaged list moves on to the other host', async function () {
+      eq((await ask({ github: 503, jsdelivr: listWith() }, [])).host.id, 'jsdelivr'); eq((await ask({ github: { '2026-01-01': 'One' }, jsdelivr: listWith() }, [])).host.id, 'jsdelivr');
+    });
+    tc('TC-42', 'A slow host is overtaken before it times out', async function () { eq((await ask({ github: [650, listWith()], jsdelivr: listWith() }, [])).host.id, 'jsdelivr'); });
+    tc('TC-43', 'Nobody answers: the wait ends without a list', async function () { eq(await ask({ jsdelivr: 'hang', github: 'hang' }, []), null); eq(await ask({ jsdelivr: 500, github: 404 }, []), null); });
+    tc('TC-44', 'The whole wait has a limit of its own', async function () {
+      var began = Date.now();
+      eq(await fetchList({ fetch: net({ github: 'hang', jsdelivr: 'hang' }, []), timeoutMs: 5000, hedgeMs: 100, totalMs: 300 }, 'PH'), null); yes(Date.now() - began < 3000, 'gave up at the limit');
+    });
+    tc('TC-45', 'Requests carry no cookies and no referring address', async function () {
+      var seen = []; await fetchList({ fetch: net({ github: listWith(), jsdelivr: listWith() }, [], seen), timeoutMs: 700, hedgeMs: 250, totalMs: 1400 }, 'PH');
+      eq(seen.length, 1); eq(seen[0].credentials, 'omit'); eq(seen[0].referrerPolicy, 'no-referrer');
+    });
+    tc('TC-50', 'Share text', function () {
+      eq(shareText('December 2026', collect(PH, getter(DATA), d('2026-12-01'), d('2026-12-31'))), 'Holidays in December 2026:\n\u2022 Fri, 25 Dec: Christmas Day (non-working day: Philippines \u00b7 Regular holiday)\n\u2022 Wed, 30 Dec: Rizal Day (non-working day: Philippines \u00b7 Regular holiday)');
+    });
+    tc('TC-51', 'Both languages have the same messages and the same blanks', function () {
+      eq(Object.keys(TEXT.fil).sort().join(), Object.keys(TEXT.en).sort().join());
+      Object.keys(TEXT.en).forEach(function (k) { var b = function (s) { return (s.match(/\{\w+\}/g) || []).sort().join(); }; eq(b(TEXT.fil[k]), b(TEXT.en[k]), k); });
+    });
+
+    tc('TC-60', 'Text from outside stays text', function () { var n = el('p', '', '<b>bold</b>'); eq(n.childElementCount, 0); eq(n.textContent, '<b>bold</b>'); });
+    tc('TC-61', 'A failed download keeps the last good list', function () {
+      var x = { days: DATA.PH, raw: {}, at: 5, busy: true, failed: false }; settle(x, 'PH', null, 10); yes(x.days === DATA.PH, 'the list stays'); eq([x.at, x.busy, x.failed].join(), '5,false,true');
+      settle(x, 'PH', { list: listWith() }, 10); eq([x.at, x.failed].join(), '10,false'); yes(x.days !== DATA.PH && !!x.days[d('2026-12-25')], 'the new list is used');
+    });
+    tc('TC-62', 'A damaged saved list is deleted, not used', function () {
+      apart(function (box) { box[KEY_DATA + 'PH'] = JSON.stringify({ at: 1, list: { '2026-01-01': 'One' } }); eq(listFor('PH').days, null); eq(own(box, KEY_DATA + 'PH'), false); });
+    });
+    tc('TC-63', 'The main country, and its mark in the year', function () {
+      apart(function () {
+        var ph = readEntry('PH', d('2026-12-25'), 'Christmas Day'), jp = readEntry('JP', d('2026-12-25'), 'Other'), work = readEntry('PH', d('2026-11-07'), 'Sheikh Karim\'ul Makhdum Day');
+        state.countries = ['JP', 'PH']; eq(mainCountry(), 'PH'); eq([markOf(ph), markOf(jp), markOf(work)].join(), 'main,other,working');
+        state.countries = ['JP', 'TH']; eq(mainCountry(), 'JP'); eq(markOf(jp), 'main');
+      });
+    });
+    tc('TC-64', 'A missing list is never "No holidays"', function () {
+      apart(function () {
+        eq(missing(), t('pickCountry')); state.countries = ['PH']; lists.PH = { days: null, busy: false, failed: true }; eq(missing(), t('loadFail', { names: 'Philippines' }));
+        lists.PH.busy = true; eq(missing(), t('loading')); lists.PH = { days: DATA.PH }; eq(missing(), '');
+      });
+    });
+    tc('TC-65', 'Undo puts the countries back, and Start over the day and view too', function () {
+      apart(function () {
+        var before = { view: 'week', day: d('2027-05-03'), countries: ['JP'] };
+        bringBack(before, false); eq([state.countries.join(), state.view].join(), 'JP,month'); bringBack(before, true); eq([state.view, isoOf(state.day)].join(), 'week,2027-05-03');
+      });
+    });
+    tc('TC-66', 'A new day moves today, and the chosen day only if it was today', function () {
+      apart(function () {
+        today = d('2026-12-23'); state.day = today; eq(newDay(today), false); eq(newDay(today + 1), true); eq(isoOf(state.day), '2026-12-24');
+        state.day = d('2026-12-10'); newDay(today + 1); eq([isoOf(state.day), isoOf(today)].join(), '2026-12-10,2026-12-25');
+      });
+    });
+    tc('TC-67', 'A day is read out with its status', function () {
+      yes(dayLabel(d('2026-12-25'), readEntry('PH', d('2026-12-25'), 'Christmas Day')).indexOf('Christmas Day, non-working day: Philippines') > 0);
+    });
+    tc('TC-68', 'Check again and Try again do not ask twice in a row', function () {
+      var all = { PH: { tried: 100000, failed: false }, JP: { tried: 100000, failed: false } }, get = getter(all), due = function (ms) { return toCheck(BOTH, get, 100000 + ms).join(); };
+      eq(due(59999), ''); eq(due(60000), 'PH,JP');
+      all.JP.failed = true; eq(due(9999), ''); eq(due(10000), 'JP', 'only the failed list');
+    });
+    tc('TC-69', 'A full storage drops saved lists before choices', function () {
+      var box = {}, s = makeStorage(function () { return memory(box, 40); });
+      yes(s.set('list', new Array(21).join('x'))); eq(s.set('big', new Array(41).join('x')), false); eq(s.ok(), true, 'a list that does not fit is no problem');
+      eq(s.keep('choices', new Array(21).join('y'), ['list']), true); eq(s.get('list'), null); eq(s.ok(), true);
+      eq(s.keep('choices', new Array(41).join('y'), ['list']), false); eq(s.ok(), false);
+    });
+
+    return (async function () {
+      var out = [];
+      for (var i = 0; i < tests.length; i++) {
+        var x = { id: tests[i].id, name: tests[i].name, pass: true };
+        lang = 'en';   // English while a check runs; put back before anything can be drawn
+        try { var p = tests[i].fn(); lang = keepLang; await p; } catch (e) { x.pass = false; x.detail = String(e && e.message ? e.message : e); } finally { lang = keepLang; }
+        out.push(x);
+      }
+      return out;
+    }());
+  }
+  var selfTestRan = false;
+  function showSelfTest() {
+    var wanted = window.location.hash === '#selftest';
+    $('selftest').hidden = !wanted;
+    if (!wanted || selfTestRan) { return; }
+    selfTestRan = true;
+    runSelfTest().then(function (results) {
+      var pass = results.filter(function (r) { return r.pass; }).length;
+      $('st-summary').textContent = pass + ' of ' + results.length + ' pass' + (pass === results.length ? '.' : '. Some failed.');
+      results.forEach(function (r) {
+        var li = el('li', 'tm-st-item');
+        li.setAttribute('data-pass', r.pass ? 'true' : 'false');
+        li.appendChild(el('span', '', r.id)); li.appendChild(el('span', '', r.pass ? 'pass' : 'FAIL')); li.appendChild(el('span', '', r.name));
+        if (!r.pass) { li.appendChild(el('span', 'tm-st-detail', r.detail)); }
+        $('st-list').appendChild(li);
+      });
+    });
+  }
+
+  /* ==========================================================================================
+     10. START
+     ========================================================================================== */
+  lang = pickLang([storage.get(KEY_LANG)].concat(navigator.languages || [navigator.language]));
+  $('lang').value = lang;
+  var saved = readSaved(storage.get(KEY_FORM));
+  if (saved) { state.view = saved.view; state.monday = saved.monday; state.countries = saved.countries; }
+  applyStaticText(); loadAll(false); renderAll();
+  window.addEventListener('hashchange', showSelfTest);
+  showSelfTest();
+  window.setInterval(tick, 30000);
+  $('head-tools').hidden = false; $('layout').hidden = false;
+  BROKEN.hidden = true;
+}());
+</script>
+<!-- END TiempoMano script -->
+</body>
+</html>

@@ -48,30 +48,29 @@
     /* The globe and the map */
     --jl-sky-top: #0a1528; --jl-sky-low: #14304f; --jl-star: #dfeaff; --jl-air: rgba(128, 206, 240, .6);
     --jl-ocean: #3f97b4; --jl-ocean-deep: #1f6485; --jl-land: #e3e3c2; --jl-coast: rgba(33, 84, 84, .55); --jl-border: rgba(84, 98, 70, .5); --jl-grid: rgba(255, 255, 255, .13);
-    --jl-light: #ffe6ad; --jl-dot: rgba(24, 62, 72, .7); --jl-sun: #f5a623; --jl-path: #ffe9a8;
+    --jl-light: #ffe6ad; --jl-dot: rgba(24, 62, 72, .7); --jl-sun: #ffd23f; --jl-path: #ffe9a8;
     --jl-pin: #f08a24; --jl-pin-base: #14b8a6; --jl-tag: rgba(9, 22, 42, .82); --jl-tag-time: #ffdf9e;
     /* The day strip and the small clock faces */
     --jl-sleep: #33475f; --jl-edge-hours: #e3b566; --jl-work: #6fbfae;
 
     --jl-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-    --jl-fs-xs: .75rem; --jl-fs-sm: .8125rem; --jl-fs-md: .875rem; --jl-fs-lg: 1rem; --jl-fs-xl: 1.125rem;
-    --jl-fs-time: 1.125rem; --jl-fs-hero: 2.75rem;
+    --jl-fs-xs: .875rem; --jl-fs-sm: .9375rem; --jl-fs-md: 1rem; --jl-fs-lg: 1.125rem; --jl-fs-xl: 1.375rem;   /* the same scale as TiempoMano */
+    --jl-fs-time: 1.25rem; --jl-fs-hero: 2.75rem;
     --jl-lh: 1.4; --jl-lh-tight: 1.2;
     --jl-1: .25rem; --jl-2: .5rem; --jl-3: .75rem; --jl-4: 1rem;
     --jl-r-sm: .375rem; --jl-r-md: .5rem;
-    --jl-target: 2rem; --jl-target-sm: 1.75rem; --jl-control: 2.25rem; --jl-gutter: .5rem; --jl-dur: 150ms;
+    --jl-target: 2.375rem; --jl-target-sm: 2.125rem; --jl-control: 2.5rem; --jl-gutter: .5rem; --jl-dur: 150ms;
 
     box-sizing: border-box; container: jl-app / inline-size;
-    width: 100%; max-width: 64rem; margin: 0 auto;
+    width: 100%; max-width: 80rem; margin: 0 auto;
     padding: var(--jl-2) max(var(--jl-gutter), env(safe-area-inset-right)) var(--jl-4) max(var(--jl-gutter), env(safe-area-inset-left));
     background: var(--jl-bg); color: var(--jl-text); color-scheme: light; text-align: left;
     font: 400 var(--jl-fs-md) / var(--jl-lh) var(--jl-font);
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  /* Touch screens: nothing below 13 px, body text 16 px, every button at least 44 px tall */
+  /* Touch screens: every button at least 44 px tall */
   @media (pointer: coarse) {
-    .jl-app { --jl-fs-xs: .8125rem; --jl-fs-sm: .875rem; --jl-fs-md: 1rem; --jl-fs-time: 1.25rem;
-              --jl-target: 2.75rem; --jl-target-sm: 2.75rem; --jl-control: 2.75rem; }
+    .jl-app { --jl-target: 2.75rem; --jl-target-sm: 2.75rem; --jl-control: 2.75rem; }
   }
   @media (prefers-reduced-motion: reduce) { .jl-app { --jl-dur: 0s; } }
 
@@ -95,10 +94,16 @@
      ============================================================================================ */
   /* Header */
   .jl-app .jl-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jl-1) var(--jl-3); margin: 0 0 var(--jl-2); padding: var(--jl-2) var(--jl-3); border-radius: var(--jl-r-md); background: var(--jl-primary); color: var(--jl-on-primary); }
-  .jl-app .jl-header > .jl-ico { width: 1.5rem; height: 1.5rem; }
-  .jl-app .jl-brand { flex: 1 1 9rem; min-width: 0; }
+  .jl-app .jl-header > .jl-ico { width: 1.875rem; height: 1.875rem; }
+  .jl-app .jl-brand { display: grid; flex: 1 1 10rem; min-width: 0; }
   .jl-app .jl-title { font-size: var(--jl-fs-xl); line-height: var(--jl-lh-tight); font-weight: 700; }
   .jl-app .jl-subtitle { font-size: var(--jl-fs-xs); line-height: 1.25; }
+  .jl-app .jl-tagline { font-size: var(--jl-fs-xs); line-height: 1.25; font-style: italic; }
+  /* Wide enough for the description and tagline to sit beside the name. The buttons drop a row before they are squeezed. */
+  @container jl-app (min-width: 36rem) {
+    .jl-app .jl-brand { flex-basis: auto; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--jl-3); }
+    .jl-app .jl-title { grid-row: span 2; }
+  }
   .jl-app .jl-head-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jl-2); margin-left: auto; }
   .jl-app .jl-header .jl-button { min-height: var(--jl-target-sm); padding: 2px var(--jl-2); border-color: var(--jl-on-primary); background: transparent; color: var(--jl-on-primary); }
   .jl-app .jl-header .jl-button:hover { background: var(--jl-primary-strong); }
@@ -106,7 +111,7 @@
   .jl-app .jl-lang-select { min-height: var(--jl-target-sm); margin: 0; padding: 2px var(--jl-1); border: 1px solid var(--jl-on-primary); border-radius: var(--jl-r-sm); background: var(--jl-primary); color: var(--jl-on-primary); font: 600 var(--jl-fs-sm) / var(--jl-lh-tight) var(--jl-font); cursor: pointer; }
   .jl-app .jl-header :focus-visible { outline-color: var(--jl-on-primary); }
 
-  @container jl-app (max-width: 21rem) { .jl-app .jl-lang > .jl-ico { display: none; } .jl-app .jl-head-tools { gap: var(--jl-1); } }
+  @container jl-app (max-width: 27rem) { .jl-app .jl-lang > .jl-ico { display: none; } .jl-app .jl-head-tools { gap: var(--jl-1); } }
 
   /* Toast */
   .jl-app .jl-toast { position: fixed; z-index: 10; left: 50%; bottom: max(var(--jl-4), env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: var(--jl-1) var(--jl-3); width: max-content; max-width: min(34rem, calc(100% - 2rem)); padding: var(--jl-2) var(--jl-3); border: 1px solid var(--jl-line); border-left: 5px solid var(--jl-info); border-radius: var(--jl-r-sm); background: var(--jl-field); box-shadow: 0 4px 16px rgba(31, 41, 51, .2); font-size: var(--jl-fs-sm); }
@@ -114,8 +119,9 @@
   .jl-app .jl-toast .jl-ico { color: var(--jl-info); }
 
   /* Layout: one column on phones; from 46rem the clock and the time controls sit beside the globe */
-  .jl-app .jl-layout { display: grid; gap: var(--jl-2); grid-template-columns: minmax(0, 1fr); }
-  .jl-app .jl-card { min-width: 0; padding: .75rem; border: 1px solid var(--jl-line); border-radius: var(--jl-r-md); background: var(--jl-surface); }
+  .jl-app .jl-layout { display: grid; gap: var(--jl-3); grid-template-columns: minmax(0, 1fr); }
+  .jl-app .jl-card { min-width: 0; padding: var(--jl-3); border: 1px solid var(--jl-line); border-radius: var(--jl-r-md); background: var(--jl-surface); }
+  @container jl-app (min-width: 46rem) { .jl-app .jl-card { padding: var(--jl-4); } }
   @container jl-app (min-width: 46rem) {
     .jl-app .jl-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
     .jl-app .jl-cities, .jl-app .jl-foot { grid-column: 1 / -1; }
@@ -123,7 +129,7 @@
     .jl-app .jl-layout .jl-now { justify-content: space-between; }
     /* The flat map takes the full width, first; the clock and its controls sit side by side under it */
     .jl-app .jl-layout[data-view="map"] .jl-world { grid-column: 1 / -1; order: -1; }
-    .jl-app .jl-layout[data-view="map"] .jl-now { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--jl-2) var(--jl-4); align-items: start; }
+    .jl-app .jl-layout[data-view="map"] .jl-now { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--jl-3) var(--jl-4); align-items: start; }
     .jl-app .jl-layout[data-view="map"] .jl-when { grid-column: 2; grid-row: 1 / span 4; padding-top: 0; border-top: 0; }
   }
 
@@ -137,11 +143,11 @@
   .jl-app .jl-button:hover { background: var(--jl-primary-soft); }
   .jl-app .jl-button[aria-pressed="true"] { background: var(--jl-primary); color: var(--jl-on-primary); }
   .jl-app .jl-button[aria-disabled="true"] { cursor: not-allowed; border-color: var(--jl-line); background: var(--jl-surface); color: var(--jl-muted); }
-  .jl-app .jl-link { display: inline; margin: 0; padding: 0; border: 0; background: none; color: var(--jl-primary-strong); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
-  @media (pointer: coarse) { .jl-app .jl-link { padding: .5rem .25rem; } }
+  .jl-app .jl-link { display: inline-block; min-height: 1.5rem; margin: 0; padding: 0; border: 0; background: none; color: var(--jl-primary-strong); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  @media (pointer: coarse) { .jl-app .jl-link { display: inline-flex; align-items: center; min-height: var(--jl-target); padding: 0 .25rem; } }
 
   /* The main clock */
-  .jl-app .jl-now { display: flex; flex-direction: column; gap: var(--jl-2); }
+  .jl-app .jl-now { display: flex; flex-direction: column; gap: var(--jl-3); }
   .jl-app .jl-base { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--jl-2); }
   .jl-app .jl-hero-time { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--jl-2); font-size: var(--jl-fs-hero); line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
   .jl-app .jl-hero-time small { font-size: .45em; font-weight: 700; letter-spacing: 0; }
@@ -161,7 +167,7 @@
   .jl-app .jl-best p { flex: 1 1 12rem; min-width: 0; }
 
   /* The globe. "pan-y" keeps the page scrolling when a finger moves up or down over it; sideways turns the globe. */
-  .jl-app .jl-world { display: flex; flex-direction: column; gap: var(--jl-2); }
+  .jl-app .jl-world { display: flex; flex-direction: column; gap: var(--jl-3); }
   .jl-app .jl-world-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jl-2); }
   .jl-app .jl-world-tools p { flex: 1 1 10rem; min-width: 0; }
   .jl-app .jl-views { display: flex; gap: var(--jl-2); }
@@ -181,7 +187,7 @@
   @container jl-app (max-width: 26rem) { .jl-app .jl-status .jl-button { grid-column: 2; justify-self: start; } }
 
   /* The city list */
-  .jl-app .jl-cities { display: flex; flex-direction: column; gap: var(--jl-2); }
+  .jl-app .jl-cities { display: flex; flex-direction: column; gap: var(--jl-3); }
   .jl-app .jl-cities-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jl-2); }
   .jl-app .jl-h2 { flex: 1 1 8rem; font-size: var(--jl-fs-lg); font-weight: 700; }
   .jl-app .jl-add { display: grid; gap: var(--jl-1); }
@@ -198,6 +204,8 @@
   .jl-app .jl-legend i:not(.jl-key) { width: .8rem; height: .8rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(31, 41, 51, .3); }
 
   .jl-app .jl-row { position: relative; display: grid; grid-template-columns: 1.75rem 2.25rem minmax(5.5rem, 1fr) fit-content(11rem); grid-template-areas: "grip face place time" "grip info info info" "grip strip strip strip" "menu menu menu menu"; gap: var(--jl-1) var(--jl-2); align-items: center; padding: var(--jl-2) 0; border-top: 1px solid var(--jl-line); }
+  /* From this width the name can be given more room, so it does not break before its comma */
+  @container jl-app (min-width: 22rem) { .jl-app .jl-row { grid-template-columns: 1.75rem 2.25rem minmax(8rem, 1fr) fit-content(11rem); } }
   .jl-app .jl-row[data-selected="true"] { background: var(--jl-primary-soft); }
   .jl-app .jl-row[data-dragging="true"] { opacity: .45; }
   .jl-app .jl-row[data-drop="before"] { box-shadow: inset 0 3px 0 var(--jl-primary); }
@@ -214,6 +222,7 @@
   .jl-app .jl-group h3 { margin: 0; padding: var(--jl-3) 0 var(--jl-1); border-bottom: 2px solid var(--jl-primary); color: var(--jl-primary-strong); font-size: var(--jl-fs-sm); line-height: var(--jl-lh-tight); font-weight: 700; }
   .jl-app .jl-group + .jl-row { border-top: 0; }
   .jl-app .jl-key { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
+  .jl-app .jl-sun-key { width: 1.5em; height: 1.5em; vertical-align: middle; color: var(--jl-amber-700); }
   .jl-app .jl-key[data-key="path"] { width: 1.2rem; height: 0; border-top: 3px dotted var(--jl-ocean-deep); border-radius: 0; }
   .jl-app .jl-place button { padding: 0; font-size: var(--jl-fs-lg); font-weight: 700; color: var(--jl-text); text-align: left; text-decoration: none; }
   .jl-app .jl-place button:hover { text-decoration: underline; }
@@ -227,24 +236,34 @@
   .jl-app .jl-menu { grid-area: menu; display: flex; flex-wrap: wrap; gap: var(--jl-1) var(--jl-2); padding: var(--jl-2); background: var(--jl-primary-soft); }
   .jl-app .jl-menu .jl-button { min-height: var(--jl-target-sm); padding: 2px var(--jl-2); }
   @container jl-app (min-width: 46rem) {
-    .jl-app .jl-row { grid-template-columns: 1.75rem 2.25rem minmax(0, 1fr) 13rem minmax(0, 20rem); grid-template-areas: "grip face place time strip" "grip face info time strip" "menu menu menu menu menu"; row-gap: 0; }
+    .jl-app .jl-row { grid-template-columns: 1.75rem 2.25rem minmax(14rem, 1fr) 13rem minmax(0, 20rem); grid-template-areas: "grip face place time strip" "grip face info time strip" "menu menu menu menu menu"; row-gap: 0; }
     .jl-app .jl-place { align-self: end; } .jl-app .jl-info { align-self: start; }
     .jl-app .jl-strip { height: 1.25rem; margin-left: var(--jl-2); }
+  }
+  @media (pointer: coarse) { .jl-app .jl-strip { height: 1.5rem; } .jl-app .jl-place button { min-height: 1.5rem; } }
+
+  /* City rows stack sooner than the rest: beside the time, a long name would break inside the word */
+  @container jl-app (max-width: 22rem) {
+    .jl-app .jl-row { grid-template-columns: 1.5rem 2.25rem minmax(0, 1fr); grid-template-areas: "grip face place" "grip time time" "grip info info" "grip strip strip" "menu menu menu"; }
+    .jl-app .jl-time { text-align: left; }
+  }
+
+  /* Very large text on a phone: the name gets its own line under the clock face */
+  @container jl-app (max-width: 12rem) {
+    .jl-app .jl-row { grid-template-columns: 1.5rem minmax(0, 1fr); grid-template-areas: "grip face" "grip place" "grip time" "grip info" "grip strip" "menu menu"; }
   }
 
   /* Very narrow, or a phone with large text: everything stacks instead of running off the side */
   @container jl-app (max-width: 19rem) {
-    .jl-app .jl-hero-time { --jl-fs-hero: 2rem; }
+    .jl-app .jl-hero-time { --jl-fs-hero: min(2rem, 17cqw); }   /* the seconds must fit, even with large text */
     .jl-app .jl-base, .jl-app .jl-when-fields, .jl-app .jl-add-row { grid-template-columns: minmax(0, 1fr); }
-    .jl-app .jl-hero-date, .jl-app .jl-title, .jl-app .jl-subtitle, .jl-app .jl-label, .jl-app .jl-small { overflow-wrap: anywhere; }
+    .jl-app .jl-hero-date, .jl-app .jl-title, .jl-app .jl-subtitle, .jl-app .jl-tagline, .jl-app .jl-label, .jl-app .jl-small { overflow-wrap: anywhere; }
     .jl-app .jl-card { padding: .5rem; }
     .jl-app .jl-button { max-width: 100%; }
     .jl-app .jl-views, .jl-app .jl-head-tools { flex-wrap: wrap; margin-left: 0; }
     .jl-app .jl-ticks { flex-wrap: wrap; gap: 0 var(--jl-1); }
     .jl-app .jl-status { grid-template-columns: auto minmax(0, 1fr); }
     .jl-app .jl-found button { grid-template-columns: minmax(0, 1fr); }
-    .jl-app .jl-row { grid-template-columns: 1.5rem 2.25rem minmax(0, 1fr); grid-template-areas: "grip face place" "grip time time" "grip info info" "grip strip strip" "menu menu menu"; }
-    .jl-app .jl-time { text-align: left; }
   }
 
   .jl-app .jl-foot { display: grid; gap: 2px; text-align: center; }
@@ -262,9 +281,9 @@
       .jl-app .jl-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
       .jl-app .jl-cities, .jl-app .jl-foot { grid-column: 1 / -1; }
       .jl-app .jl-layout[data-view="map"] .jl-world { grid-column: 1 / -1; order: -1; }
-      .jl-app .jl-layout[data-view="map"] .jl-now { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--jl-2) var(--jl-4); align-items: start; }
+      .jl-app .jl-layout[data-view="map"] .jl-now { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--jl-3) var(--jl-4); align-items: start; }
       .jl-app .jl-layout[data-view="map"] .jl-when { grid-column: 2; grid-row: 1 / span 4; padding-top: 0; border-top: 0; }
-      .jl-app .jl-row { grid-template-columns: 1.75rem 2.25rem minmax(0, 1fr) 13rem minmax(0, 20rem); grid-template-areas: "grip face place time strip" "grip face info time strip" "menu menu menu menu menu"; row-gap: 0; }
+      .jl-app .jl-row { grid-template-columns: 1.75rem 2.25rem minmax(14rem, 1fr) 13rem minmax(0, 20rem); grid-template-areas: "grip face place time strip" "grip face info time strip" "menu menu menu menu menu"; row-gap: 0; }
     .jl-app .jl-place { align-self: end; } .jl-app .jl-info { align-self: start; }
     }
   }
@@ -278,6 +297,7 @@
 
   <!-- Tabler Icons (MIT), outline set, inlined as a sprite so the page works offline. Each icon is decorative and sits next to text. -->
   <svg class="jl-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="jl-i-sun" viewBox="0 0 24 24"><g style="fill:var(--jl-sun);stroke-width:.7"><path d="M16.91 11.06L23.8 12L16.91 12.94ZM16.9 13.01C19.17 12.67 18.8 16.58 21.79 16.06C18.39 17.75 18.76 14.49 16.17 14.75ZM16.14 14.8L20.34 20.34L14.8 16.14ZM14.75 16.17C16.6 17.54 13.57 20.05 16.06 21.79C12.45 20.59 15.02 18.54 13.01 16.9ZM12.94 16.91L12 23.8L11.06 16.91ZM10.99 16.9C11.33 19.17 7.42 18.8 7.94 21.79C6.25 18.39 9.51 18.76 9.25 16.17ZM9.2 16.14L3.66 20.34L7.86 14.8ZM7.83 14.75C6.46 16.6 3.95 13.57 2.21 16.06C3.41 12.45 5.46 15.02 7.1 13.01ZM7.09 12.94L0.2 12L7.09 11.06ZM7.1 10.99C4.83 11.33 5.2 7.42 2.21 7.94C5.61 6.25 5.24 9.51 7.83 9.25ZM7.86 9.2L3.66 3.66L9.2 7.86ZM9.25 7.83C7.4 6.46 10.43 3.95 7.94 2.21C11.55 3.41 8.98 5.46 10.99 7.1ZM11.06 7.09L12 0.2L12.94 7.09ZM13.01 7.1C12.67 4.83 16.58 5.2 16.06 2.21C17.75 5.61 14.49 5.24 14.75 7.83ZM14.8 7.86L20.34 3.66L16.14 9.2ZM16.17 9.25C17.54 7.4 20.05 10.43 21.79 7.94C20.59 11.55 18.54 8.98 16.9 10.99Z"/><circle cx="12" cy="12" r="5.6"/></g><path style="stroke-width:1.1" d="M10 10.8h.01M14 10.8h.01M9.9 13.7q2.1 1.7 4.2 0"/></symbol>
     <symbol id="jl-i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
     <symbol id="jl-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
     <symbol id="jl-i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol>
@@ -304,10 +324,11 @@
     <div class="jl-brand">
       <h1 class="jl-title">JettoLaggo</h1>
       <p class="jl-subtitle" data-i18n="subtitle">World clock · Manila time first</p>
+      <p class="jl-tagline" data-i18n="tagline">You say good morning, when it’s midnight.</p>
     </div>
-    <div class="jl-head-tools">
+    <div class="jl-head-tools" id="jl-head-tools" hidden>
       <label class="jl-lang"><svg class="jl-ico" aria-hidden="true"><use href="#jl-i-world"/></svg><span class="jl-sr" data-i18n="language">Language</span><select class="jl-lang-select" id="jl-lang"><option value="en" lang="en">English</option><option value="fil" lang="fil">Filipino</option></select></label>
-      <button class="jl-button" type="button" id="jl-hour24" aria-pressed="false" data-i18n="hour24">24-hour</button>
+      <button class="jl-button" type="button" id="jl-hour24">12-hour</button>
       <button class="jl-button" type="button" id="jl-reset"><svg class="jl-ico" aria-hidden="true"><use href="#jl-i-rotate"/></svg><span data-i18n="startOver">Start over</span></button>
     </div>
   </header>
@@ -320,7 +341,7 @@
     <button class="jl-link" type="button" id="jl-toast-close" data-i18n="dismiss">Dismiss</button>
   </div>
 
-  <div class="jl-layout" id="jl-layout" data-view="globe">
+  <div class="jl-layout" id="jl-layout" data-view="globe" hidden>
 
     <!-- The main clock and the time controls -->
     <section class="jl-card jl-now" id="jl-now" data-live="true" aria-labelledby="jl-h-now">
@@ -372,7 +393,7 @@
       </div>
       <canvas class="jl-canvas" id="jl-canvas" tabindex="0" role="img" aria-describedby="jl-world-help"></canvas>
       <p class="jl-legend jl-small">
-        <span><i class="jl-key" style="background:var(--jl-sun)"></i><span data-i18n="legSun"></span></span>
+        <span><svg class="jl-ico jl-sun-key" aria-hidden="true"><use href="#jl-i-sun"/></svg><span data-i18n="legSun"></span></span>
         <span><i class="jl-key" style="background:var(--jl-dot)"></i><span data-i18n="legDots"></span></span>
         <span><i class="jl-key" data-key="path"></i><span id="jl-leg-path"></span></span>
       </p>
@@ -505,7 +526,7 @@
      ========================================================================================== */
   var TEXT = {
     en: {
-      docTitle: 'JettoLaggo \u2013 World clock', subtitle: 'World clock \u00b7 Manila time first', language: 'Language', hour24: '24-hour', startOver: 'Start over',
+      docTitle: 'JettoLaggo \u2013 World clock', subtitle: 'World clock \u00b7 Manila time first', tagline: 'You say good morning, when it\u2019s midnight.', language: 'Language', hour24: '24-hour', hour12: '12-hour', to24: 'Switch to 24-hour times', to12: 'Switch to 12-hour times', startOver: 'Start over',
       undo: 'Undo', dismiss: 'Dismiss', close: 'Close', mainClock: 'Main clock', compareFrom: 'Compare from', whenLabel: 'Choose a time',
       slide: 'Slide to another time of day', date: 'Date', time: 'Time', minusHour: '\u22121 hour', plusHour: '+1 hour', backToNow: 'Back to now',
       live: 'Live', notNow: 'Chosen time', useTime: 'Show this time',
@@ -536,14 +557,14 @@
       checking: 'Checking the time online\u2026', clockOk: 'Your device\u2019s clock is right. Checked with {source}.',
       clockFast: 'Your device\u2019s clock is {d} fast. The times here are corrected using {source}.', clockSlow: 'Your device\u2019s clock is {d} slow. The times here are corrected using {source}.',
       clockFail: 'Couldn\u2019t check the time online. These times rely on your device\u2019s clock.', zoneOld: 'Your browser\u2019s time-zone data disagrees with {source} about Manila. Update your browser.',
-      justChecked: 'Checked less than a minute ago.', check: 'Check again', tryAgain: 'Try again', sec: '{n} sec', dy: '{n} days',
+      justChecked: 'Checked less than a minute ago.', checkMissed: 'Couldn’t check again just now.', check: 'Check again', tryAgain: 'Try again', sec: '{n} sec', dy: '{n} days',
       shareIntro: 'When it\u2019s {time} in {city}:', shareLine: '{city}: {time}', copied: 'Copied. Paste it in your chat.', copyFailed: 'Couldn\u2019t copy. Try again.',
       footSaved: 'Your cities are saved in this browser.', footNoSave: 'This browser is not saving anything. Your cities are erased when you reload.',
       footPrivacy: 'The page only asks for the current time. What you type is sent out only when you choose to search the whole world.',
       footSources: 'Time from {a}, or {b} or {c} if it does not answer. Place search by {d}, with data from {e}. Map from {f}.', footCredit: 'Made by {author}'
     },
     fil: {
-      docTitle: 'JettoLaggo \u2013 Orasan ng mundo', subtitle: 'Orasan ng mundo \u00b7 oras sa Manila ang una', language: 'Wika', hour24: '24 oras', startOver: 'Magsimula ulit',
+      docTitle: 'JettoLaggo \u2013 Orasan ng mundo', subtitle: 'Orasan ng mundo \u00b7 oras sa Manila ang una', tagline: 'Magandang umaga ang bati mo, kahit hatinggabi na.', language: 'Wika', hour24: '24 oras', hour12: '12 oras', to24: 'Lumipat sa 24 oras', to12: 'Lumipat sa 12 oras', startOver: 'Magsimula ulit',
       undo: 'Ibalik', dismiss: 'Isara', close: 'Isara', mainClock: 'Pangunahing orasan', compareFrom: 'Ikumpara mula sa', whenLabel: 'Pumili ng oras',
       slide: 'I-slide sa ibang oras ng araw', date: 'Petsa', time: 'Oras', minusHour: '\u22121 oras', plusHour: '+1 oras', backToNow: 'Bumalik sa ngayon',
       live: 'Ngayon', notNow: 'Piniling oras', useTime: 'Ipakita ang oras na ito',
@@ -574,7 +595,7 @@
       checking: 'Tinitingnan ang oras online\u2026', clockOk: 'Tama ang orasan ng device mo. Tiningnan sa {source}.',
       clockFast: 'Una nang {d} ang orasan ng device mo. Itinama ang mga oras dito gamit ang {source}.', clockSlow: 'Huli nang {d} ang orasan ng device mo. Itinama ang mga oras dito gamit ang {source}.',
       clockFail: 'Hindi matingnan ang oras online. Nakabatay ang mga oras na ito sa orasan ng device mo.', zoneOld: 'Magkaiba ang time zone ng Manila sa browser mo at sa {source}. I-update ang browser mo.',
-      justChecked: 'Wala pang isang minuto mula nang tingnan.', check: 'Tingnan ulit', tryAgain: 'Subukan ulit', sec: '{n} segundo', dy: '{n} araw',
+      justChecked: 'Wala pang isang minuto mula nang tingnan.', checkMissed: 'Hindi na muling nasuri ngayon lang.', check: 'Tingnan ulit', tryAgain: 'Subukan ulit', sec: '{n} segundo', dy: '{n} araw',
       shareIntro: 'Kapag {time} sa {city}:', shareLine: '{city}: {time}', copied: 'Nakopya. I-paste sa chat mo.', copyFailed: 'Hindi makopya. Subukan ulit.',
       footSaved: 'Naka-save sa browser na ito ang mga lungsod mo.', footNoSave: 'Hindi nagse-save ang browser na ito. Mabubura ang mga lungsod mo kapag ni-reload.',
       footPrivacy: 'Kasalukuyang oras lang ang hinihingi ng page. Ipinapadala lang ang tina-type mo kapag pinili mong maghanap sa buong mundo.',
@@ -615,12 +636,12 @@
   }
   function knownZone(tz) { try { zoneFormatter(tz); return true; } catch (e) { return false; } }
 
-  // How far a zone is from UTC at an instant, in ms. Remembered per quarter hour: no zone changes its clock inside one.
+  // How far a zone is from UTC at an instant, in ms. Remembered per minute: some zones have changed their clocks a minute past the hour.
   var offsetCache = new Map();
   function offsetAt(tz, ms) {
-    var slot = Math.floor(ms / (15 * MIN)), key = tz + ' ' + slot, hit = offsetCache.get(key);
+    var slot = Math.floor(ms / MIN), key = tz + ' ' + slot, hit = offsetCache.get(key);
     if (hit !== undefined) { return hit; }
-    var at = slot * 15 * MIN, p = {};
+    var at = slot * MIN, p = {};
     zoneFormatter(tz).formatToParts(new Date(at)).forEach(function (x) { p[x.type] = +x.value; });
     var off = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - at;
     if (offsetCache.size > 20000) { offsetCache.clear(); }
@@ -643,18 +664,20 @@
     if (!hits.length) { return { ms: wall - before, kind: 'gap' }; }
     return { ms: Math.min.apply(null, hits), kind: hits.length > 1 && hits[0] !== hits[1] ? 'twice' : 'ok' };
   }
-  // The clock change nearest to an instant, looking a week back and a month ahead. null when there is none.
+  // A clock change from a week back to a month ahead. A coming one wins over one just past. null when there is none.
   function clockChange(tz, ms) {
-    var a = ms - 7 * DAY;
+    var a = ms - 7 * DAY, past = null;
     for (; a < ms + 30 * DAY; a += DAY) {
       var from = offsetAt(tz, a), to = offsetAt(tz, a + DAY);
       if (from !== to) {
         var lo = a, hi = a + DAY;
         while (hi - lo > MIN) { var mid = Math.floor((lo + hi) / 2); if (offsetAt(tz, mid) === from) { lo = mid; } else { hi = mid; } }
-        return { at: Math.floor(hi / MIN) * MIN, by: to - from };
+        var change = { at: Math.floor(hi / MIN) * MIN, by: to - from };
+        if (change.at > ms) { return change; }
+        past = change;
       }
     }
-    return null;
+    return past;
   }
   // What people are probably doing: "sleep" 10 PM to 7 AM, "work" 9 AM to 6 PM, "edge" in between.
   function phaseOf(minutes) {
@@ -766,7 +789,7 @@
     if (!key) { return []; }
     return BUILT_IN.map(function (id) {
       var c = CITIES[id], name = findKey(c.name), country = findKey(countryName(c)), full = findKey(fullCountry(c)), english = findKey(fullCountry(c, 'en'));
-      var rank = name.indexOf(key) === 0 ? 0 : (' ' + name.replace(/[^\p{L}\p{N}]+/gu, ' ')).indexOf(' ' + key) >= 0 ? 1 : country.indexOf(key) === 0 || full.indexOf(key) === 0 || english.indexOf(key) === 0 ? 2 : c.cc.toLowerCase() === key ? 3 : name.indexOf(key) > 0 ? 4 : -1;   // the middle of a word comes last: "usa" is also in Jerusalem
+      var rank = name.indexOf(key) === 0 ? 0 : (' ' + name.replace(/[^\p{L}\p{N}]+/gu, ' ')).indexOf(' ' + key) >= 0 ? 1 : country === key || full === key || english === key ? 2 : country.indexOf(key) === 0 || full.indexOf(key) === 0 || english.indexOf(key) === 0 ? 2.5 : c.cc.toLowerCase() === key ? 3 : name.indexOf(key) > 0 ? 4 : -1;   // the middle of a word comes last: "usa" is also in Jerusalem
       return { id: id, rank: rank };
     }).filter(function (x) { return x.rank >= 0; }).sort(function (a, b) { return a.rank - b.rank; }).slice(0, 20).map(function (x) { return x.id; });
   }
@@ -844,6 +867,13 @@
       zoneOld: answer.offset !== null && answer.offset !== offsetAt('Asia/Manila', answer.at + (right ? 0 : answer.skew)) };
   }
 
+  // What to show after a check. A later check that fails keeps the last good answer, says so, and is retried sooner.
+  function settle(last, answer) {
+    if (answer || !last.known) { var next = judge(answer); next.known = answer ? next.status : ''; return next; }
+    last.status = last.known; last.missed = true;
+    return last;
+  }
+  function waitFor(c) { return c.status === 'failed' || c.missed ? RETRY_MS : RECHECK_MS; }
   async function searchWorld(fetchFn, q, code) {
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
     try {
@@ -1138,8 +1168,10 @@
     $('status').setAttribute('data-kind', kind);
     $('status-icon').setAttribute('href', '#jl-i-' + ic);
     fill($('status-text'), key, parts);
+    var missed = clock.missed && clock.status !== 'loading';
+    if (missed) { $('status-text').appendChild(document.createTextNode(' ' + t('checkMissed'))); }
     if (clock.note) { $('status-text').appendChild(document.createTextNode(' ' + t('justChecked'))); }
-    put($('check-text'), t(clock.status === 'failed' ? 'tryAgain' : 'check'));
+    put($('check-text'), t(clock.status === 'failed' || missed ? 'tryAgain' : 'check'));
     $('check').setAttribute('aria-disabled', clock.status === 'loading' ? 'true' : 'false');
   }
 
@@ -1160,7 +1192,8 @@
     put($('leg-sleep'), t('legSleep', { a: hour(22), b: hour(7) })); put($('leg-work'), t('legWork', { a: hour(9), b: hour(18) }));
     put($('leg-path'), t('legPath', { city: CITIES[state.base].name }));
     put($('strip-help'), t('stripHelp', { city: CITIES[state.base].name }));
-    $('hour24').setAttribute('aria-pressed', state.hour24 ? 'true' : 'false');
+    put($('hour24'), t(state.hour24 ? 'hour24' : 'hour12'));   // the format on screen now
+    $('hour24').title = t(state.hour24 ? 'to12' : 'to24');
   }
   function renderTime() { renderHero(); renderBest(); if (built !== shape() && !drag) { buildRows(); } updateRows(); renderPick(); drawSoon(); }           // the time moved
   function renderAll() { fillBaseList(); renderTicks(); buildRows(); renderTime(); renderFootSaved(); }    // the list, the base or the words changed
@@ -1311,6 +1344,27 @@
     stops.forEach(function (x) { g.addColorStop(x[0], x[1]); });
     return g;
   }
+  // A sun in the manner of the Sun of May: a face, and straight and wavy rays in turn. Nothing else on the picture looks like it.
+  function drawSun(x, y, colour) {
+    var edge = 'rgba(120, 70, 0, .8)', a = 0;
+    function at(far, turn) { return [x + far * Math.cos(a + turn), y + far * Math.sin(a + turn)]; }
+    function to(how, points) { pen[how].apply(pen, [].concat.apply([], points)); }
+    pen.fillStyle = blend('round', [x, y, 0, x, y, 32], [[0, 'rgba(255, 240, 170, .9)'], [0.45, 'rgba(255, 214, 90, .3)'], [1, 'rgba(255, 200, 60, 0)']]); round(x, y, 32); pen.fill();
+    pen.lineJoin = 'round'; pen.strokeStyle = edge; pen.fillStyle = colour; pen.lineWidth = 1.6;
+    pen.beginPath();
+    for (var i = 0; i < 16; i++) {
+      a = i * Math.PI / 8;
+      to('moveTo', [at(7, -0.19)]);
+      if (i % 2 === 0) { to('lineTo', [at(19, 0)]); to('lineTo', [at(7, 0.19)]); }
+      else { to('bezierCurveTo', [at(11, -0.3), at(12.5, 0.2), at(17, 0)]); to('bezierCurveTo', [at(13, 0.34), at(11, -0.04), at(7, 0.19)]); }
+      pen.closePath();
+    }
+    pen.stroke(); pen.fill();
+    round(x, y, 8.5); pen.stroke(); pen.fill();
+    pen.fillStyle = edge; round(x - 2.9, y - 1.8, 1.2); pen.fill(); round(x + 2.9, y - 1.8, 1.2); pen.fill();
+    pen.lineWidth = 1.1; pen.lineCap = 'round';
+    pen.beginPath(); pen.arc(x, y + 0.6, 4, 0.2 * Math.PI, 0.8 * Math.PI); pen.stroke();
+  }
   function draw() {
     if (!sizeCanvas()) { return; }
     var css = getComputedStyle(APP), role = function (n) { return css.getPropertyValue('--jl-' + n).trim(); };
@@ -1362,13 +1416,6 @@
       } else { pen.fillStyle = role('dot'); round(p.x, p.y, 1.7); pen.fill(); }
     });
 
-    // Where the sun is straight overhead
-    var s = project(view, state.view, sun.lat, sun.lon);
-    if (s.z > 0) {
-      pen.fillStyle = blend('round', [s.x, s.y, 0, s.x, s.y, 26], [[0, 'rgba(255, 246, 200, .95)'], [0.3, 'rgba(255, 226, 130, .5)'], [1, 'rgba(255, 210, 90, 0)']]); round(s.x, s.y, 26); pen.fill();
-      pen.fillStyle = role('sun'); pen.strokeStyle = '#ffffff'; pen.lineWidth = 1.5; round(s.x, s.y, 5); pen.fill(); pen.stroke();
-    }
-
     // The path from the main city to the chosen one
     if (state.selected !== state.base && CITIES[state.selected]) {
       pen.beginPath(); trace(greatCircle(CITIES[state.base], CITIES[state.selected]));
@@ -1377,12 +1424,17 @@
     }
     pen.restore();
 
+    // Where the sun is straight overhead: a disc with rays, not a dot, so it is not taken for a city. Drawn unclipped, so the rays stay whole at the edge.
+    var s = project(view, state.view, sun.lat, sun.lon);
+    if (s.z > 0) { drawSun(s.x, s.y, role('sun')); }
+
     // Pins and labels. A label that would cover another one is left out; the main city, the one under the mouse and the chosen one go first.
     var taken = [];
     order.forEach(function (id) {
       var c = CITIES[id], p = project(view, state.view, c.lat, c.lon);
       if (p.z > 0.05) { spots.push({ id: id, x: p.x, y: p.y }); taken.push([p.x - 5, p.y - 5, p.x + 5, p.y + 5]); }
     });
+    if (s.z > 0) { taken.push([s.x - 19, s.y - 19, s.x + 19, s.y + 19]); }   // labels keep clear of the sun; added after the pins, so their numbers still match
     var size = Math.max(11, rem * 0.85), family = role('font');
     pen.textBaseline = 'middle';
     spots.forEach(function (q, i) {
@@ -1663,6 +1715,16 @@
   $('rows').addEventListener('pointerup', function (e) { if (drag && e.pointerId === drag.pointer) { dragEnd(true); } });
   $('rows').addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.pointer) { dragEnd(false); } });
 
+  // Another tab of this page saved: take its list and settings, so the next save here does not overwrite them.
+  window.addEventListener('storage', function (e) {
+    var s = e.key === KEY_FORM && e.newValue ? readSaved(e.newValue) : null;
+    if (!s) { return; }
+    dragEnd(false); hideToast(); menuFor = null; nearOnly = null;
+    state.base = s.base; state.cities = s.cities; state.sorted = s.sorted; state.hour24 = s.hour24;
+    if (state.cities.indexOf(state.selected) < 0) { state.selected = s.base; }
+    setView(s.view); renderAll();
+  });
+
   // --- finding a city
   var findRun = 0, findSay = null;
   function placeButton(c) {
@@ -1716,17 +1778,22 @@
   $('add').addEventListener('keydown', function (e) {
     var all = Array.prototype.slice.call($('found').querySelectorAll('button')), i = all.indexOf(document.activeElement);
     if (e.key === 'Escape') { clearFind(); $('find').focus(); }
-    if (e.key === 'Enter' && i < 0 && all.length && !e.isComposing) { e.preventDefault(); all[0].click(); }
+    if (e.key === 'Enter' && e.repeat && i >= 0) { e.preventDefault(); return; }   // a held key must not press the button it just reached
+    if (e.key === 'Enter' && i < 0 && all.length && !e.isComposing) {
+      e.preventDefault();   // adds the first city found; words leave the page only when the reader presses that button
+      if (all[0].classList.contains('jl-worldwide')) { all[0].focus(); } else { all[0].click(); }
+    }
     if (e.key === 'ArrowDown' && all.length) { e.preventDefault(); all[Math.min(all.length - 1, i + 1)].focus(); }
     if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (i ? all[i - 1] : $('find')).focus(); }
   });
 
   // --- the toast: one message at a time, with Undo when there is something to undo. It stays while the keyboard is on it.
-  var toastTimer = null, undoFn = null;
+  var toastTimer = null, undoFn = null, undoText = '';
   function hideToast() { window.clearTimeout(toastTimer); $('toast').hidden = true; undoFn = null; }
   function hideToastSoon() { if ($('toast').contains(document.activeElement)) { toastTimer = window.setTimeout(hideToastSoon, 2000); } else { hideToast(); } }
   function showToast(msg, undo) {
-    $('toast-text').textContent = msg; undoFn = undo || null; $('toast-undo').hidden = !undo; $('toast').hidden = false;
+    if (undo) { undoFn = undo; undoText = msg; } else if (undoFn) { msg += ' ' + undoText; }   // "Copied" must not take Undo away
+    $('toast-text').textContent = msg; $('toast-undo').hidden = !undoFn; $('toast').hidden = false;
     window.clearTimeout(toastTimer); toastTimer = window.setTimeout(hideToastSoon, 10000);
   }
   $('toast-undo').addEventListener('click', function () { var f = undoFn; hideToast(); if (f) { f(); announce(t('undone')); } $('base').focus(); });
@@ -1754,7 +1821,7 @@
     hideToast(); state.sorted = true; menuFor = null; persist(); buildRows(); updateRows(); fillBaseList();
     announce(t('sortedNow')); if (state.cities.length) { focusRow(listed()[0], 'grip'); }
   });
-  $('hour24').addEventListener('click', function () { state.hour24 = !state.hour24; persist(); renderTicks(); renderTime(); });
+  $('hour24').addEventListener('click', function () { state.hour24 = !state.hour24; persist(); renderTicks(); renderTime(); announce($('hour24').textContent); });
   $('lang').addEventListener('change', function () {
     lang = $('lang').value === 'fil' ? 'fil' : 'en'; storage.set(KEY_LANG, lang);
     whenNote(''); applyStaticText(); renderStatus(); renderAll(); renderFound();
@@ -1796,12 +1863,12 @@
     clock.status = 'loading'; renderStatus();
     fetchTime({ fetch: window.fetch.bind(window), now: Date.now, timeoutMs: TIMEOUT_MS, hedgeMs: HEDGE_MS, totalMs: TOTAL_MS }).then(function (answer) {
       checking = false;
-      if (answer || !clock.known) { clock = judge(answer); clock.known = answer ? clock.status : ''; } else { clock.status = clock.known; }   // a failed later check keeps the last good answer
+      clock = settle(clock, answer);
       renderStatus(); renderTime();
     });
   }
   $('check').addEventListener('click', function () { if ($('check').getAttribute('aria-disabled') !== 'true') { checkClock(true); } });
-  window.addEventListener('online', function () { if (clock.status === 'failed') { lastCheck = -Infinity; checkClock(false); } });
+  window.addEventListener('online', function () { if (clock.status === 'failed' || clock.missed) { lastCheck = -Infinity; checkClock(false); } });
 
   // --- the tick: seconds every second, everything else when the minute turns
   var lastMinute = null, clockGap = Date.now() - performance.now();
@@ -1809,7 +1876,7 @@
     var gap = Date.now() - performance.now();
     if (Math.abs(gap - clockGap) > 5000) {   // the device's clock was changed, or the device slept: the old correction may be wrong
       clockGap = gap; clock = { status: 'loading', add: 0 }; lastCheck = -Infinity; checkClock(false);
-    } else if (performance.now() - lastCheck > (clock.status === 'failed' ? RETRY_MS : RECHECK_MS) && !document.hidden) { checkClock(false); }
+    } else if (performance.now() - lastCheck > waitFor(clock) && !document.hidden) { checkClock(false); }
     var minute = Math.floor(shownNow() / MIN);
     if (minute !== lastMinute) { lastMinute = minute; renderTime(); } else if (state.at === null) { renderHero(); }
     window.setTimeout(tick, 1000 - mod(realNow(), 1000) + 5);
@@ -1857,6 +1924,14 @@
     tc('TC-09', 'Clock changes are found to the minute', function () {
       var c = clockChange(NYC, Date.UTC(2026, 1, 20)); eq(c.at, Date.UTC(2026, 2, 8, 7)); eq(c.by, HOUR);
       c = clockChange('Australia/Lord_Howe', Date.UTC(2026, 2, 20)); eq(c.by, -30 * MIN); eq(clockChange(MNL, T), null);
+    });
+    tc('TC-17', 'A clock change a minute past midnight is right to the minute', function () {
+      var z = 'America/St_Johns', t = Date.UTC(2010, 2, 14, 3, 31);   // 00:01 there, when clocks jumped to 01:01
+      eq(at(z, t - MIN), '2010-03-14 00:00'); eq(at(z, t), '2010-03-14 01:01'); eq(at(z, t + 9 * MIN), '2010-03-14 01:10'); eq(clockChange(z, Date.UTC(2010, 2, 1)).at, t);
+    });
+    tc('TC-18', 'A coming clock change is shown rather than one just past', function () {
+      var c = clockChange('Africa/Cairo', Date.UTC(2010, 8, 10, 12)); eq(c.at > Date.UTC(2010, 8, 25), true); eq(c.by, -HOUR);
+      c = clockChange(NYC, Date.UTC(2026, 2, 10)); eq(c.at, Date.UTC(2026, 2, 8, 7), 'the past one when nothing is coming');
     });
     tc('TC-10', '12-hour and 24-hour times', function () {
       eq(timeText(0, false), '12:00\u00a0AM'); eq(timeText(720, false), '12:00\u00a0PM'); eq(timeText(1439, false), '11:59\u00a0PM');
@@ -1958,7 +2033,7 @@
       eq(sideOf('manila', 'tokyo', T) + sideOf('sydney', 'tokyo', T), 'behindahead');
     });
     tc('TC-38c', 'Country names: short forms shown, full names still found', function () {
-      eq(countryName(CITIES.atlanta) + ' ' + countryName(CITIES.london), 'U.S.A. U.K.'); yes(findCities('united k').indexOf('london') >= 0); yes(findCities('usa').length > 3); yes(findCities('u.k.').indexOf('london') >= 0);
+      eq(countryName(CITIES.atlanta) + ' ' + countryName(CITIES.london), 'U.S.A. U.K.'); yes(findCities('united k').indexOf('london') >= 0); yes(findCities('usa').length > 3); eq(findCities('u.k.')[0], 'london');
     });
     tc('TC-38d', 'Find gives every match, and takes English country names in Filipino too', function () {
       var us = BUILT_IN.filter(function (id) { return CITIES[id].cc === 'US'; }).length;
@@ -2019,6 +2094,11 @@
       eq(Object.keys(TEXT.fil).sort().join(), Object.keys(TEXT.en).sort().join());
       Object.keys(TEXT.en).forEach(function (k) { var b = function (s) { return (s.match(/\{\w+\}/g) || []).sort().join(); }; eq(b(TEXT.fil[k]), b(TEXT.en[k]), k); });
     });
+    tc('TC-52', 'A later failed check keeps the answer, says so, and is retried in minutes', function () {
+      var good = settle({ add: 0 }, { skew: 300000, margin: 0, offset: null, at: T, source: SOURCES[0] }); eq(waitFor(good), RECHECK_MS);
+      var after = settle(good, null); eq(after.status + ' ' + after.add + ' ' + after.missed, 'fixed 300000 true'); eq(waitFor(after), RETRY_MS);
+      eq(waitFor(settle({ add: 0 }, null)), RETRY_MS);
+    });
 
     return (async function () {
       var out = [];
@@ -2058,6 +2138,7 @@
   var saved = readSaved(storage.get(KEY_FORM));
   if (saved) { state.base = saved.base; state.cities = saved.cities; state.sorted = saved.sorted; state.hour24 = saved.hour24; state.view = saved.view; state.selected = saved.base; }
   view.lat = CITIES[state.base].lat; view.lon = CITIES[state.base].lon;
+  $('head-tools').hidden = false; $('layout').hidden = false;   // hidden in the markup, so nothing inactive shows without the script
   applyStaticText(); setView(state.view); renderStatus(); renderAll();
   window.addEventListener('hashchange', showSelfTest);
   showSelfTest();

@@ -30,7 +30,7 @@
 <!-- BEGIN PesoBryde style -->
 <style>
   /* Every rule starts with ".pb-app", so nothing here can leak into a host page.
-     Dense on a desktop window (800 x 600); on touch screens the text and buttons get bigger (UX review F-07). */
+     Sizes and spacing match TiempoMano; on touch screens the buttons and fields get taller (UX review F-07). */
 
   /* ============================================================================================
      1. TOKENS
@@ -70,39 +70,37 @@
 
     /* Type: system fonts only, sizes in rem so the browser's and the phone's text-size settings still work */
     --pb-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-    --pb-fs-xs: .75rem;    /* 12: notes and rates on a desktop (13 on touch screens) */
-    --pb-fs-sm: .8125rem;  /* 13: labels, helper text, currency names */
-    --pb-fs-md: .875rem;   /* 14: body (16 on touch screens) */
-    --pb-fs-lg: 1rem;      /* 16: field values (16 also stops phones zooming into fields) */
-    --pb-fs-xl: 1.125rem;  /* 18: page title */
-    --pb-fs-amt: .9375rem; /* 15: converted amounts and codes (17 on touch screens) */
+    --pb-fs-xs: .875rem;   /* 14: notes and rates */
+    --pb-fs-sm: .9375rem;  /* 15: labels, helper text, currency names */
+    --pb-fs-md: 1rem;      /* 16: body */
+    --pb-fs-lg: 1.125rem;  /* 18: section headings */
+    --pb-fs-xl: 1.375rem;  /* 22: page title */
+    --pb-fs-amt: 1.125rem; /* 18: converted amounts and codes */
     --pb-lh: 1.4;
     --pb-lh-tight: 1.2;
 
     /* Space (4 px steps), radius, smallest control sizes, motion */
     --pb-1: .25rem; --pb-2: .5rem; --pb-3: .75rem; --pb-4: 1rem;
     --pb-r-sm: .375rem; --pb-r-md: .5rem;
-    --pb-target: 2rem;      /* 32 px: buttons (WCAG 2.2 asks for at least 24 px) */
-    --pb-target-sm: 1.75rem;/* 28 px: the small header and status buttons on a desktop */
-    --pb-control: 2.25rem;  /* 36 px: inputs */
+    --pb-target: 2.375rem;    /* 38 px: buttons (WCAG 2.2 asks for at least 24 px) */
+    --pb-target-sm: 2.125rem; /* 34 px: the header, status and menu buttons on a desktop */
+    --pb-control: 2.5rem;     /* 40 px: inputs */
     --pb-gutter: .5rem;
     --pb-dur: 150ms;
 
     box-sizing: border-box; container: pb-app / inline-size;
-    width: 100%; max-width: 64rem; margin: 0 auto;
+    width: 100%; max-width: 80rem; margin: 0 auto;
     padding: var(--pb-2) max(var(--pb-gutter), env(safe-area-inset-right)) var(--pb-4) max(var(--pb-gutter), env(safe-area-inset-left));
     background: var(--pb-bg); color: var(--pb-text); color-scheme: light; text-align: left;
     font: 400 var(--pb-fs-md) / var(--pb-lh) var(--pb-font);
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  /* Touch screens: nothing essential below 13 px, body text 16 px, every button at least 44 px tall (F-07) */
+  /* Touch screens: every button at least 44 px tall (F-07) */
   @media (pointer: coarse) {
-    .pb-app { --pb-fs-xs: .8125rem; --pb-fs-sm: .875rem; --pb-fs-md: 1rem; --pb-fs-amt: 1.0625rem;
-              --pb-target: 2.75rem; --pb-target-sm: 2.75rem; --pb-control: 2.75rem; }
+    .pb-app { --pb-target: 2.75rem; --pb-target-sm: 2.75rem; --pb-control: 2.75rem; }
   }
-  /* Thai tone marks and Vietnamese stacked accents need more line height; Japanese gets Japanese fonts (F-03) */
-  .pb-app:lang(th),
-  .pb-app:lang(vi) { --pb-lh: 1.6; --pb-lh-tight: 1.45; }
+  /* Thai tone marks need more line height; Japanese gets Japanese fonts (F-03) */
+  .pb-app:lang(th) { --pb-lh: 1.6; --pb-lh-tight: 1.45; }
   .pb-app:lang(ja) { --pb-lh: 1.6; --pb-lh-tight: 1.35;
     --pb-font: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", sans-serif; }
   @media (prefers-reduced-motion: reduce) { .pb-app { --pb-dur: 0s; } }
@@ -134,11 +132,11 @@
 
   /* Header: one slim bar. Phones see a one-line description under the name (F-15); wide screens see the tagline. */
   .pb-app .pb-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-3); margin: 0 0 var(--pb-2); padding: var(--pb-2) var(--pb-3); border-radius: var(--pb-r-md); background: var(--pb-primary); color: var(--pb-on-primary); }
-  .pb-app .pb-header > .pb-ico { width: 1.5rem; height: 1.5rem; }
+  .pb-app .pb-header > .pb-ico { width: 1.875rem; height: 1.875rem; }
   .pb-app .pb-brand { display: grid; min-width: 0; }
   .pb-app .pb-title { font-size: var(--pb-fs-xl); line-height: var(--pb-lh-tight); font-weight: 700; }
   .pb-app .pb-subtitle { font-size: var(--pb-fs-xs); line-height: 1.25; }
-  .pb-app .pb-tagline { flex: 1 1 10rem; min-width: 0; font-size: var(--pb-fs-xs); line-height: 1.25; white-space: pre-line; }   /* one sentence per line; each may wrap so the buttons stay on the same row */
+  .pb-app .pb-tagline { flex: 1 1 auto; min-width: 0; font-size: var(--pb-fs-xs); line-height: 1.25; white-space: pre-line; }   /* one sentence per line; the buttons drop a row before the sentences are squeezed */
   .pb-app .pb-head-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--pb-2); margin-left: auto; }
   .pb-app .pb-header .pb-button { min-height: var(--pb-target-sm); padding: 2px var(--pb-2); border-color: var(--pb-on-primary); background: transparent; color: var(--pb-on-primary); }
   .pb-app .pb-header .pb-button:hover { background: var(--pb-primary-strong); }
@@ -146,6 +144,8 @@
   .pb-app .pb-lang { display: inline-flex; align-items: center; gap: var(--pb-1); }
   .pb-app .pb-lang-select { max-width: 10rem; min-height: var(--pb-target-sm); margin: 0; padding: 2px var(--pb-1); border: 1px solid var(--pb-on-primary); border-radius: var(--pb-r-sm); background: var(--pb-primary); color: var(--pb-on-primary); font: 600 var(--pb-fs-sm) / var(--pb-lh-tight) var(--pb-font); cursor: pointer; }
   .pb-app .pb-header :focus-visible { outline-color: var(--pb-on-primary); }
+  @container pb-app (max-width: 27rem) { .pb-app .pb-lang > .pb-ico { display: none; } .pb-app .pb-head-tools { gap: var(--pb-1); } }
+  @container pb-app (max-width: 19rem) { .pb-app .pb-card { padding: .5rem; } }
   @container pb-app (max-width: 40rem) { .pb-app .pb-tagline { display: none; } }
   @container pb-app (min-width: 40.0625rem) { .pb-app .pb-subtitle { display: none; } }
 
@@ -156,13 +156,14 @@
 
   /* Layout: one column at every width. Top: the amount and the currency to convert from, side by side.
      Middle: the converted values. Bottom: the rate status, notes and sources. */
-  .pb-app .pb-layout { display: grid; gap: var(--pb-2); align-items: start; }
-  .pb-app .pb-results { container: pb-res / inline-size; display: flex; flex-direction: column; gap: var(--pb-2); }
+  .pb-app .pb-layout { display: grid; gap: var(--pb-3); align-items: start; }
+  .pb-app .pb-results { container: pb-res / inline-size; display: flex; flex-direction: column; gap: var(--pb-3); }
   .pb-app .pb-foot { display: grid; gap: 2px; text-align: center; }
-  .pb-app .pb-card { padding: .625rem; border: 1px solid var(--pb-line); border-radius: var(--pb-r-md); background: var(--pb-surface); }
+  .pb-app .pb-card { min-width: 0; padding: var(--pb-3); border: 1px solid var(--pb-line); border-radius: var(--pb-r-md); background: var(--pb-surface); }
+  @container pb-app (min-width: 46rem) { .pb-app .pb-card { padding: var(--pb-4); } }
 
   /* Fields */
-  .pb-app .pb-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pb-2) var(--pb-4); }
+  .pb-app .pb-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pb-3) var(--pb-4); }
   .pb-app .pb-field { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 2px var(--pb-2); min-width: 0; align-items: center; }
   .pb-app .pb-field > .pb-error { grid-column: 2; }
   @container pb-app (max-width: 23rem) {   /* very narrow phones: label above the box */
@@ -181,7 +182,7 @@
     border: 1px solid var(--pb-edge); border-radius: var(--pb-r-sm); background: var(--pb-field); color: var(--pb-text);
     font: 400 var(--pb-fs-md) / var(--pb-lh-tight) var(--pb-font);
   }
-  @media (pointer: coarse) { .pb-app .pb-input, .pb-app .pb-select { font-size: var(--pb-fs-lg); } }
+  @media (pointer: coarse) { .pb-app .pb-input, .pb-app .pb-select { font-size: max(1rem, 16px); } }
   .pb-app .pb-input { font-variant-numeric: tabular-nums; }
   .pb-app .pb-input::placeholder { color: var(--pb-faint); opacity: 1; }
   .pb-app .pb-input[aria-invalid="true"] { border-color: var(--pb-error); border-width: 2px; }
@@ -225,17 +226,16 @@
 
   /* Results */
   .pb-app .pb-answer { order: 1; }
-  .pb-app .pb-answer-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-2); margin: 0 0 var(--pb-1); }
-  .pb-app .pb-summary { flex: 1 1 14rem; min-width: 0; font-size: var(--pb-fs-md); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .pb-app .pb-share { min-height: var(--pb-target-sm); padding: 2px var(--pb-2); }
+  .pb-app .pb-answer-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-2); margin: 0 0 var(--pb-2); }
+  .pb-app .pb-summary { flex: 1 1 8rem; min-width: 0; font-size: var(--pb-fs-md); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   /* While the amount is being edited, the last results stay, dimmed, with a note saying which amount they are for (F-19) */
   .pb-app .pb-answer[data-stale="true"] .pb-summary { color: var(--pb-muted); }
   .pb-app .pb-answer[data-stale="true"][data-error="true"] .pb-summary { color: var(--pb-error); }
   .pb-app .pb-answer[data-stale="true"] .pb-table { opacity: .45; }
-  .pb-app .pb-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-3); margin: 0 0 var(--pb-1); }
+  .pb-app .pb-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pb-1) var(--pb-3); margin: 0 0 var(--pb-2); }
   .pb-app .pb-find { display: flex; align-items: center; gap: var(--pb-2); flex: 1 1 11rem; max-width: 18rem; }
   .pb-app .pb-find .pb-label { flex: none; white-space: nowrap; }
-  .pb-app .pb-find .pb-input { min-width: 0; min-height: var(--pb-target-sm); padding-top: 2px; padding-bottom: 2px; }
+  .pb-app .pb-find .pb-input { min-width: 0; min-height: var(--pb-target); }
   .pb-app .pb-reorder-help { flex: 1 1 16rem; min-width: 0; }
   .pb-app .pb-hint { display: flex; align-items: flex-start; gap: var(--pb-2); padding: var(--pb-2) var(--pb-3); border: 1px dashed var(--pb-edge); border-radius: var(--pb-r-sm); color: var(--pb-muted); }
   .pb-app .pb-hint .pb-ico { margin-top: .1em; }
@@ -245,9 +245,10 @@
   .pb-app .pb-note { order: 3; display: grid; justify-items: center; gap: 2px; text-align: center; }
 
   /* The table: Currency | Description | Amount | Rate | Reverse rate. Every row has all five, for every currency */
-  .pb-app .pb-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  /* The table is smaller than the rest of the page, as TiempoMano's calendar is, so whole rows fit; 13 px at the least */
+  .pb-app .pb-table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; --pb-fs-xs: .8125rem; --pb-fs-sm: .875rem; --pb-fs-amt: 1rem; }
   .pb-app .pb-table th,
-  .pb-app .pb-table td { padding: .15rem .3rem; border-bottom: 1px solid var(--pb-line); text-align: left; font-weight: 400; }
+  .pb-app .pb-table td { padding: var(--pb-1) .3rem; border-bottom: 1px solid var(--pb-line); text-align: left; font-weight: 400; }
   .pb-app .pb-table thead th { padding-top: 0; color: var(--pb-muted); font-size: var(--pb-fs-xs); font-weight: 600; }
   .pb-app .pb-table tbody tr:last-child > * { border-bottom: 0; }
   .pb-app .pb-table .pb-cur,
@@ -283,11 +284,11 @@
      Line 1: code, description, amount. The description wraps inside its own space and never runs under the amount;
      when even that is too tight, the amount moves to its own line. Line 2: the rate and the reverse rate, which also
      wrap onto separate lines when needed. Nothing ever needs sideways scrolling. */
-  @container pb-res (max-width: 40rem) {
+  @container pb-res (max-width: 46rem) {
     .pb-app .pb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .pb-app .pb-table,
     .pb-app .pb-table tbody { display: block; }
-    .pb-app .pb-table tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--pb-2); padding: .3rem 0 .3rem 2.25rem; border-bottom: 1px solid var(--pb-line); }
+    .pb-app .pb-table tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--pb-2); padding: var(--pb-2) 0 var(--pb-2) 2.25rem; border-bottom: 1px solid var(--pb-line); }
     .pb-app .pb-table tr::after { content: ""; order: 1; flex: 0 0 100%; }   /* the break between line 1 and line 2 */
     .pb-app .pb-table tbody tr:last-child { border-bottom: 0; }
     .pb-app .pb-table th,
@@ -297,8 +298,8 @@
     .pb-app .pb-table .pb-cur { flex: none; white-space: nowrap; }
     .pb-app .pb-table .pb-name { flex: 1 1 5rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
     .pb-app .pb-table .pb-amt { flex: 0 0 auto; max-width: 100%; margin-left: auto; white-space: normal; overflow-wrap: anywhere; text-align: right; }
-    .pb-app .pb-table .pb-rate { order: 2; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--pb-fs-sm); }
-    .pb-app .pb-table .pb-rev { order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; overflow-wrap: anywhere; text-align: right; font-size: var(--pb-fs-sm); }
+    .pb-app .pb-table .pb-rate { order: 2; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--pb-fs-xs); }
+    .pb-app .pb-table .pb-rev { order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; overflow-wrap: anywhere; text-align: right; font-size: var(--pb-fs-xs); }
     .pb-app .pb-table tr[data-drop="before"] > *,
     .pb-app .pb-table tr[data-drop="after"] > * { box-shadow: none; }
     .pb-app .pb-table tr[data-drop="before"] { box-shadow: inset 0 2px 0 var(--pb-primary); }
@@ -332,12 +333,12 @@
      The same narrow rules as above, keyed to the screen width instead of the card width.
      ============================================================================================ */
   @supports not (container-type: inline-size) {
-    @media (max-width: 42.5rem) {
+    @media (max-width: 48.5rem) {
       .pb-app .pb-tagline { display: none; }
       .pb-app .pb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
       .pb-app .pb-table,
       .pb-app .pb-table tbody { display: block; }
-      .pb-app .pb-table tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--pb-2); padding: .3rem 0 .3rem 2.25rem; border-bottom: 1px solid var(--pb-line); }
+      .pb-app .pb-table tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--pb-2); padding: var(--pb-2) 0 var(--pb-2) 2.25rem; border-bottom: 1px solid var(--pb-line); }
       .pb-app .pb-table tr::after { content: ""; order: 1; flex: 0 0 100%; }
       .pb-app .pb-table tbody tr:last-child { border-bottom: 0; }
       .pb-app .pb-table th,
@@ -347,8 +348,8 @@
       .pb-app .pb-table .pb-cur { flex: none; white-space: nowrap; }
       .pb-app .pb-table .pb-name { flex: 1 1 5rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
       .pb-app .pb-table .pb-amt { flex: 0 0 auto; max-width: 100%; margin-left: auto; white-space: normal; overflow-wrap: anywhere; text-align: right; }
-      .pb-app .pb-table .pb-rate { order: 2; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--pb-fs-sm); }
-      .pb-app .pb-table .pb-rev { order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; overflow-wrap: anywhere; text-align: right; font-size: var(--pb-fs-sm); }
+      .pb-app .pb-table .pb-rate { order: 2; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--pb-fs-xs); }
+      .pb-app .pb-table .pb-rev { order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; overflow-wrap: anywhere; text-align: right; font-size: var(--pb-fs-xs); }
       .pb-app .pb-table tr.pb-group-row,
       .pb-app .pb-table tr.pb-empty,
       .pb-app .pb-table tr.pb-menu-row { display: block; padding: 0; border-bottom: 0; }
@@ -539,14 +540,18 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
      English is the fallback for anything missing. The self-test (TC-42) checks that every language has every key
      with the same placeholders. Translations other than English still need a native speaker's review.
      ========================================================================================== */
-  var LANGS = ['en', 'fil', 'ja', 'th', 'id', 'vi'];
-  var LANG_NAMES = { en: 'English', fil: 'Filipino', ja: '日本語', th: 'ไทย', id: 'Bahasa Indonesia', vi: 'Tiếng Việt' };
-  var LOCALE = { en: 'en', fil: 'fil-PH', ja: 'ja-JP', th: 'th-TH', id: 'id-ID', vi: 'vi-VN' };   // for dates, times and currency names
-  // How each language writes 1,234.56. Indonesian and Vietnamese use the dot for thousands and the comma for decimals (F-01, F-02).
+  var LANGS = ['en', 'fil', 'ja', 'th', 'ms'];
+  var LANG_NAMES = { en: 'English', fil: 'Filipino', ja: '日本語', th: 'ไทย', ms: 'Bahasa Melayu' };
+  var LOCALE = { en: 'en', fil: 'fil-PH', ja: 'ja-JP', th: 'th-TH', ms: 'ms-MY' };   // for dates, times and currency names
+  // How each language writes 1,234.56. All five use the comma for thousands and the dot for decimals.
   var NUMBERS = {
     en: { group: ',', decimal: '.' }, fil: { group: ',', decimal: '.' }, ja: { group: ',', decimal: '.' }, th: { group: ',', decimal: '.' },
-    id: { group: '.', decimal: ',' }, vi: { group: '.', decimal: ',' }
+    ms: { group: ',', decimal: '.' }
   };
+  // The other style, "1.234,50". No language on the page uses it now, but amounts saved in it must still be read correctly.
+  var DOT_NUM = { group: '.', decimal: ',' };
+  // Choosing a language also makes its country's currency the one to convert from.
+  var LANG_CURRENCY = { en: 'USD', fil: 'PHP', ja: 'JPY', th: 'THB', ms: 'MYR' };
   var STRINGS = {
     en: {
       docTitle: 'PesoBryde – Currency converter',
@@ -912,202 +917,109 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       dismiss: 'ปิด',
       footCredit: 'จัดทำโดย {author}',
     },
-    id: {
-      docTitle: 'PesoBryde – Konversi mata uang',
-      subtitle: 'Konversi mata uang · mulai dari peso',
-      tagline: 'Konversi mata uang yang berawal dari peso, tapi bukan hanya peso.\nGanti mata uang dasar, atur urutan sisanya: ₱ ฿ RM ¥ US$ €',
+    ms: {
+      docTitle: 'PesoBryde – Penukar mata wang',
+      subtitle: 'Penukar mata wang · peso diutamakan',
+      tagline: 'Penukar mata wang yang mengutamakan peso, tetapi bukan peso sahaja.\nTukar mata wang asas, susun semula yang lain: ₱ ฿ RM ¥ US$ €',
       language: 'Bahasa (Language)',
-      startOver: 'Mulai lagi',
-      tooOld: 'Browser ini terlalu lama untuk halaman ini. Di iPhone atau iPad, perbarui ke iOS 14 atau yang lebih baru. Di perangkat lain, gunakan Chrome, Firefox, Safari, atau Edge versi terbaru.',
-      yourAmount: 'Jumlah Anda',
+      startOver: 'Mula semula',
+      tooOld: 'Pelayar ini terlalu lama untuk halaman ini. Pada iPhone atau iPad, kemas kini kepada iOS 14 atau lebih baharu. Pada peranti lain, gunakan Chrome, Firefox, Safari atau Edge versi terkini.',
+      yourAmount: 'Jumlah anda',
       amount: 'Jumlah',
-      clearAmount: 'Hapus jumlah',
-      convertFrom: 'Konversi dari',
+      clearAmount: 'Kosongkan jumlah',
+      convertFrom: 'Tukar daripada',
       worth: 'Nilainya',
-      helpWhole: 'Gunakan bilangan bulat untuk {code}.',
-      helpDecimals: 'Maksimal {n} angka desimal.',
-      refresh: 'Perbarui kurs',
-      tryAgain: 'Coba lagi',
-      goToAmount: 'Ke kolom jumlah',
-      noteRef: 'Kurs referensi, bukan kurs bank.',
-      noteFees: 'Bank, jaringan kartu, layanan pengiriman uang, dan dompet digital memakai kurs sendiri dan mengenakan biaya, jadi jumlah yang benar-benar Anda terima akan berbeda.',
-      footSaved: 'Isian Anda disimpan di browser ini.',
-      footDownloads: 'Halaman ini hanya mengunduh kurs publik.',
-      footSources: 'Kurs berasal dari {a}, atau jika tidak merespons, dari {b} atau {c}.',
-      footNoMoney: 'PesoBryde tidak memindahkan uang.',
-      storageNote: 'Browser ini tidak menyimpan apa pun. Jumlah Anda terhapus saat halaman dimuat ulang.',
-      statusLoadingFirst: 'Mengambil kurs…',
-      statusSlow: 'Masih mencoba… ini lebih lama dari biasanya.',
-      statusLoadingNew: 'Mengambil kurs terbaru…',
-      statusForNow: 'Untuk sementara: kurs dari {source}, {date}.',
-      statusOk: 'Kurs dari {source}, {date} · dicek pukul {time}',
-      statusOffline: 'Kurs ini dari {date}. Periksa koneksi Anda.',
-      statusOld: 'Kurs ini dari {date} dan mungkin sudah tidak berlaku.',
+      helpWhole: 'Nombor bulat sahaja untuk {code}.',
+      helpDecimals: 'Sehingga {n} tempat perpuluhan.',
+      refresh: 'Muat semula kadar',
+      tryAgain: 'Cuba lagi',
+      goToAmount: 'Pergi ke jumlah',
+      noteRef: 'Kadar rujukan, bukan kadar bank.',
+      noteFees: 'Bank, rangkaian kad, pusat kiriman wang dan e-dompet menggunakan kadar sendiri dan mengenakan caj, jadi jumlah sebenar yang anda terima akan berbeza.',
+      footSaved: 'Maklumat yang anda masukkan disimpan dalam pelayar ini.',
+      footDownloads: 'Halaman ini hanya memuat turun kadar pertukaran awam.',
+      footSources: 'Kadar diperoleh daripada {a}, atau, jika tiada jawapan, daripada {b} atau {c}.',
+      footNoMoney: 'PesoBryde tidak memindahkan wang.',
+      storageNote: 'Pelayar ini tidak menyimpan apa-apa. Jumlah anda dipadamkan apabila anda memuat semula halaman.',
+      statusLoadingFirst: 'Mendapatkan kadar pertukaran…',
+      statusSlow: 'Masih mencuba… ini mengambil masa lebih lama daripada biasa.',
+      statusLoadingNew: 'Mendapatkan kadar baharu…',
+      statusForNow: 'Buat masa ini: kadar daripada {source}, {date}.',
+      statusOk: 'Kadar daripada {source}, {date} · disemak {time}',
+      statusOffline: 'Kadar ini bertarikh {date}. Semak sambungan internet anda.',
+      statusOld: 'Kadar ini bertarikh {date} dan mungkin sudah lapuk.',
       statusSource: 'Sumber: {source}.',
-      statusFailed: 'Gagal mengambil kurs. Periksa koneksi Anda dan coba lagi.',
-      noteJustUpdated: 'Kurs baru saja diperbarui.',
-      noteUsingSaved: 'Gagal mengambil kurs terbaru. Memakai kurs yang tersimpan.',
-      hintType: 'Ketik jumlah untuk melihat nilainya.',
-      hintFinish: 'Selesaikan pengetikan jumlah.',
-      hintNoRates: 'Belum ada kurs. Tekan tombol Coba lagi.',
-      hintLoading: 'Mengambil kurs…',
-      fixAmount: 'Perbaiki jumlah: {msg}',
-      staleFor: 'Daftar di bawah masih untuk {amount}.',
-      summary: '{amount} kira-kira setara dengan',
-      errFormat: 'Ketik jumlah dengan angka, misalnya {ex1} atau {ex2}.',
-      errChar: '“{ch}” tidak bisa dipakai dalam jumlah. Ketik angka saja, misalnya {ex1} atau {ex2}.',
-      errForeign: '“{sym}” adalah mata uang lain. Pilih mata uang itu di Konversi dari, atau ketik angkanya saja.',
-      errGroup: 'Periksa pemisah ribuan, misalnya {ex}.',
-      errTooMany: 'Terlalu banyak angka setelah {sep}. Maksud Anda {guess}?',
-      errDecimals: 'Gunakan maksimal {n} angka desimal untuk {code}.',
-      errWhole: 'Gunakan bilangan bulat untuk {code}.',
-      errPositive: 'Jumlah harus lebih dari 0.',
-      errBig: 'Angkanya terlalu besar.',
+      statusFailed: 'Kadar pertukaran tidak dapat diperoleh. Semak sambungan internet anda dan cuba lagi.',
+      noteJustUpdated: 'Kadar baru sahaja dikemas kini.',
+      noteUsingSaved: 'Kadar baharu tidak dapat diperoleh. Kadar tersimpan digunakan.',
+      hintType: 'Taip jumlah untuk melihat nilainya.',
+      hintFinish: 'Selesaikan menaip jumlah.',
+      hintNoRates: 'Belum ada kadar pertukaran. Gunakan butang Cuba lagi.',
+      hintLoading: 'Mendapatkan kadar pertukaran…',
+      fixAmount: 'Betulkan jumlah: {msg}',
+      staleFor: 'Senarai di bawah masih untuk {amount}.',
+      summary: '{amount} bersamaan kira-kira',
+      errFormat: 'Taip jumlah dalam angka, seperti {ex1} atau {ex2}.',
+      errChar: '“{ch}” tidak boleh digunakan dalam jumlah. Taip angka sahaja, seperti {ex1} atau {ex2}.',
+      errForeign: '“{sym}” ialah mata wang lain. Pilih di bawah Tukar daripada, atau taip nombor sahaja.',
+      errGroup: 'Semak pemisah ribuan, seperti {ex}.',
+      errTooMany: 'Terlalu banyak digit selepas {sep}. Adakah maksud anda {guess}?',
+      errDecimals: 'Gunakan sehingga {n} tempat perpuluhan untuk {code}.',
+      errWhole: 'Gunakan nombor bulat untuk {code}.',
+      errPositive: 'Jumlah mestilah lebih daripada 0.',
+      errBig: 'Nombor itu terlalu besar.',
       sepDot: 'titik',
       sepComma: 'koma',
-      colReorder: 'Urutkan',
-      colCurrency: 'Mata uang',
-      colDescription: 'Nama',
+      colReorder: 'Susun semula',
+      colCurrency: 'Mata wang',
+      colDescription: 'Keterangan',
       colAmount: 'Jumlah',
-      colRate: 'Kurs',
-      colReverse: 'Kurs balik',
-      groupFav: 'Favorit',
-      groupOther: 'Semua mata uang lain',
-      emptyGroup: 'Seret mata uang ke sini, atau pakai tombol ⋮⋮ miliknya.',
-      reorderHelp: 'Ketuk ⋮⋮ untuk memindahkan mata uang atau menambahkannya ke Favorit. Anda juga bisa menyeretnya, atau menekan tombol panah atas dan bawah.',
-      gripLabel: 'Opsi untuk {name}',
-      gripTitle: 'Pindahkan, tambahkan ke Favorit, atau seret',
-      moveUp: 'Naikkan',
-      moveDown: 'Turunkan',
-      addFav: 'Tambahkan ke Favorit',
-      removeFav: 'Hapus dari Favorit',
+      colRate: 'Kadar',
+      colReverse: 'Kadar songsang',
+      groupFav: 'Kegemaran',
+      groupOther: 'Semua mata wang lain',
+      emptyGroup: 'Seret mata wang ke sini, atau gunakan butang ⋮⋮ miliknya.',
+      reorderHelp: 'Ketik ⋮⋮ untuk mengalihkan mata wang atau menambahkannya ke Kegemaran. Anda juga boleh menyeretnya, atau menekan kekunci anak panah atas dan bawah.',
+      gripLabel: 'Pilihan untuk {name}',
+      gripTitle: 'Alihkan, tambah ke Kegemaran, atau seret',
+      moveUp: 'Alih ke atas',
+      moveDown: 'Alih ke bawah',
+      addFav: 'Tambah ke Kegemaran',
+      removeFav: 'Buang daripada Kegemaran',
       close: 'Tutup',
-      menuLabel: 'Opsi untuk {name}',
-      moved: '{name} dipindahkan ke {group}, posisi {pos} dari {total}.',
-      resetOrder: 'Atur ulang urutan',
-      orderReset: 'Urutan mata uang diatur ulang.',
-      showing: 'Menampilkan {n} mata uang untuk {amount}.',
+      menuLabel: 'Pilihan untuk {name}',
+      moved: '{name} dialihkan ke {group}, kedudukan {pos} daripada {total}.',
+      resetOrder: 'Set semula susunan',
+      orderReset: 'Susunan mata wang telah diset semula.',
+      showing: 'Memaparkan {n} mata wang untuk {amount}.',
       find: 'Cari',
-      findPlaceholder: 'Kode atau nama, mis. won',
-      findNone: 'Tidak ada mata uang yang cocok dengan “{q}”.',
-      findCount: '{n} dari {total} mata uang cocok.',
-      share: 'Bagikan',
-      shareIntro: '{amount} kira-kira setara dengan:',
-      shareFooter: 'Kurs {source}, {date}. Kurs referensi, bukan kurs bank.',
-      copied: 'Tersalin. Anda bisa menempelkannya di chat.',
-      copyFailed: 'Gagal menyalin. Pilih jumlahnya dan salin sendiri.',
-      startedOver: 'Dimulai lagi: {amount}.',
-      startedOverSr: 'Dimulai lagi. Menampilkan {amount}. Anda bisa mengurungkannya selama 10 detik.',
-      undo: 'Urungkan',
-      undone: 'Dibatalkan. Pengaturan sebelumnya sudah kembali.',
+      findPlaceholder: 'Kod atau nama, cth. won',
+      findNone: 'Tiada mata wang yang sepadan dengan “{q}”.',
+      findCount: '{n} daripada {total} mata wang sepadan.',
+      share: 'Kongsi',
+      shareIntro: '{amount} bersamaan kira-kira:',
+      shareFooter: 'Kadar {source}, {date}. Kadar rujukan, bukan kadar bank.',
+      copied: 'Disalin. Anda boleh menampalnya dalam sembang.',
+      copyFailed: 'Tidak dapat menyalin. Pilih jumlah tersebut dan salin sendiri.',
+      startedOver: 'Dimulakan semula: {amount}.',
+      startedOverSr: 'Dimulakan semula. Memaparkan {amount}. Anda boleh membuat asal dalam masa 10 saat.',
+      undo: 'Buat asal',
+      undone: 'Sudah dibuat asal. Tetapan anda yang terdahulu dipulihkan.',
       dismiss: 'Tutup',
       footCredit: 'Dibuat oleh {author}',
-    },
-    vi: {
-      docTitle: 'PesoBryde – Chuyển đổi tiền tệ',
-      subtitle: 'Chuyển đổi tiền tệ · bắt đầu từ peso',
-      tagline: 'Công cụ chuyển đổi tiền tệ lấy peso làm gốc, nhưng không chỉ có peso.\nĐổi đồng tiền gốc, sắp xếp các đồng còn lại: ₱ ฿ RM ¥ US$ €',
-      language: 'Ngôn ngữ (Language)',
-      startOver: 'Làm lại từ đầu',
-      tooOld: 'Trình duyệt này quá cũ để dùng trang này. Trên iPhone hoặc iPad, hãy cập nhật lên iOS 14 trở lên. Trên thiết bị khác, hãy dùng Chrome, Firefox, Safari hoặc Edge phiên bản mới.',
-      yourAmount: 'Số tiền của bạn',
-      amount: 'Số tiền',
-      clearAmount: 'Xóa số tiền',
-      convertFrom: 'Đổi từ',
-      worth: 'Giá trị quy đổi',
-      helpWhole: 'Chỉ dùng số nguyên cho {code}.',
-      helpDecimals: 'Tối đa {n} chữ số thập phân.',
-      refresh: 'Cập nhật tỷ giá',
-      tryAgain: 'Thử lại',
-      goToAmount: 'Đến ô số tiền',
-      noteRef: 'Đây là tỷ giá tham khảo, không phải tỷ giá ngân hàng.',
-      noteFees: 'Ngân hàng, tổ chức thẻ, dịch vụ chuyển tiền và ví điện tử dùng tỷ giá riêng và thu phí, nên số tiền bạn thực nhận sẽ khác.',
-      footSaved: 'Thông tin bạn nhập được lưu trong trình duyệt này.',
-      footDownloads: 'Trang này chỉ tải về tỷ giá công khai.',
-      footSources: 'Tỷ giá lấy từ {a}, hoặc nếu không phản hồi thì từ {b} hay {c}.',
-      footNoMoney: 'PesoBryde không chuyển tiền.',
-      storageNote: 'Trình duyệt này không lưu gì cả. Số tiền sẽ bị xóa khi bạn tải lại trang.',
-      statusLoadingFirst: 'Đang lấy tỷ giá…',
-      statusSlow: 'Vẫn đang thử… lâu hơn bình thường.',
-      statusLoadingNew: 'Đang lấy tỷ giá mới…',
-      statusForNow: 'Tạm thời: tỷ giá từ {source}, {date}.',
-      statusOk: 'Tỷ giá từ {source}, {date} · kiểm tra lúc {time}',
-      statusOffline: 'Tỷ giá này từ {date}. Hãy kiểm tra kết nối.',
-      statusOld: 'Tỷ giá này từ {date} và có thể đã cũ.',
-      statusSource: 'Nguồn: {source}.',
-      statusFailed: 'Không lấy được tỷ giá. Hãy kiểm tra kết nối và thử lại.',
-      noteJustUpdated: 'Tỷ giá vừa được cập nhật.',
-      noteUsingSaved: 'Không lấy được tỷ giá mới. Đang dùng tỷ giá đã lưu.',
-      hintType: 'Nhập số tiền để xem giá trị quy đổi.',
-      hintFinish: 'Hãy nhập xong số tiền.',
-      hintNoRates: 'Chưa có tỷ giá. Hãy bấm nút Thử lại.',
-      hintLoading: 'Đang lấy tỷ giá…',
-      fixAmount: 'Hãy sửa số tiền: {msg}',
-      staleFor: 'Danh sách bên dưới vẫn là của {amount}.',
-      summary: '{amount} tương đương khoảng',
-      errFormat: 'Hãy nhập số tiền bằng chữ số, ví dụ {ex1} hoặc {ex2}.',
-      errChar: 'Không dùng được “{ch}” trong số tiền. Chỉ nhập chữ số, ví dụ {ex1} hoặc {ex2}.',
-      errForeign: '“{sym}” là đồng tiền khác. Hãy chọn đồng tiền đó ở ô Đổi từ, hoặc chỉ nhập con số.',
-      errGroup: 'Hãy kiểm tra dấu phân cách hàng nghìn, ví dụ {ex}.',
-      errTooMany: 'Có quá nhiều chữ số sau {sep}. Ý bạn là {guess}?',
-      errDecimals: 'Dùng tối đa {n} chữ số thập phân cho {code}.',
-      errWhole: 'Chỉ dùng số nguyên cho {code}.',
-      errPositive: 'Số tiền phải lớn hơn 0.',
-      errBig: 'Số quá lớn.',
-      sepDot: 'dấu chấm',
-      sepComma: 'dấu phẩy',
-      colReorder: 'Sắp xếp',
-      colCurrency: 'Tiền tệ',
-      colDescription: 'Tên',
-      colAmount: 'Số tiền',
-      colRate: 'Tỷ giá',
-      colReverse: 'Tỷ giá ngược',
-      groupFav: 'Yêu thích',
-      groupOther: 'Tất cả tiền tệ khác',
-      emptyGroup: 'Kéo một đồng tiền vào đây, hoặc dùng nút ⋮⋮ của nó.',
-      reorderHelp: 'Chạm ⋮⋮ để di chuyển một đồng tiền hoặc thêm vào Yêu thích. Bạn cũng có thể kéo, hoặc nhấn phím mũi tên lên và xuống.',
-      gripLabel: 'Tùy chọn cho {name}',
-      gripTitle: 'Di chuyển, thêm vào Yêu thích, hoặc kéo',
-      moveUp: 'Lên trên',
-      moveDown: 'Xuống dưới',
-      addFav: 'Thêm vào Yêu thích',
-      removeFav: 'Bỏ khỏi Yêu thích',
-      close: 'Đóng',
-      menuLabel: 'Tùy chọn cho {name}',
-      moved: 'Đã chuyển {name} đến {group}, vị trí {pos} trên {total}.',
-      resetOrder: 'Đặt lại thứ tự',
-      orderReset: 'Đã đặt lại thứ tự tiền tệ.',
-      showing: 'Đang hiển thị {n} đồng tiền cho {amount}.',
-      find: 'Tìm',
-      findPlaceholder: 'Mã hoặc tên, ví dụ won',
-      findNone: 'Không có đồng tiền nào khớp với “{q}”.',
-      findCount: '{n} trên {total} đồng tiền khớp.',
-      share: 'Chia sẻ',
-      shareIntro: '{amount} tương đương khoảng:',
-      shareFooter: 'Tỷ giá {source}, {date}. Tỷ giá tham khảo, không phải tỷ giá ngân hàng.',
-      copied: 'Đã sao chép. Bạn có thể dán vào khung chat.',
-      copyFailed: 'Không sao chép được. Hãy tự chọn số tiền và sao chép.',
-      startedOver: 'Đã làm lại từ đầu: {amount}.',
-      startedOverSr: 'Đã làm lại từ đầu. Đang hiển thị {amount}. Có thể hoàn tác trong 10 giây.',
-      undo: 'Hoàn tác',
-      undone: 'Đã hoàn tác. Thiết lập trước đó đã được khôi phục.',
-      dismiss: 'Đóng',
-      footCredit: 'Tạo bởi {author}',
     }
   };
   var KEY_LANG = 'pesobryde-lang';
   var lang = 'en', NUM = NUMBERS.en;   // the language in use, and how it writes numbers
   var EN_NUM = NUMBERS.en;
 
-  // The first supported language in the browser's list. Browsers call Filipino "fil" or "tl". Malay reads the English page well (F-03), so it stops the search.
+  // The first supported language in the browser's list. Browsers call Filipino "fil" or "tl".
   function pickLang(list) {
     for (var i = 0; i < list.length; i++) {
       if (!list[i]) { continue; }
       var l = String(list[i]).toLowerCase().split(/[-_]/)[0];
-      if (l === 'in') { l = 'id'; }
       if (l === 'tl') { l = 'fil'; }
       if (LANGS.indexOf(l) >= 0) { return l; }
-      if (l === 'ms') { return 'en'; }
     }
     return 'en';
   }
@@ -1382,7 +1294,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
 
   function group(intText, sep) { return intText.replace(/\B(?=(\d{3})+(?!\d))/g, sep || ','); }
 
-  // minor units -> "1,234.50" ("1.234,50" in Indonesian and Vietnamese), or "1,500" for a 0-digit currency
+  // minor units -> "1,234.50" ("1.234,50" with DOT_NUM), or "1,500" for a 0-digit currency
   function formatMinor(minor, digits, conv) {
     conv = conv || EN_NUM;
     var s = minor.toString(), ip = s, fp = '';
@@ -1713,7 +1625,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
         // Saved before r12, when every currency showed 2 decimals: "10,000.00" yen becomes "10,000".
         if (!o.v && CURRENCIES[state.base].digits === 0) { amt = amt.replace(/\.00$/, ''); }
         // Typed in a language that writes numbers the other way round: rewrite it for this one.
-        var from = o.dec === ',' ? NUMBERS.id : EN_NUM;
+        var from = o.dec === ',' ? DOT_NUM : EN_NUM;
         if (from.decimal !== NUM.decimal) {
           var p = parseAmount(amt, state.base, from);
           if (p.ok) { amt = formatMinor(p.minor, CURRENCIES[state.base].digits, NUM); }
@@ -2019,7 +1931,6 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     elAnswer.setAttribute('data-error', isError ? 'true' : 'false');
     elSummary.textContent = stale ? msg + ' ' + t('staleFor', { amount: amountLabel(use.minor, use.base) })
                                   : t('summary', { amount: amountLabel(use.minor, use.base) });
-    elShare.setAttribute('aria-disabled', stale ? 'true' : 'false');
     elResetOrder.hidden = sameGroups(state.groups, defaultGroupsFor(state.base));
     shownBase = use.base;
 
@@ -2059,6 +1970,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       none.setAttribute('role', 'row'); ntd.colSpan = 6; ntd.setAttribute('role', 'cell');
       none.appendChild(ntd); elRows.appendChild(none);
     }
+    elShare.setAttribute('aria-disabled', stale || !matchCount ? 'true' : 'false');   // nothing on screen, nothing to share
     elHint.hidden = true; elAlert.hidden = true; elAnswer.hidden = false;
     if (keep && keep.code) {
       var target = keep.action === 'grip' ? elRows.querySelector('tr[data-code="' + keep.code + '"] .pb-grip')
@@ -2094,6 +2006,18 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
   function tidyAmount() {
     var parsed = parseAmount(state.amount, state.base, NUM);
     if (parsed.ok) { state.amount = formatMinor(parsed.minor, CURRENCIES[state.base].digits, NUM); elAmount.value = state.amount; }
+  }
+
+  // The amount rewritten for another currency's decimals: "10,000.00" pesos becomes "10,000" dong.
+  // Only zeros are ever dropped. A real fraction ("10.50") stays as typed, so the error can name it.
+  function carryAmount(text, from, to) {
+    var p = parseAmount(text, from, NUM);
+    if (!p.ok) { return text; }
+    var a = CURRENCIES[from].digits, b = CURRENCIES[to].digits, minor = p.minor;
+    if (b >= a) { minor = minor * pow10(b - a); }
+    else if (minor % pow10(a - b) === ZERO) { minor = minor / pow10(a - b); }
+    else { return text; }
+    return formatMinor(minor, b, NUM);
   }
 
   function fillBaseList() {
@@ -2178,12 +2102,14 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     state.amount = ''; elAmount.value = ''; state.errorShown = false; selectOnFocus = false;
     persistForm(); renderAll(); elAmount.focus();
   });
-  elBase.addEventListener('change', function () {
-    state.base = elBase.value;
+  function setBase(code) {
+    state.amount = carryAmount(state.amount, state.base, code); elAmount.value = state.amount;
+    state.base = elBase.value = code;
     state.groups = homeGroups(state.groups, state.base);
     menuFor = null;
     state.errorShown = true; tidyAmount(); persistForm(); renderAll(); announceResult();
-  });
+  }
+  elBase.addEventListener('change', function () { setBase(elBase.value); });
   elRefresh.addEventListener('click', function () {
     if (elRefresh.getAttribute('aria-disabled') === 'true') { return; }
     store.load(true).then(function (r) {
@@ -2191,7 +2117,8 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     });
   });
 
-  // Language (F-03): the amount is rewritten for the new language's separators, and the choice is remembered.
+  // Language (F-03): the amount is rewritten for the new language's separators, the base becomes that language's
+  // currency (LANG_CURRENCY), and the choice is remembered. Only choosing a language does this, not loading the page.
   function setLang(next) {
     if (LANGS.indexOf(next) < 0 || next === lang) { return; }
     var p = parseAmount(state.amount, state.base, NUM);
@@ -2199,7 +2126,8 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     if (p.ok) { state.amount = formatMinor(p.minor, CURRENCIES[state.base].digits, NUM); elAmount.value = state.amount; }
     storage.set(KEY_LANG, lang);
     elLang.value = lang;
-    applyStaticText(); fillBaseList(); renderStatus(); persistForm(); renderAll();
+    applyStaticText(); fillBaseList(); renderStatus();
+    if (LANG_CURRENCY[lang] !== state.base) { setBase(LANG_CURRENCY[lang]); } else { persistForm(); renderAll(); }
   }
   elLang.addEventListener('change', function () { setLang(elLang.value); });
 
@@ -2233,17 +2161,23 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     persistForm(); renderAll();
   }
 
-  // Start over (F-05): back to the first amount and currency, but the reader's currency order stays. Undo for 10 seconds.
+  function setFind(text) {
+    window.clearTimeout(findTimer);
+    state.find = elFind.value = text;
+  }
+
+  // Start over (F-05): back to the first amount and currency with an empty Find box, but the reader's currency order stays. Undo for 10 seconds.
   function startOver() {
-    var prev = snapshot();
+    var prev = snapshot(), prevFind = state.find;
     window.clearTimeout(settleTimer);
+    setFind('');
     state.base = firstBase; state.amount = defaultAmount(firstBase); state.errorShown = false; menuFor = null;
     if (prev.base !== firstBase) { state.groups = homeGroups(state.groups, firstBase); }
     elBase.value = state.base; elAmount.value = state.amount;
     persistForm(); renderAll();
     selectOnFocus = true; elAmount.focus();
     var label = amountLabel(parseAmount(state.amount, state.base, NUM).minor, state.base);
-    showToast(t('startedOver', { amount: label }), function () { restore(prev); });
+    showToast(t('startedOver', { amount: label }), function () { setFind(prevFind); restore(prev); });
     announce(t('startedOverSr', { amount: label }));
   }
   $('pb-reset').addEventListener('click', startOver);
@@ -2256,9 +2190,11 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     elToastUndo.focus();
   });
 
-  // Share (F-09): the amount, the favorites, the rate source and date, and the caveat, as plain text for a chat.
-  function shareText(minor, base, groups, rates, sourceName, asOf, url) {
-    var shown = rowGroups(base, groups), list = shown.fav.length ? shown.fav : shown.other.slice(0, 5);
+  // Share (F-09): the amount, the favorites (or only the rows Find is showing), the rate source and date, and the caveat, as plain text for a chat.
+  function shareText(minor, base, groups, rates, sourceName, asOf, url, find) {
+    var shown = rowGroups(base, groups), q = findKey(find);
+    var list = q ? shown.fav.concat(shown.other).filter(function (c) { return matchesFind(c, q); })
+                 : (shown.fav.length ? shown.fav : shown.other.slice(0, 5));
     var lines = [t('shareIntro', { amount: amountLabel(minor, base) })];
     list.forEach(function (code) { lines.push('\u2248 ' + amountLabel(convert(minor, base, code, rates), code)); });
     lines.push(t('shareFooter', { source: sourceName, date: formatDate(asOf) }));
@@ -2287,7 +2223,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     var parsed = parseAmount(state.amount, state.base, NUM), rates = currentRates(), rec = store.state.record;
     if (!parsed.ok || !rates || !rec) { return; }
     var url = /^https?:$/.test(window.location.protocol) ? window.location.href.split('#')[0] : '';
-    var txt = shareText(parsed.minor, state.base, state.groups, rates, sourceById(rec.sourceId).name, rec.asOf, url);
+    var txt = shareText(parsed.minor, state.base, state.groups, rates, sourceById(rec.sourceId).name, rec.asOf, url, state.find);
     var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (touch && navigator.share) {   // phones: the system share sheet (Messenger, WhatsApp, LINE, Zalo…); desktops: copy
       navigator.share({ title: 'PesoBryde', text: txt }).catch(function (e) { if (!e || e.name !== 'AbortError') { copyText(txt); } });
@@ -2464,8 +2400,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       KRW: '1300', HKD: '9.4', CNY: '8', IDR: '17000', GBP: '0.85', AED: '4.4', SAR: '4.5', QAR: '4.4', KWD: '0.37', BHD: '0.4', OMR: '0.41',
       CHF: '0.95', INR: '90' };
     var FIX = validateRates(FIX_RAW).rates;
-    var ID_NUM = NUMBERS.id;
-    function conv(txt, base, target) {
+        function conv(txt, base, target) {
       var p = parseAmount(txt, base);
       if (!p.ok) { throw new Error('bad amount ' + txt + ': ' + p.err); }
       return formatMinor(convert(p.minor, base, target, FIX), CURRENCIES[target].digits);
@@ -2547,6 +2482,10 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       eq(parseAmount('12,50', 'USD').minor, 1250); eq(parseAmount('1,500', 'PHP').minor, 150000);
       eq(parseAmount('\uFF15\uFF10\uFF10\uFF10\uFF10', 'JPY').minor, 50000);
       eq(parseAmount('1.5', 'KWD').minor, 1500); eq(parseAmount('1.2345', 'KWD').err, 'decimals');
+      inEnglish(function () {   // changing currency keeps the number: only zeros are dropped
+        eq(carryAmount('10,000.00', 'PHP', 'VND'), '10,000'); eq(carryAmount('10,000', 'VND', 'PHP'), '10,000.00');
+        eq(carryAmount('10.000', 'KWD', 'PHP'), '10.00'); eq(carryAmount('10,000.50', 'PHP', 'VND'), '10,000.50');
+      });
       eq(amountLabel(B(1500), 'JPY', EN_NUM), '\u00A51,500 (JPY)');
       eq(amountLabel(B(500000), 'VND', EN_NUM), '500,000\u00A0\u20AB (VND)');
       eq(amountLabel(B(2000), 'USD', EN_NUM), 'US$20.00 (USD)');
@@ -2580,7 +2519,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       eq(f(123456, B('10000000000')), '1000 x 0.012346');           // 0.0000123456: per 1,000
       eq(f(1, B('10000000')), '1000000 x 0.1');
       eq(f(12345678, 1000), '12,345.7');
-      eq(f(25, 10, ID_NUM), '2,5'); eq(f(30000, 1, ID_NUM), '30.000');
+      eq(f(25, 10, DOT_NUM), '2,5'); eq(f(30000, 1, DOT_NUM), '30.000');
       // Never fewer than 4 significant digits when the value has them, never more than 3 trailing zeros
       ORDER.forEach(function (a) { ORDER.forEach(function (b) {
         var txt = formatRate(crossRate(FIX, a, b)).text, digits = txt.replace(/\D/g, '').replace(/^0+/, '');
@@ -2804,13 +2743,13 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     });
 
     /* ---------- the UX review fixes ---------- */
-    tc('TC-38', 'Indonesian and Vietnamese number style: dot for thousands, comma for decimals (F-01, F-02)', function () {
-      eq(parseAmount('1.500,50', 'PHP', ID_NUM).minor, 150050); eq(parseAmount('12,50', 'USD', ID_NUM).minor, 1250);
-      eq(parseAmount('12.50', 'USD', ID_NUM).minor, 1250);   // a keypad that only offers "."
-      var p = parseAmount('1,500', 'USD', ID_NUM); eq(p.err, 'tooMany'); eq(p.guess, '1.500');   // no silent 1,500 for 1.5
-      eq(parseAmount('1.500', 'PHP', ID_NUM).minor, 150000); eq(parseAmount('20.000.000', 'VND', ID_NUM).minor, 20000000);
-      eq(parseAmount('Rp150.000', 'IDR', ID_NUM).minor, 150000);
-      eq(formatMinor(B(123456), 2, ID_NUM), '1.234,56'); eq(amountLabel(B(150000), 'IDR', ID_NUM), 'Rp150.000 (IDR)');
+    tc('TC-38', 'Dot for thousands, comma for decimals: pasted or previously saved amounts (F-01, F-02)', function () {
+      eq(parseAmount('1.500,50', 'PHP', DOT_NUM).minor, 150050); eq(parseAmount('12,50', 'USD', DOT_NUM).minor, 1250);
+      eq(parseAmount('12.50', 'USD', DOT_NUM).minor, 1250);   // a keypad that only offers "."
+      var p = parseAmount('1,500', 'USD', DOT_NUM); eq(p.err, 'tooMany'); eq(p.guess, '1.500');   // no silent 1,500 for 1.5
+      eq(parseAmount('1.500', 'PHP', DOT_NUM).minor, 150000); eq(parseAmount('20.000.000', 'VND', DOT_NUM).minor, 20000000);
+      eq(parseAmount('Rp150.000', 'IDR', DOT_NUM).minor, 150000);
+      eq(formatMinor(B(123456), 2, DOT_NUM), '1.234,56'); eq(amountLabel(B(150000), 'IDR', DOT_NUM), 'Rp150.000 (IDR)');
     });
     tc('TC-39', 'First visit: the first currency follows the browser\u2019s region; PH and unknown regions stay on PHP (F-14)', function () {
       eq(localeBase(['ja-JP']), 'JPY'); eq(localeBase(['ja']), 'JPY'); eq(localeBase(['id-ID']), 'IDR'); eq(localeBase(['vi-VN']), 'VND');
@@ -2820,8 +2759,8 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       eq(defaultGroupsFor('JPY').fav[0], 'PHP', 'PHP leads the favorites');
     });
     tc('TC-40', 'Languages: picked from the browser, complete, same placeholders, local dates (F-03)', function () {
-      eq(pickLang(['ja-JP', 'en']), 'ja'); eq(pickLang(['in-ID']), 'id'); eq(pickLang(['fil-PH', 'ja']), 'fil'); eq(pickLang(['tl']), 'fil'); eq(pickLang(['ms-MY', 'ja']), 'en');
-      eq(pickLang(['zh-TW', 'vi']), 'vi'); eq(pickLang([null, 'th-TH']), 'th'); eq(pickLang(['de']), 'en');
+      eq(pickLang(['ja-JP', 'en']), 'ja'); eq(pickLang(['id-ID', 'th']), 'th'); eq(pickLang(['fil-PH', 'ja']), 'fil'); eq(pickLang(['tl']), 'fil'); eq(pickLang(['ms-MY', 'ja']), 'ms');
+      eq(pickLang(['zh-TW', 'vi']), 'en'); eq(pickLang([null, 'th-TH']), 'th'); eq(pickLang(['de']), 'en');
       var keys = Object.keys(STRINGS.en), ph = function (x) { return (x.match(/\{\w+\}/g) || []).sort().join(' '); };
       LANGS.forEach(function (l) {
         keys.forEach(function (k) {
@@ -2866,20 +2805,25 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
         var lines = txt.split('\n');
         eq(lines[0], '\u20B11,000.00 (PHP) is about:'); eq(lines[1], '\u2248 \u00A52,500 (JPY)'); eq(lines.length, 7);
         eq(lines[6], 'Frankfurter rates, 19 Dec 2026. Reference rates, not bank rates.');
+        var one = shareText(B(100000), 'PHP', defaultGroups(), FIX, 'Frankfurter', '2026-12-19', '', 'thb').split('\n');
+        eq(one.length, 3, 'only the row Find shows'); yes(one[1].indexOf('(THB)') > 0, 'THB');
+        yes(shareText(B(100000), 'PHP', defaultGroups(), FIX, 'Frankfurter', '2026-12-19', '', 'won').indexOf('(KRW)') > 0, 'a match outside Favorites');
       });
     });
     tc('TC-45', 'Start over keeps the currency order and can be undone (F-05)', function () {
-      var keep = snapshot();
+      var keep = snapshot(), keepFind = state.find;
       try {
+        setFind('won');
         state.groups = reorder(defaultGroupsFor('USD'), 'KRW', null, false, 'fav');
         state.base = 'USD'; state.amount = '25'; elBase.value = 'USD'; elAmount.value = '25';
         startOver();
         eq(state.base, firstBase); eq(state.amount, defaultAmount(firstBase)); yes(state.groups.fav.indexOf('KRW') >= 0, 'KRW is still a favorite');
+        eq(state.find, ''); eq(elFind.value, '', 'Find is empty');
         yes(!elToast.hidden && !elToastUndo.hidden, 'Undo is shown');
         elToastUndo.click();
-        eq(state.base, 'USD'); eq(state.amount, '25'); yes(elToast.hidden, 'the toast closed');
+        eq(state.base, 'USD'); eq(state.amount, '25'); eq(elFind.value, 'won'); yes(elToast.hidden, 'the toast closed');
       } finally {
-        hideToast(); restore(keep);
+        hideToast(); setFind(keepFind); restore(keep);
       }
     });
     tc('TC-46', 'Rows keep their table roles for screen readers in every layout (F-18)', function () {
@@ -2887,6 +2831,20 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       eq(tr.getAttribute('role'), 'row'); eq(tr.cells[0].getAttribute('role'), 'rowheader');
       for (var i = 1; i < tr.cells.length; i++) { eq(tr.cells[i].getAttribute('role'), 'cell', 'cell ' + i); }
       eq(APP.querySelector('.pb-table').getAttribute('role'), 'table');
+    });
+
+    tc('TC-47', 'Choosing a language converts from its country\u2019s currency', function () {
+      var keep = snapshot(), keepLang = lang, keepSaved = storage.get(KEY_LANG);
+      try {
+        LANGS.forEach(function (l) { yes(CURRENCIES.hasOwnProperty(LANG_CURRENCY[l]), l + ' has no currency'); });
+        ['ja', 'th', 'ms', 'fil', 'en'].forEach(function (l) {
+          lang = l === 'en' ? 'fil' : 'en';   // setLang ignores the language already in use
+          setLang(l); eq(state.base, LANG_CURRENCY[l], l); eq(elBase.value, LANG_CURRENCY[l], l + ' list');
+        });
+      } finally {
+        setLang(keepLang); restore(keep);
+        if (keepSaved === null) { storage.remove(KEY_LANG); } else { storage.set(KEY_LANG, keepSaved); }
+      }
     });
 
     return (async function () {

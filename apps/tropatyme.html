@@ -32,6 +32,8 @@
 <!-- Standalone page only. Leave this out if you paste the app into another page. -->
 <style>
   body { margin: 0; background: #f2f1eb; }
+  /* iPhone and iPad: follow Settings > Accessibility > Larger Text. Every size in the app is in rem, so it all scales. */
+  @supports (font: -apple-system-body) and (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
 </style>
 
 <!-- BEGIN TropaTyme style -->
@@ -86,36 +88,36 @@
     /* Type: system fonts only, sizes in rem so the browser's text-size setting still works */
     --tt-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
     --tt-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-    --tt-fs-xs: .75rem;    /* 12: header and footer lines (13 on touch screens) */
-    --tt-fs-sm: .8125rem;  /* 13: helper text, table labels (14 on touch screens) */
-    --tt-fs-md: .875rem;   /* 14: body, labels (16 on touch screens) */
-    --tt-fs-lg: 1rem;      /* 16: field values, names (17 on touch screens) */
-    --tt-fs-xl: 1.125rem;  /* 18: page title, section headings, payment amounts */
-    --tt-fs-2xl: 1.375rem; /* 22: each person's share */
+    /* Sizes and spacing match TiempoMano */
+    --tt-fs-xs: .875rem;   /* 14: helper text under the header and in the footer */
+    --tt-fs-sm: .9375rem;  /* 15: helper text, buttons, table labels */
+    --tt-fs-md: 1rem;      /* 16: body, labels, field values */
+    --tt-fs-lg: 1.125rem;  /* 18: section headings, names */
+    --tt-fs-xl: 1.375rem;  /* 22: page title, payment amounts */
+    --tt-fs-2xl: 1.5rem;   /* 24: each person's share */
     --tt-lh: 1.4;
     --tt-lh-tight: 1.2;
 
     /* Space (4 px steps), radius, smallest control sizes, motion, one shadow */
-    --tt-1: .25rem; --tt-2: .5rem; --tt-3: .75rem; --tt-4: 1rem; --tt-5: 1.25rem; --tt-6: 1.5rem; --tt-7: 2rem;
+    --tt-1: .25rem; --tt-2: .5rem; --tt-3: .75rem; --tt-4: 1rem;
     --tt-r-sm: .375rem; --tt-r-md: .5rem; --tt-r-lg: .5rem;
-    --tt-target: 2rem;       /* 32 px: buttons (WCAG 2.2 asks for at least 24 px) */
-    --tt-target-sm: 1.75rem; /* 28 px: the header controls on a desktop */
-    --tt-control: 2.25rem;   /* 36 px: inputs */
+    --tt-target: 2.375rem;    /* 38 px: buttons (WCAG 2.2 asks for at least 24 px) */
+    --tt-target-sm: 2.125rem; /* 34 px: the header controls on a desktop */
+    --tt-control: 2.5rem;     /* 40 px: inputs */
     --tt-gutter: .5rem;
     --tt-dur: 150ms;
     --tt-raise: 0 .5rem 1.5rem rgb(31 41 51 / .16);
 
     box-sizing: border-box; container: tt-app / inline-size;
-    width: 100%; max-width: 64rem; margin: 0 auto;
-    padding: var(--tt-2) max(var(--tt-gutter), env(safe-area-inset-right)) var(--tt-7) max(var(--tt-gutter), env(safe-area-inset-left));
+    width: 100%; max-width: 80rem; margin: 0 auto;
+    padding: var(--tt-2) max(var(--tt-gutter), env(safe-area-inset-right)) var(--tt-4) max(var(--tt-gutter), env(safe-area-inset-left));
     background: var(--tt-bg); color: var(--tt-text); color-scheme: light; text-align: left;
     font: 400 var(--tt-fs-md) / var(--tt-lh) var(--tt-font);
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  /* Touch screens: nothing essential below 13 px, body text 16 px, every button at least 44 px tall */
+  /* Touch screens: every button at least 44 px tall */
   @media (pointer: coarse) {
-    .tt-app { --tt-fs-xs: .8125rem; --tt-fs-sm: .875rem; --tt-fs-md: 1rem; --tt-fs-lg: 1.0625rem;
-              --tt-target: 2.75rem; --tt-target-sm: 2.75rem; --tt-control: 2.75rem; }
+    .tt-app { --tt-target: 2.75rem; --tt-target-sm: 2.75rem; --tt-control: 2.75rem; }
   }
   @media (prefers-reduced-motion: reduce) { .tt-app { --tt-dur: 0s; } }
 
@@ -135,14 +137,14 @@
   .tt-app :focus-visible { outline: 3px solid var(--tt-focus); outline-offset: 2px; }
   .tt-app .tt-focus:focus { outline: 3px solid var(--tt-focus); outline-offset: 2px; }
   .tt-app .tt-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .tt-app .tt-ico { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .tt-app .tt-heading { display: flex; align-items: center; gap: var(--tt-3); margin: 0 0 var(--tt-3); font-size: var(--tt-fs-xl); line-height: var(--tt-lh-tight); overflow-wrap: anywhere; }
-  .tt-app .tt-subheading { margin: 0 0 var(--tt-2); font-size: var(--tt-fs-lg); line-height: var(--tt-lh-tight); }
+  .tt-app .tt-ico { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tt-app .tt-heading { display: flex; align-items: center; gap: var(--tt-3); margin: 0 0 var(--tt-3); font-size: var(--tt-fs-lg); line-height: var(--tt-lh-tight); overflow-wrap: anywhere; }
+  .tt-app .tt-subheading { margin: 0 0 var(--tt-2); font-size: var(--tt-fs-md); line-height: var(--tt-lh-tight); }
   .tt-app .tt-step,
   .tt-app .tt-number { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 700; font-variant-numeric: tabular-nums; }
   .tt-app .tt-step { width: 1.5rem; height: 1.5rem; background: var(--tt-primary); color: var(--tt-on-primary); font-size: var(--tt-fs-md); }
   .tt-app .tt-small { max-width: 65ch; margin: var(--tt-2) 0 0; font-size: var(--tt-fs-sm); color: var(--tt-muted); }
-  .tt-app .tt-intro { margin: calc(-1 * var(--tt-2)) 0 var(--tt-4); }
+  .tt-app .tt-intro { margin: calc(-1 * var(--tt-2)) 0 var(--tt-3); }
   .tt-app .tt-optional { font-weight: 400; color: var(--tt-muted); }
 
   /* ============================================================================================
@@ -151,10 +153,10 @@
 
   /* Buttons: secondary is the default; .tt-primary fills; .tt-remove is the destructive ghost. */
   .tt-app .tt-button {
-    display: inline-flex; align-items: center; justify-content: center; gap: var(--tt-2);
-    min-width: var(--tt-target); min-height: var(--tt-target); margin: 0; padding: var(--tt-2) var(--tt-4); cursor: pointer;
-    border: 1px solid var(--tt-primary); border-radius: var(--tt-r-md); background: var(--tt-field); color: var(--tt-primary-strong);
-    font-family: inherit; font-size: var(--tt-fs-md); font-weight: 600; line-height: var(--tt-lh-tight); text-align: center; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--tt-1);
+    min-width: var(--tt-target); min-height: var(--tt-target); margin: 0; padding: var(--tt-1) var(--tt-3); cursor: pointer;
+    border: 1px solid var(--tt-primary); border-radius: var(--tt-r-sm); background: var(--tt-field); color: var(--tt-primary-strong);
+    font-family: inherit; font-size: var(--tt-fs-sm); font-weight: 600; line-height: var(--tt-lh-tight); text-align: center; text-decoration: none;
     transition: background-color var(--tt-dur), border-color var(--tt-dur), color var(--tt-dur);
   }
   .tt-app .tt-button:hover { background: var(--tt-primary-soft); }
@@ -169,20 +171,22 @@
   .tt-app .tt-remove:hover { background: var(--tt-error-soft); }
   .tt-app .tt-remove:active { background: var(--tt-error-soft); }
   .tt-app .tt-remove .tt-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .tt-app .tt-actions { display: flex; flex-wrap: wrap; gap: var(--tt-2); margin: var(--tt-4) 0 0; }
+  .tt-app .tt-actions { display: flex; flex-wrap: wrap; gap: var(--tt-2); margin: var(--tt-3) 0 0; }
   .tt-app .tt-actions > .tt-button { flex: 1 1 11rem; }
 
   /* Fields */
   .tt-app .tt-label { display: block; margin: 0; font-size: var(--tt-fs-md); font-weight: 600; color: var(--tt-text); }
   .tt-app .tt-input {
-    display: block; width: 100%; min-width: 0; height: var(--tt-control); margin: 0; padding: var(--tt-2) var(--tt-3);
+    display: block; width: 100%; min-width: 0; height: var(--tt-control); margin: 0; padding: var(--tt-1) var(--tt-2);
     border: 1px solid var(--tt-edge); border-radius: var(--tt-r-sm); background: var(--tt-field); color: var(--tt-text);
-    font-family: inherit; font-size: var(--tt-fs-lg); font-weight: 400; line-height: var(--tt-lh-tight); scroll-margin-block: var(--tt-4) 6rem;
+    font-family: inherit; font-size: var(--tt-fs-md); font-weight: 400; line-height: var(--tt-lh-tight); scroll-margin-block: var(--tt-4) 6rem;
     transition: border-color var(--tt-dur), box-shadow var(--tt-dur);
   }
   .tt-app .tt-label + .tt-input,
   .tt-app .tt-label + .tt-peso,
   .tt-app select.tt-input { margin-top: var(--tt-1); }
+  /* iOS zooms the page into any field under 16 px */
+  @media (pointer: coarse) { .tt-app .tt-input { font-size: max(1rem, 16px); } }
   .tt-app .tt-input::placeholder { color: var(--tt-faint); opacity: 1; }
   .tt-app .tt-input:hover { border-color: var(--tt-text); }
   .tt-app .tt-input:focus-visible { border-color: var(--tt-focus); outline-offset: 0; }
@@ -190,13 +194,13 @@
   .tt-app .tt-input[aria-invalid="true"] { border-color: var(--tt-error); box-shadow: inset 0 0 0 1px var(--tt-error); }
   .tt-app select.tt-input { appearance: auto; }
   .tt-app .tt-peso { display: block; position: relative; }
-  .tt-app .tt-peso::before { content: "₱"; position: absolute; left: var(--tt-3); top: 0; line-height: var(--tt-control); color: var(--tt-muted); font-size: var(--tt-fs-lg); pointer-events: none; }
-  .tt-app .tt-peso .tt-input { padding-left: 2rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .tt-app .tt-peso::before { content: "₱"; position: absolute; left: var(--tt-2); top: 0; line-height: var(--tt-control); color: var(--tt-muted); font-size: var(--tt-fs-md); pointer-events: none; }
+  .tt-app .tt-peso .tt-input { padding-left: 1.75rem; text-align: right; font-variant-numeric: tabular-nums; }
   .tt-app .tt-error { display: flex; align-items: flex-start; gap: var(--tt-2); margin-top: var(--tt-1); color: var(--tt-error); font-size: var(--tt-fs-sm); font-weight: 600; }
   .tt-app .tt-error .tt-ico { margin-top: .15em; }
   .tt-app .tt-error span { min-width: 0; overflow-wrap: anywhere; }
   .tt-app .tt-check {
-    display: flex; align-items: center; gap: var(--tt-3); min-height: var(--tt-control); padding: var(--tt-2) var(--tt-3); cursor: pointer;
+    display: flex; align-items: center; gap: var(--tt-2); min-height: var(--tt-control); padding: var(--tt-1) var(--tt-2); cursor: pointer;
     border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-sm); background: var(--tt-field); line-height: var(--tt-lh-tight);
     transition: background-color var(--tt-dur), border-color var(--tt-dur);
   }
@@ -206,7 +210,7 @@
 
   /* Cards, notes, status */
   .tt-app .tt-card { container: tt-card / inline-size; margin: 0 0 var(--tt-3); padding: var(--tt-3); border: 1px solid var(--tt-line); border-radius: var(--tt-r-lg); background: var(--tt-surface); scroll-margin-top: var(--tt-3); }
-  .tt-app .tt-note { max-width: 65ch; margin: 0 0 var(--tt-4); padding: var(--tt-3) var(--tt-4); border: 1px solid var(--tt-line); border-left: .25rem solid var(--tt-info); border-radius: var(--tt-r-sm); background: var(--tt-info-soft); overflow-wrap: anywhere; }
+  .tt-app .tt-note { max-width: 65ch; margin: 0 0 var(--tt-3); padding: var(--tt-2) var(--tt-3); border: 1px solid var(--tt-line); border-left: .25rem solid var(--tt-info); border-radius: var(--tt-r-sm); background: var(--tt-info-soft); overflow-wrap: anywhere; }
   .tt-app .tt-note ul { margin: var(--tt-1) 0 0; padding-left: 1.25rem; }
   .tt-app .tt-note li + li { margin-top: var(--tt-2); }
   .tt-app .tt-note a { color: var(--tt-primary-strong); text-underline-offset: .16em; }
@@ -220,18 +224,18 @@
   .tt-app .tt-warnnote,
   .tt-app .tt-caution { border-left-color: var(--tt-warning); background: var(--tt-warning-soft); }
   .tt-app .tt-caution { display: block; margin: var(--tt-2) 0 0; padding: var(--tt-2) var(--tt-3); border: 0; border-left: .25rem solid var(--tt-warning); font-size: var(--tt-fs-sm); }
-  .tt-app .tt-status { position: relative; margin: var(--tt-4) 0 0; }
-  .tt-app .tt-status p { padding: var(--tt-3) var(--tt-4) var(--tt-3) 2.75rem; border: 1px solid var(--tt-line); border-radius: var(--tt-r-sm); background: var(--tt-field); overflow-wrap: anywhere; }
+  .tt-app .tt-status { position: relative; margin: var(--tt-3) 0 0; }
+  .tt-app .tt-status p { padding: var(--tt-2) var(--tt-3) var(--tt-2) 2.5rem; border: 1px solid var(--tt-line); border-radius: var(--tt-r-sm); background: var(--tt-field); font-size: var(--tt-fs-sm); overflow-wrap: anywhere; }
   .tt-app .tt-status p:empty { display: none; }
   .tt-app .tt-status p[data-state="ok"] { border-color: var(--tt-primary-line); background: var(--tt-primary-soft); }
   .tt-app .tt-status p[data-state="todo"] { border-color: var(--tt-warning); background: var(--tt-warning-soft); }
-  .tt-app .tt-status .tt-ico { display: none; position: absolute; left: var(--tt-3); top: var(--tt-3); }
+  .tt-app .tt-status .tt-ico { display: none; position: absolute; left: var(--tt-3); top: 0; bottom: 0; margin-block: auto; }
   .tt-app .tt-status p[data-state="ok"] ~ .tt-status-ok { display: block; color: var(--tt-success); }
   .tt-app .tt-status p[data-state="todo"] ~ .tt-status-todo { display: block; color: var(--tt-warning); }
 
   /* Header and the two collapsed helpers */
   .tt-app .tt-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-1) var(--tt-3); margin: 0 0 var(--tt-2); padding: var(--tt-2) var(--tt-3); border-radius: var(--tt-r-md); background: var(--tt-primary); color: var(--tt-on-primary); }
-  .tt-app .tt-logo { width: 1.5rem; height: 1.5rem; }
+  .tt-app .tt-logo { width: 1.875rem; height: 1.875rem; }
   .tt-app .tt-brand { display: grid; flex: 1 1 10rem; min-width: 0; }
   /* Capped by the screen width so very large text still fits a phone; it can break as a last resort. */
   .tt-app .tt-title { min-width: 0; font-size: min(var(--tt-fs-xl), 11vw); line-height: var(--tt-lh-tight); font-weight: 700; overflow-wrap: anywhere; }
@@ -242,6 +246,7 @@
   .tt-app .tt-header .tt-button { min-width: var(--tt-target-sm); min-height: var(--tt-target-sm); padding: 2px var(--tt-2); gap: var(--tt-1); border-color: var(--tt-on-primary); border-radius: var(--tt-r-sm); background: transparent; color: var(--tt-on-primary); font-size: var(--tt-fs-sm); }
   .tt-app .tt-header .tt-button:hover { background: var(--tt-primary-strong); }
   .tt-app .tt-header :focus-visible { outline-color: var(--tt-on-primary); }
+  @container tt-app (max-width: 27rem) { .tt-app .tt-lang > .tt-ico { display: none; } .tt-app .tt-head-tools { gap: var(--tt-1); } }
   .tt-app .tt-tools { margin: 0 0 var(--tt-3); border: 1px solid var(--tt-line); border-radius: var(--tt-r-lg); background: var(--tt-surface); }
   .tt-app .tt-tools > .tt-help + .tt-help { border-top: 1px solid var(--tt-line); }
   .tt-app .tt-help > summary { display: flex; align-items: center; gap: var(--tt-2); min-height: calc(var(--tt-control) + .25rem); padding: var(--tt-1) var(--tt-3); cursor: pointer; list-style: none; font-weight: 600; color: var(--tt-primary-strong); }
@@ -252,8 +257,8 @@
   .tt-app .tt-help > :not(summary) { margin-inline: var(--tt-3); }
   .tt-app .tt-help[open] { padding-bottom: var(--tt-3); }
   .tt-app .tt-help p { margin-top: var(--tt-3); max-width: 65ch; }
-  .tt-app .tt-help h2 { margin-top: var(--tt-5); }
-  .tt-app .tt-help .tt-answer { margin-top: var(--tt-3); padding: var(--tt-3) var(--tt-4); border-radius: var(--tt-r-sm); background: var(--tt-primary-soft); }
+  .tt-app .tt-help h2 { margin-top: var(--tt-4); }
+  .tt-app .tt-help .tt-answer { margin-top: var(--tt-3); padding: var(--tt-2) var(--tt-3); border-radius: var(--tt-r-sm); background: var(--tt-primary-soft); }
   .tt-app .tt-steps { list-style: none; margin: var(--tt-3) 0 0; padding: 0; counter-reset: tt-step; }
   .tt-app .tt-steps li { position: relative; min-height: 1.75rem; margin: 0 0 var(--tt-3); padding-left: 2.5rem; counter-increment: tt-step; max-width: 65ch; }
   .tt-app .tt-steps li::before { content: counter(tt-step); position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--tt-primary-soft); color: var(--tt-primary-strong); font-size: var(--tt-fs-sm); font-weight: 700; line-height: 1.75rem; text-align: center; }
@@ -269,7 +274,7 @@
   .tt-app .tt-faq[open] summary::after { transform: rotate(-135deg); }
   .tt-app .tt-faq summary:focus-visible { outline-offset: -3px; }
   .tt-app .tt-faq p { margin: 0; padding: 0 var(--tt-3) var(--tt-3); }
-  .tt-app .tt-samples h2 { margin-block: var(--tt-4) var(--tt-2); font-size: var(--tt-fs-sm); font-weight: 600; color: var(--tt-muted); }
+  .tt-app .tt-samples h2 { margin-block: var(--tt-3) var(--tt-2); font-size: var(--tt-fs-sm); font-weight: 600; color: var(--tt-muted); }
   .tt-app .tt-samples .tt-small { margin-top: var(--tt-3); }
   .tt-app .tt-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--tt-2); }
   .tt-app .tt-choice { justify-content: flex-start; gap: var(--tt-3); min-height: calc(var(--tt-control) + .5rem); padding: var(--tt-1) var(--tt-3); border-color: var(--tt-line-strong); text-align: left; color: var(--tt-text); }
@@ -277,9 +282,9 @@
 
   /* Step 1 */
   .tt-app .tt-expense,
-  .tt-app .tt-amounts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tt-4); align-items: start; }
-  .tt-app .tt-switch { margin-top: var(--tt-4); }
-  .tt-app .tt-group { min-width: 0; margin: var(--tt-4) 0 0; padding: 0 var(--tt-4) var(--tt-4); border: 1px solid var(--tt-line); border-radius: var(--tt-r-md); }
+  .tt-app .tt-amounts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tt-3); align-items: start; }
+  .tt-app .tt-switch { margin-top: var(--tt-3); }
+  .tt-app .tt-group { min-width: 0; margin: var(--tt-3) 0 0; padding: 0 var(--tt-3) var(--tt-3); border: 1px solid var(--tt-line); border-radius: var(--tt-r-md); }
   .tt-app .tt-group legend { padding: 0 var(--tt-2); font-weight: 700; color: var(--tt-primary-strong); }
   .tt-app .tt-group .tt-amounts { margin-top: var(--tt-1); }
   /* How to split the service charge, the promo and the fees: the choice stays folded and its summary names the current one. */
@@ -323,31 +328,31 @@
   .tt-app .tt-more .tt-chev { margin-left: auto; transition: transform var(--tt-dur); }
   .tt-app .tt-more[open] .tt-chev { transform: rotate(180deg); }
   .tt-app .tt-more-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tt-3); padding: 0 var(--tt-3) var(--tt-3); }
-  .tt-app .tt-undo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tt-2) var(--tt-3); margin: 0 0 var(--tt-3); padding: var(--tt-2) var(--tt-2) var(--tt-2) var(--tt-4); border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-md); background: var(--tt-field); }
-  .tt-app .tt-collect { margin: var(--tt-4) 0 0; }
-  .tt-app .tt-empty { margin: 0 0 var(--tt-3); padding: var(--tt-4); border: 1px dashed var(--tt-edge); border-radius: var(--tt-r-md); text-align: center; }
+  .tt-app .tt-undo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tt-2) var(--tt-3); margin: 0 0 var(--tt-3); padding: var(--tt-2) var(--tt-2) var(--tt-2) var(--tt-3); border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-md); background: var(--tt-field); }
+  .tt-app .tt-collect { margin: var(--tt-3) 0 0; }
+  .tt-app .tt-empty { margin: 0 0 var(--tt-3); padding: var(--tt-3); border: 1px dashed var(--tt-edge); border-radius: var(--tt-r-md); text-align: center; }
   .tt-app #tt-add { margin-top: var(--tt-1); }
 
   /* Calculate bar: sticks to the bottom of the screen while the form is on screen (small screens only) */
-  .tt-app .tt-bar { position: sticky; bottom: 0; z-index: 2; margin: var(--tt-4) calc(-1 * max(var(--tt-gutter), env(safe-area-inset-right))) 0 calc(-1 * max(var(--tt-gutter), env(safe-area-inset-left))); padding: var(--tt-3) max(var(--tt-gutter), env(safe-area-inset-right)) calc(var(--tt-3) + env(safe-area-inset-bottom)) max(var(--tt-gutter), env(safe-area-inset-left)); border-top: 1px solid var(--tt-line-strong); background: var(--tt-bg); box-shadow: var(--tt-raise); }
-  .tt-app .tt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-2) var(--tt-4); }
+  .tt-app .tt-bar { position: sticky; bottom: 0; z-index: 2; margin: var(--tt-3) calc(-1 * max(var(--tt-gutter), env(safe-area-inset-right))) 0 calc(-1 * max(var(--tt-gutter), env(safe-area-inset-left))); padding: var(--tt-3) max(var(--tt-gutter), env(safe-area-inset-right)) calc(var(--tt-3) + env(safe-area-inset-bottom)) max(var(--tt-gutter), env(safe-area-inset-left)); border-top: 1px solid var(--tt-line-strong); background: var(--tt-bg); box-shadow: var(--tt-raise); }
+  .tt-app .tt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-2) var(--tt-3); }
   .tt-app .tt-bar .tt-wide { flex: 1 1 12rem; width: auto; }
   .tt-app .tt-preview { display: flex; flex-direction: column; margin: 0; line-height: var(--tt-lh-tight); color: var(--tt-muted); font-size: var(--tt-fs-sm); }
   .tt-app .tt-preview strong { color: var(--tt-text); font-size: var(--tt-fs-lg); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .tt-app .tt-layout:has(#tt-result:not([hidden])) .tt-preview { display: none; }
   /* A short screen (a phone on its side, the on-screen keyboard, 200% zoom) has no room for a fixed bar. */
   @media (max-height: 38.99rem) {
-    .tt-app .tt-bar { position: static; margin: var(--tt-4) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    .tt-app .tt-bar { position: static; margin: var(--tt-3) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
   }
 
   /* Result */
-  .tt-app .tt-result { margin-top: var(--tt-4); }
-  .tt-app .tt-edit { margin: calc(-1 * var(--tt-2)) 0 var(--tt-4); }
-  .tt-app .tt-total { display: flex; align-items: center; margin: 0 0 var(--tt-4); padding: var(--tt-3) var(--tt-4); border: 1px solid var(--tt-line); border-left: .375rem solid var(--tt-accent); border-radius: var(--tt-r-sm); background: var(--tt-field); font-size: var(--tt-fs-lg); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .tt-app .tt-suggest { margin: 0 0 var(--tt-5); padding: var(--tt-4); border: 1px solid var(--tt-primary-line); border-radius: var(--tt-r-md); background: var(--tt-primary-soft); }
+  .tt-app .tt-result { margin-top: var(--tt-3); }
+  .tt-app .tt-edit { margin: calc(-1 * var(--tt-2)) 0 var(--tt-3); }
+  .tt-app .tt-total { display: flex; align-items: center; margin: 0 0 var(--tt-3); padding: var(--tt-2) var(--tt-3); border: 1px solid var(--tt-line); border-left: .375rem solid var(--tt-accent); border-radius: var(--tt-r-sm); background: var(--tt-field); font-size: var(--tt-fs-lg); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .tt-app .tt-suggest { margin: 0 0 var(--tt-4); padding: var(--tt-3); border: 1px solid var(--tt-primary-line); border-radius: var(--tt-r-md); background: var(--tt-primary-soft); }
   .tt-app .tt-suggest .tt-small { margin: 0 0 var(--tt-2); }
   .tt-app .tt-payments { list-style: none; margin: 0; padding: 0; }
-  .tt-app .tt-payments li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--tt-1) var(--tt-3); margin: 0; padding: var(--tt-3) 0; overflow-wrap: anywhere; }
+  .tt-app .tt-payments li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--tt-1) var(--tt-3); margin: 0; padding: var(--tt-2) 0; overflow-wrap: anywhere; }
   .tt-app .tt-payments li + li { border-top: 1px solid var(--tt-primary-line); }
   .tt-app .tt-payments li > span { min-width: 0; }
   .tt-app .tt-amount { text-align: right; font-size: var(--tt-fs-xl); font-weight: 700; color: var(--tt-primary-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -355,7 +360,7 @@
   .tt-app .tt-table { position: relative; display: block; width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
   .tt-app .tt-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tt-app .tt-table tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tt-3); }
-  .tt-app .tt-table tr { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--tt-3); min-width: 0; padding: var(--tt-3) var(--tt-4); border: 1px solid var(--tt-line); border-radius: var(--tt-r-md); background: var(--tt-field); }
+  .tt-app .tt-table tr { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--tt-3); min-width: 0; padding: var(--tt-2) var(--tt-3); border: 1px solid var(--tt-line); border-radius: var(--tt-r-md); background: var(--tt-field); }
   .tt-app .tt-table th,
   .tt-app .tt-table td { padding: var(--tt-1) 0; background: transparent; color: var(--tt-text); vertical-align: top; }
   .tt-app .tt-table tbody th { grid-column: 1; grid-row: 1; align-self: center; font-size: var(--tt-fs-lg); text-align: left; overflow-wrap: anywhere; }
@@ -389,16 +394,16 @@
   .tt-app .tt-cell-value { flex: none; display: inline-flex; align-items: center; gap: var(--tt-1); white-space: nowrap; }
   .tt-app .tt-table td:last-child .tt-cell-value { flex: 0 1 auto; white-space: normal; text-align: left; }
   .tt-app .tt-result > .tt-note,
-  .tt-app .tt-result > .tt-small { margin-top: var(--tt-4); }
-  .tt-app #tt-breakdown { max-width: 65ch; margin: var(--tt-4) 0 0; padding: var(--tt-3) var(--tt-4); border-left: .25rem solid var(--tt-info); border-radius: var(--tt-r-sm); background: var(--tt-info-soft); color: var(--tt-text); font-size: var(--tt-fs-md); }
+  .tt-app .tt-result > .tt-small { margin-top: var(--tt-3); }
+  .tt-app #tt-breakdown { max-width: 65ch; margin: var(--tt-3) 0 0; padding: var(--tt-2) var(--tt-3); border-left: .25rem solid var(--tt-info); border-radius: var(--tt-r-sm); background: var(--tt-info-soft); color: var(--tt-text); font-size: var(--tt-fs-md); }
   .tt-app #tt-rounding { color: var(--tt-muted); }
-  .tt-app .tt-placeholder { display: none; padding: var(--tt-6) var(--tt-4); border: 1px dashed var(--tt-edge); border-radius: var(--tt-r-lg); text-align: center; color: var(--tt-muted); }
+  .tt-app .tt-placeholder { display: none; padding: var(--tt-4) var(--tt-3); border: 1px dashed var(--tt-edge); border-radius: var(--tt-r-lg); text-align: center; color: var(--tt-muted); }
   .tt-app .tt-placeholder .tt-ico { width: 2rem; height: 2rem; margin-bottom: var(--tt-2); color: var(--tt-primary); }
   .tt-app .tt-placeholder .tt-subheading { color: var(--tt-text); }
   .tt-app .tt-placeholder p { max-width: 28em; margin-inline: auto; }
 
   /* Sample receipt: a paper look is useful here, because the person compares it with the form */
-  .tt-app .tt-receipt { max-width: 28rem; margin: 0 0 var(--tt-4); padding: var(--tt-4); background: var(--tt-field); border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-sm); font: 400 var(--tt-fs-sm) / 1.45 var(--tt-mono); font-variant-numeric: tabular-nums; }
+  .tt-app .tt-receipt { max-width: 28rem; margin: 0 0 var(--tt-3); padding: var(--tt-3); background: var(--tt-field); border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-sm); font: 400 var(--tt-fs-sm) / 1.45 var(--tt-mono); font-variant-numeric: tabular-nums; }
   .tt-app .tt-receipt p { margin: 0; text-align: center; }
   .tt-app .tt-receipt h2 { margin: 0; font-size: var(--tt-fs-md); text-align: center; letter-spacing: .06em; text-transform: none; color: var(--tt-text); }
   .tt-app .tt-receipt ul { list-style: none; margin: var(--tt-3) 0 0; padding: var(--tt-2) 0 0; border-top: 1px dashed var(--tt-edge); }
@@ -408,30 +413,32 @@
   .tt-app .tt-receipt .tt-sum { font-weight: 700; }
   .tt-app .tt-receipt .tt-due { margin-top: var(--tt-2); font-size: var(--tt-fs-md); font-weight: 700; }
   .tt-app .tt-receipt summary { min-height: var(--tt-target); margin-top: var(--tt-3); padding: var(--tt-2) 0; border-top: 1px dashed var(--tt-edge); cursor: pointer; font-weight: 700; color: var(--tt-primary-strong); }
-  .tt-app .tt-receipt .tt-jump { display: flex; width: 100%; margin-top: var(--tt-2); font-family: var(--tt-font); }
   .tt-app .tt-receipt .tt-how { margin-top: var(--tt-3); padding: var(--tt-2) var(--tt-3); border-radius: var(--tt-r-sm); background: var(--tt-primary-soft); text-align: left; font-family: var(--tt-font); }
 
   /* Share sheet */
-  .tt-app .tt-sheet { width: min(100% - var(--tt-5), 48rem); max-height: 90vh; max-height: 90dvh; padding: var(--tt-4); border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-lg); overflow: auto; background: var(--tt-surface); color: var(--tt-text); box-shadow: var(--tt-raise); }
+  .tt-app .tt-sheet { width: min(100% - 1.25rem, 48rem); max-height: 90vh; max-height: 90dvh; padding: var(--tt-3); border: 1px solid var(--tt-line-strong); border-radius: var(--tt-r-lg); overflow: auto; background: var(--tt-surface); color: var(--tt-text); box-shadow: var(--tt-raise); }
   .tt-app .tt-confirm { width: min(100% - 1.5rem, 26rem); }
   .tt-app .tt-sheet::backdrop { background: var(--tt-scrim); }
   .tt-app .tt-sheet img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--tt-line); border-radius: var(--tt-r-sm); }
   .tt-app .tt-sheet .tt-label { margin: var(--tt-2) 0 0; }
   .tt-app .tt-sheet textarea { height: 50vh; font-family: var(--tt-mono); font-size: var(--tt-fs-sm); line-height: var(--tt-lh); resize: vertical; }
   .tt-app #tt-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-  .tt-app .tt-foot { display: grid; gap: 2px; margin: var(--tt-4) 0 0; text-align: center; }
+  .tt-app .tt-foot { display: grid; gap: 2px; margin: var(--tt-3) 0 0; text-align: center; }
   .tt-app .tt-foot .tt-small { max-width: none; margin: 0; font-size: var(--tt-fs-xs); }
   .tt-app .tt-foot a { color: var(--tt-primary-strong); text-underline-offset: .15em; }
   .tt-app .tt-footer { white-space: pre-line; } /* one sentence per line */
   .tt-app .tt-old p + p { margin-top: var(--tt-2); }
+  /* The app was running when it broke, so the language is known: show only that one. */
+  .tt-app[lang="fil"] #tt-old-broke [lang="en"], .tt-app:not([lang="fil"]) #tt-old-broke [lang="fil"] { display: none; }
 
   /* ============================================================================================
      4. LAYOUT (mobile first; breakpoints follow the width of the app or card, not the screen)
      ============================================================================================ */
   .tt-app .tt-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--tt-3); }
 
+  @container tt-app (min-width: 46rem) { .tt-app .tt-card { padding: var(--tt-4); } }
+
   @container tt-app (min-width: 36rem) {
-    .tt-app .tt-card { padding: var(--tt-4); }
     /* Wide enough for the description to sit beside the name, as in PesoBryde */
     .tt-app .tt-brand { display: flex; align-items: center; gap: var(--tt-3); }
   }
@@ -449,7 +456,7 @@
     .tt-app .tt-remove .tt-btn-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   }
   @container tt-card (min-width: 36rem) {
-    .tt-app .tt-money { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tt-app .tt-money:has(> .tt-pay) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .tt-app .tt-table tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   /* "Pays" gets a row of its own until there is room for three boxes, so its longer choices aren't cut off. */
@@ -458,6 +465,15 @@
   }
   @container tt-card (max-width: 15rem) {
     .tt-app .tt-money { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* A phone with very large text: amounts, words and buttons break instead of running off the side */
+  @container tt-app (max-width: 12rem) {
+    .tt-app p, .tt-app h1, .tt-app h2, .tt-app h3, .tt-app b, .tt-app strong, .tt-app small, .tt-app legend, .tt-app summary, .tt-app .tt-label, .tt-app .tt-check { min-width: 0; overflow-wrap: anywhere; }
+    .tt-app .tt-button { min-width: 0; max-width: 100%; padding-inline: var(--tt-1); }
+    .tt-app .tt-button span, .tt-app .tt-check span, .tt-app summary span { min-width: 0; overflow-wrap: anywhere; }
+    .tt-app .tt-amount, .tt-app .tt-nowrap, .tt-app .tt-share-value, .tt-app .tt-cell-value { flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    .tt-app .tt-payments li { grid-template-columns: minmax(0, 1fr); }
   }
 
   /* Two columns: the form on the left, the answer beside it */
@@ -471,7 +487,7 @@
     .tt-app .tt-layout > .tt-result { margin-top: 0; }
     .tt-app .tt-layout > .tt-placeholder { display: block; }
     .tt-app #tt-result:not([hidden]) ~ .tt-placeholder { display: none; }
-    .tt-app .tt-bar { position: static; margin: var(--tt-4) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    .tt-app .tt-bar { position: static; margin: var(--tt-3) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
     .tt-app .tt-edit { display: none; }
   }
 </style>
@@ -536,7 +552,7 @@
   </noscript>
   <div class="tt-note tt-bad tt-old" id="tt-old" role="alert" hidden>
     <p id="tt-old-too-old"><b>TropaTyme can’t run in this browser.</b> Open the link in Chrome or another up-to-date browser, or update this one.<br><span lang="fil"><b>Hindi gumagana ang TropaTyme sa browser na ito.</b> Buksan ang link sa Chrome o sa ibang bagong browser, o i-update ang browser na ito.</span></p>
-    <p id="tt-old-broke" hidden><b>Something went wrong on this page.</b> Reload it and try again. If it keeps happening, open the link in Chrome or update your browser.<br><span lang="fil"><b>Nagka-problema ang pahinang ito.</b> I-reload ito at subukan ulit. Kung mangyari ulit, buksan ang link sa Chrome o i-update ang browser.</span></p>
+    <p id="tt-old-broke" hidden><span lang="en"><b>Something went wrong on this page.</b> Reload it and try again. If it keeps happening, open the link in Chrome or update your browser.</span><span lang="fil"><b>Nagka-problema ang pahinang ito.</b> I-reload ito at subukan ulit. Kung mangyari ulit, buksan ang link sa Chrome o i-update ang browser.</span></p>
   </div>
   <div class="tt-note" id="tt-selftest" hidden></div>
 
@@ -772,7 +788,7 @@
       <h2 class="tt-heading tt-focus" id="tt-h-result" aria-describedby="tt-result-total" tabindex="-1"><span class="tt-step">3</span> <span id="tt-result-title">Your bill split</span></h2>
       <a class="tt-button tt-edit" href="#tt-h-expense"><svg class="tt-ico" aria-hidden="true" focusable="false"><use href="#tt-i-pencil"/></svg><span>Change the bill</span></a>
       <p class="tt-total" id="tt-result-total"></p>
-      <p class="tt-note tt-warnnote" id="tt-mismatch" hidden></p>
+      <div class="tt-note tt-warnnote" id="tt-mismatch" hidden></div>
       <section class="tt-suggest" aria-labelledby="tt-h-payments">
         <h3 class="tt-subheading" id="tt-h-payments">Who pays whom</h3>
         <p class="tt-small" id="tt-suggest-note">Here’s one way to settle up so everyone covers their share.</p>
@@ -864,8 +880,7 @@ TropaTyme does not send payments.</p>
   var ok = typeof window.BigInt === "function" && typeof window.Set === "function" && typeof Object.assign === "function" &&
     typeof Array.from === "function" && typeof String.prototype.padStart === "function" && typeof String.prototype.normalize === "function" &&
     typeof Element.prototype.replaceChildren === "function" && typeof Element.prototype.closest === "function" &&
-    !!proto && typeof proto.showModal === "function" &&
-    !!window.HTMLFormElement && typeof window.HTMLFormElement.prototype.requestSubmit === "function";
+    !!proto && typeof proto.showModal === "function";
   if (!ok) {
     app.setAttribute("data-unsupported", "true");
     show(false);
@@ -885,6 +900,10 @@ TropaTyme does not send payments.</p>
 
   var MAX_AMOUNT = 100000000000; // ₱1,000,000,000.00
   var MAX_PEOPLE = 20;
+  // Limits for the warnings. None of them blocks a split.
+  var HIGH_CHARGE_PERCENT = 20; // a service charge this large, when the receipt's was not typed, is worth a second look
+  var ROUND_OFF = 100; // centavos: receipts may round a total down by this much
+  var TINY_SHARE = 100; // centavos: someone still sharing who pays less than this
 
   /* ---------- Language: the English sentence is the key ---------- */
 
@@ -983,7 +1002,6 @@ TropaTyme does not send payments.</p>
     "On a phone, you can also press and hold the picture to save or share it.": "Sa phone, puwede ring pindutin nang matagal ang larawan para i-save o i-share.",
     "Copying didn’t work here. Select the text and copy it.": "Hindi makakopya rito. Piliin ang text at kopyahin.",
     "Receipt details": "Detalye ng resibo",
-    "See the split": "Tingnan ang hatian",
     // Sample receipt
     "Basilio, PWD": "Basilio, may PWD discount",
     "Grilled Bangus": "Inihaw na bangus",
@@ -1105,6 +1123,7 @@ TropaTyme does not send payments.</p>
     "Extra and fixed amounts add up to {0} more than the bill.": "Lampas ng {0} sa bayarin ang kabuuan ng mga dagdag at tiyak na parte.",
     "There is still {0} to assign. Select someone to share the rest or adjust the amounts.": "May {0} pang walang kahati. Pumili ng hahati sa natira o ayusin ang mga halaga.",
     "The fixed amounts add up to {0} more than the bill.": "Lampas ng {0} sa bayarin ang kabuuan ng mga tiyak na parte.",
+    "The extra or fixed amounts already cover the whole bill, leaving nothing for {0}. Lower an amount, or set Pays to Nothing: treated (libre) for anyone who shouldn’t pay.": "Sakop na ng mga dagdag o tiyak na halaga ang buong bayarin, kaya walang natira sa hati ng: {0}. Babaan ang halaga, o piliin sa Babayaran ang Wala: libre siya para sa hindi dapat magbayad.",
     "The total cost can't be more than {0}.": "Hindi puwedeng lumampas sa {0} ang kabuuang bayarin.",
     "Enter an amount like 50 or 50.25. Use up to two digits after the decimal point.": "Maglagay ng halaga gaya ng 50 o 50.25. Hanggang dalawang numero lang pagkatapos ng tuldok.",
     "Enter an amount up to ₱1,000,000,000.00.": "Hanggang ₱1,000,000,000.00 ang puwedeng ilagay.",
@@ -1117,6 +1136,9 @@ TropaTyme does not send payments.</p>
     "That name is already in the list. Try a nickname or add an initial.": "Nasa listahan na ang pangalang iyan. Subukan ang palayaw o magdagdag ng inisyal.",
     "The discount is more than this person's price. Check the discount.": "Mas malaki ang discount kaysa sa halaga ng kinuha niya. Tingnan ang discount.",
     "Everyone has covered their share. No payments are needed.": "Bayad na ang parte ng bawat isa. Wala nang kailangang magbayad.",
+    "Check the total and subtotal. Your numbers leave {0} of service charge, which is {1}% or more of the subtotal. If the receipt shows it, type it under Service charge shown on receipt.": "Tingnan ang kabuuan at ang presyo bago ang discount. {0} ang lumalabas na service charge, na {1}% o higit pa ng presyo bago ang discount. Kung nasa resibo ito, i-type sa Service charge sa resibo.",
+    "Check the total and the receipt amounts. Your numbers leave {0} of discount that isn’t typed anywhere. If the receipt shows it, add it under Promo discount or Senior and PWD discounts.": "Tingnan ang kabuuan at ang mga halaga sa resibo. May lumalabas na {0} na discount na hindi nakalagay saanman. Kung nasa resibo ito, ilagay sa Promo discount o sa Discount ng senior at PWD.",
+    "Less than {1} is left for {0}. Check the extra, fixed and own order amounts.": "Wala pang {1} ang hati ng: {0}. Tingnan ang mga dagdag, tiyak na halaga at sariling order.",
     "Check your receipt. It shows {0} of service charge, but your numbers leave {1}.": "Tingnan ang resibo. {0} ang service charge doon, pero {1} ang lumalabas sa mga numero mo.",
     "A discount may be missing a line, such as the VAT line, or the total or price is wrong.": "Baka may kulang na linya sa discount, gaya ng bawas VAT, o mali ang kabuuan o presyo.",
     "A discount may be too big, a delivery fee or corkage may be missing from Additional fees, or the total or price is wrong.": "Baka sobra ang discount, may dagdag na bayad na hindi nailagay, o mali ang kabuuan o presyo.",
@@ -1417,6 +1439,13 @@ TropaTyme does not send payments.</p>
     var pledgeOver = anyFixed && left < 0 ? -left : 0;
     var pledgeLeft = anyFixed && complete && usable && left > 0 && others === BigInt(0) ? left : 0;
     if (pledgeOver || pledgeLeft) complete = false;
+    // Over-committed: extra or fixed amounts take the whole bill, so someone still sharing it would pay nothing.
+    // With a receipt, own orders may rightly add up to the whole subtotal; only fixed amounts count there.
+    var plain = !(receipt && receipt.food);
+    var zeroed = rows.map(function (r, i) { return i; }).filter(function (i) {
+      if (plain) return rest === 0 && rows[i].equal && !rows[i].own;
+      return usable && anyFixed && left === 0 && !fixed[i] && had[i] > 0;
+    });
     var surplus = complete ? sum(shares) - total : 0;
 
     var credits = rows.map(function () { return 0; });
@@ -1460,7 +1489,7 @@ TropaTyme does not send payments.</p>
       discountTotal: discountTotal, extraTotal: extraTotal, fees: fees, service: service, rounding: rounding,
       promo: promo, promos: promos, promoCapped: promoCapped, promoTooBig: promoTooBig,
       fee: fee, eaters: Number(eaters), pledgeOver: pledgeOver, pledgeLeft: pledgeLeft,
-      anyFixed: anyFixed, adjusts: shares.map(function (x, i) { return x - normal[i]; })
+      anyFixed: anyFixed, zeroed: zeroed, adjusts: shares.map(function (x, i) { return x - normal[i]; })
     };
   }
 
@@ -1496,6 +1525,25 @@ TropaTyme does not send payments.</p>
   }
   function unsharedText(amount) { return t("There is still {0} to assign. Select someone to share the rest or adjust the amounts.", formatAmount(amount)); }
   function pledgeText(amount) { return t("The fixed amounts add up to {0} more than the bill.", formatAmount(amount)); }
+
+  function listed(words) {
+    return words.length > 1 ? words.slice(0, -1).join(", ") + t(" and ") + words[words.length - 1] : words[0];
+  }
+  function namesOf(indexes, rows) {
+    return listed(indexes.map(function (i) { return rows[i].name || t("person {0}", i + 1); }));
+  }
+  function nothingLeftText(zeroed, rows) {
+    return t("The extra or fixed amounts already cover the whole bill, leaving nothing for {0}. Lower an amount, or set Pays to Nothing: treated (libre) for anyone who shouldn’t pay.", namesOf(zeroed, rows));
+  }
+  function highChargeText(amount) {
+    return t("Check the total and subtotal. Your numbers leave {0} of service charge, which is {1}% or more of the subtotal. If the receipt shows it, type it under Service charge shown on receipt.", formatAmount(amount), HIGH_CHARGE_PERCENT);
+  }
+  function untypedDiscountText(amount) {
+    return t("Check the total and the receipt amounts. Your numbers leave {0} of discount that isn’t typed anywhere. If the receipt shows it, add it under Promo discount or Senior and PWD discounts.", formatAmount(amount));
+  }
+  function tinyShareText(tiny, rows) {
+    return t("Less than {1} is left for {0}. Check the extra, fixed and own order amounts.", namesOf(tiny, rows), formatAmount(TINY_SHARE));
+  }
 
   function promoTooBigText() { return t("The promo discount is too big. Check the amount."); }
 
@@ -1564,7 +1612,7 @@ TropaTyme does not send payments.</p>
     var seen = Object.create(null);
     var amountsOk = true;
     var rows = people.map(function (person, i) {
-      var name = person.name.trim();
+      var name = person.name.trim().replace(/\s+/g, " ");
       var key = name.normalize("NFC").toLowerCase();
       if (!name) fail(t("Type a name."), i, "name");
       else if (name.length > 80) fail(t("That name is too long."), i, "name");
@@ -1621,6 +1669,7 @@ TropaTyme does not send payments.</p>
       else if (!split.ticked && split.rest > 0) fail(unsharedText(split.rest));
       else if (split.pledgeOver) fail(pledgeText(split.pledgeOver));
       else if (split.pledgeLeft) fail(unsharedText(split.pledgeLeft));
+      else if (split.zeroed.length) fail(nothingLeftText(split.zeroed, rows));
       else if (!errors.length && !unpaid && split.balances.every(function (b) { return b === 0; })) settled = true;
     }
 
@@ -1635,11 +1684,26 @@ TropaTyme does not send payments.</p>
           : "A discount may be too big, a delivery fee or corkage may be missing from Additional fees, or the total or price is wrong.");
     }
 
+    // Warnings: the split still works, but something is worth a second look.
+    var warnings = mismatch ? [mismatch] : [];
+    if (complete && !split.tooBig.some(Boolean) && !split.promoTooBig && !split.pledgeOver && !split.pledgeLeft && !split.zeroed.length) {
+      // What the total implies beyond the typed amounts. A typed service charge is checked above instead.
+      if (charge === null) {
+        if (split.extraTotal > 0 && split.extraTotal * 100 >= split.food * HIGH_CHARGE_PERCENT) warnings.push(highChargeText(split.extraTotal));
+        if (split.extraTotal < -ROUND_OFF) warnings.push(untypedDiscountText(-split.extraTotal));
+      }
+      var tiny = rows.map(function (r, i) { return i; }).filter(function (i) {
+        return rows[i].equal && rows[i].pledge === undefined && split.shares[i] < TINY_SHARE;
+      });
+      if (tiny.length) warnings.push(tinyShareText(tiny, rows));
+    }
+
     // Without a collector, nobody is paid back: each person's contribution is their share.
     var payments = errors.length ? null : unpaid && collecting < 0 ? [] : suggestPayments(split.balances);
     if (!errors.length && !payments) fail(t("The shares and payments don’t add up. Check the receipt amounts."));
     return {
       mismatch: mismatch,
+      warnings: warnings,
       errors: errors,
       total: totalOk ? total : null,
       paid: amountsOk ? paid : null,
@@ -2163,7 +2227,7 @@ TropaTyme does not send payments.</p>
     if (split.extraTotal < 0) notes.push(t("{0} of other discount", formatAmount(-split.extraTotal)));
     if (split.promo) notes.push(t("{0} of promo discount", formatAmount(split.promo)));
     if (split.fee) notes.push(t("{0} of additional fees", formatAmount(split.fee)));
-    return notes.length > 2 ? notes.slice(0, -1).join(", ") + t(" and ") + notes[notes.length - 1] : notes.join(t(" and "));
+    return notes.length ? listed(notes) : "";
   }
 
   function setStatus(ok, text) {
@@ -2208,7 +2272,7 @@ TropaTyme does not send payments.</p>
 
   function renderPreview(outcome) {
     var split = outcome.split;
-    var usable = comparable(split) && !split.pledgeOver && !split.pledgeLeft;
+    var usable = comparable(split) && !split.pledgeOver && !split.pledgeLeft && !split.zeroed.length;
     byId("tt-bill-preview").hidden = outcome.total === null;
     byId("tt-bill-preview-value").textContent = outcome.total === null ? "" : formatAmount(outcome.total);
     people.forEach(function (person, i) {
@@ -2252,9 +2316,10 @@ TropaTyme does not send payments.</p>
     else if (split && !split.ticked && split.rest > 0) problems.push(unsharedText(split.rest));
     else if (split && split.pledgeOver) problems.push(pledgeText(split.pledgeOver));
     else if (split && split.pledgeLeft) problems.push(unsharedText(split.pledgeLeft));
+    else if (split && split.zeroed.length) problems.push(nothingLeftText(split.zeroed, outcome.rows));
 
     if (split && split.promoTooBig && !split.tooBig.some(Boolean)) problems.push(promoTooBigText());
-    if (outcome.mismatch) problems.push(outcome.mismatch);
+    problems.push.apply(problems, outcome.warnings);
     if (problems.length) setStatus(false, problems.join(" "));
     else if (outcome.settled) setStatus(true, t("Everyone has covered their share. No payments are needed."));
     else if (outcome.errors.length) {
@@ -2340,7 +2405,7 @@ TropaTyme does not send payments.</p>
       var message = error.message;
       var person = people[error.row];
       var input = error.field && byId(person ? inputId(person, error.field) : "tt-" + error.field);
-      if (input && input.labels) {
+      if (input && input.labels && input.labels.length) { // the Add person button has none
         setFieldError(input, message);
         message = input.labels[0].textContent.trim() + " – " + message;
       }
@@ -2378,7 +2443,11 @@ TropaTyme does not send payments.</p>
   function balanceCell(outcome, i) {
     var split = outcome.split;
     var balance = split.balances[i];
-    if (!outcome.rows[i].paid && !split.shares[i] && i !== outcome.collector) return el("td", "tt-libre", t("treated (libre), nothing to pay"));
+    var row = outcome.rows[i];
+    // Someone still sharing can owe nothing when fixed or extra amounts cover the bill. That is not a treat.
+    // With a receipt, unticking "Splits the shared items" is not a treat either: libre travels as a fixed 0.
+    var treated = receiptMode() ? row.pledge === 0 : !row.equal && !row.own;
+    if (treated && !row.paid && !split.shares[i] && i !== outcome.collector) return el("td", "tt-libre", t("treated (libre), nothing to pay"));
     if (outcome.unpaid && outcome.collector < 0) return withAmount(el("td", "tt-minus"), "contributes {0}", split.shares[i]);
     if (balance > 0) return withAmount(el("td", "tt-plus"), i === outcome.collector ? "collects {0}" : "gets back {0}", balance);
     if (balance < 0) return withAmount(el("td", "tt-minus"), "needs to pay {0}", -balance);
@@ -2482,9 +2551,9 @@ TropaTyme does not send payments.</p>
     byId("tt-below").hidden = !warnings.length;
     byId("tt-below").replaceChildren.apply(byId("tt-below"), warnings);
 
-    var mismatch = byId("tt-mismatch");
-    mismatch.hidden = !outcome.mismatch;
-    mismatch.textContent = outcome.mismatch;
+    var cautions = byId("tt-mismatch");
+    cautions.hidden = !outcome.warnings.length;
+    cautions.replaceChildren.apply(cautions, outcome.warnings.map(function (text) { return el("p", "", text); }));
 
     var breakdown = byId("tt-breakdown");
     var found = receipt ? receiptText(split) : "";
@@ -2532,8 +2601,6 @@ TropaTyme does not send payments.</p>
       return item;
     }));
     byId("tt-result").hidden = false;
-    var jump = byId("tt-sample-result");
-    if (jump) jump.textContent = t("See the split");
     save();
   }
 
@@ -2642,6 +2709,11 @@ TropaTyme does not send payments.</p>
     return t(first) + (description ? ": " + description : "");
   }
 
+  function shownParagraphs(id) {
+    var node = byId(id);
+    return node.hidden ? [] : [].map.call(node.children, function (p) { return p.textContent; });
+  }
+
   // One shape for both sections: a title, column titles, rows of cells and the notes below.
   function sectionData(kind) {
     function cell(node) {
@@ -2656,7 +2728,7 @@ TropaTyme does not send payments.</p>
         rows: byId("tt-payments").hidden ? [] : [].map.call(byId("tt-payments").children, function (item) {
           return [cell(item.querySelector("span")), { text: item.querySelector(".tt-amount").textContent, tone: "key" }];
         }),
-        notes: [shownText("tt-mismatch"), byId("tt-suggest-note").textContent].filter(Boolean)
+        notes: shownParagraphs("tt-mismatch").concat(byId("tt-suggest-note").textContent).filter(Boolean)
       };
     }
     return {
@@ -2664,8 +2736,8 @@ TropaTyme does not send payments.</p>
       subtitle: byId("tt-result-total").textContent,
       head: [].map.call(byId("tt-result-head").querySelectorAll("th"), function (th) { return th.textContent; }),
       rows: [].map.call(byId("tt-result-body").children, function (row) { return [].map.call(row.children, cell); }),
-      notes: [].map.call(byId("tt-below").hidden ? [] : byId("tt-below").children, function (p) { return p.textContent; })
-        .concat(["tt-mismatch", "tt-breakdown", "tt-rounding"].map(shownText)).filter(Boolean)
+      notes: shownParagraphs("tt-below")
+        .concat(shownParagraphs("tt-mismatch"), ["tt-breakdown", "tt-rounding"].map(shownText)).filter(Boolean)
     };
   }
 
@@ -2924,8 +2996,6 @@ TropaTyme does not send payments.</p>
     resultVersion++;
     var outcome = current();
     byId("tt-result").hidden = true;
-    var jump = byId("tt-sample-result");
-    if (jump) jump.textContent = t("Calculate split");
     byId("tt-hint-limit").textContent = "";
     renderPreview(outcome);
     if (showErrors) renderErrors(outcome.errors);
@@ -3011,16 +3081,7 @@ TropaTyme does not send payments.</p>
       return line(t("Paid by {0}", p[0]), formatAmount(parseAmount(p[1])).slice(1));
     })));
 
-    var jump = el("button", "tt-button tt-jump", t("See the split"));
-    jump.id = "tt-sample-result";
-    jump.type = "button";
-    jump.addEventListener("click", function () {
-      var result = byId("tt-result");
-      if (result.hidden) return byId("tt-form").requestSubmit();
-      byId("tt-h-result").focus({ preventScroll: true });
-      result.scrollIntoView({ block: "start" });
-    });
-    parts.push(receipt, jump);
+    parts.push(receipt);
     box.replaceChildren.apply(box, parts);
   }
 
@@ -3230,6 +3291,14 @@ TropaTyme does not send payments.</p>
     refuses("Refused: underpaid", "100", "Ana 90 0 1, Ben 0 0 1", unpaidText(1000));
     refuses("Refused: fixed over total", "100", "Ana 100 0 0, Ben 0 120 0", tooMuchText(2000, false));
     refuses("Refused: not all assigned", "100", "Ana 100 0 0, Ben 0 60 0", unsharedText(4000));
+    refuses("Refused: an extra that takes the whole bill", "1000", "Ana 500 0 1, Ben 500 1000 1",
+      nothingLeftText([0], [{ name: "Ana" }]));
+    refuses("Refused: a fixed amount that takes the whole bill", "1000", "Ana 1000 1000 0, Ben 0 0 1",
+      nothingLeftText([1], [{}, { name: "Ben" }]));
+    scenario("33. A smaller extra still comes off before the equal split", "1000", "Ana 500 0 1, Ben 500 800 1",
+      [10000, 90000], [40000, -40000], ["Ben>Ana 40000"]);
+    scenario("33b. Extras that add up to the bill, with nobody left at zero", "1000", "Ana 1000 400 1, Ben 0 600 1",
+      [40000, 60000], [60000, -60000], ["Ben>Ana 60000"]);
     var settledOut = evaluate("100", typed("Ana 50 0 1, Ben 50 0 1"));
     check("31. A settled bill still shows the shares, with no payments",
       [settledOut.errors, settledOut.settled, settledOut.split.shares, settledOut.payments], [[], true, [5000, 5000], []]);
@@ -3244,6 +3313,9 @@ TropaTyme does not send payments.</p>
     check("32c. The collector keeps the rounding centavos", [roundedPool.split.balances, roundedPool.split.surplus], [[-3334, 6668, -3334], 2]);
     check("32d. A collector is ignored once someone has paid", evaluate("300", typed("Ana 300 0 1, Ben 0 0 1"), undefined, 1).collector, -1);
 
+    check("Refused: names that differ only by spaces",
+      evaluate("100", [{ name: "Ana Cruz", paid: "100", own: "", equal: true }, { name: "Ana   Cruz", paid: "", own: "", equal: true }]).errors.map(function (e) { return e.message; }),
+      ["That name is already in the list. Try a nickname or add an initial."]);
     // Receipt cases. A name ending in * is a senior citizen or PWD.
     function bill(label, total, food, spec, expected, options) {
       var list = typed(spec);
@@ -3324,10 +3396,24 @@ TropaTyme does not send payments.</p>
     var fixedBill = typed("Ana 1100 300 0, Ben 0 200 0, Cara 0 500 0");
     fixedBill[1].pledge = "500";
     check("19. A fixed amount on a bill with service charge", evaluate("1100", fixedBill, { food: "1000" }).split.shares, [22500, 50000, 37500]);
+    // Warnings never block: each of these still has a split and no errors.
+    function warned(label, total, spec, receipt, expected) {
+      var out = evaluate(total, typed(spec), receipt);
+      check(label, [out.errors, out.warnings], [[], expected]);
+    }
+    warned("34. A high service charge worked out from the total", "10000", "Ana 10000 0 1, Ben 0 0 1", { food: "1000" }, [highChargeText(900000)]);
+    warned("34b. No warning once that charge is typed from the receipt", "1200", "Ana 1200 0 1, Ben 0 0 1", { food: "1000", charge: "200" }, []);
+    warned("34c. A discount that isn't typed anywhere", "100", "Ana 100 0 1, Ben 0 0 1", { food: "1000" }, [untypedDiscountText(90000)]);
+    warned("34d. A usual service charge or a rounded-off total is not warned about", "999.50", "Ana 999.50 0 1, Ben 0 0 1", { food: "1000" }, []);
+    warned("34e. An extra one centavo short of the bill", "1000", "Ana 500 0 1, Ben 500 999.99 1", undefined, [tinyShareText([0], [{ name: "Ana" }])]);
+    warned("34f. Own orders take the whole subtotal", "1000", "Ana 500 0 1, Ben 500 1000 1", { food: "1000" }, [tinyShareText([0], [{ name: "Ana" }])]);
     var treat = typed("Ana 942.86 0 1, Ben 0 0 1, Lola 0 0 1");
     treat[2].discount = true;
     treat[2].pledge = "0";
     check("20. Treated senior pays nothing", evaluate("942.86", treat, { food: "1000", discount: "95.24" }).split.shares, [47143, 47143, 0]);
+    fixedBill[1].pledge = "1,100";
+    check("Refused: with a receipt, a fixed amount that takes the whole bill", evaluate("1100", fixedBill, { food: "1000" }).errors[0].message,
+      nothingLeftText([0, 2], [{ name: "Ana" }, {}, { name: "Cara" }]));
     fixedBill[1].pledge = "1,200";
     check("Refused: fixed amounts over the total", evaluate("1100", fixedBill, { food: "1000" }).errors[0].message,
       pledgeText(10000));
@@ -3424,8 +3510,8 @@ TropaTyme does not send payments.</p>
         var amount = parseAmount(l[1].replace("−", ""));
         return l[1].charAt(0) === "−" ? -amount : amount;
       }));
-      check("27. Sample " + key, out.errors.length ? out.errors : [out.split.shares, out.mismatch, printed],
-        [expected[key], "", parseAmount(s.total)]);
+      check("27. Sample " + key, out.errors.length ? out.errors : [out.split.shares, out.warnings, printed],
+        [expected[key], [], parseAmount(s.total)]);
     });
 
     // How each person pays: one choice, and each amount keeps its own box.
