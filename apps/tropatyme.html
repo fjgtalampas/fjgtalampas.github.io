@@ -427,6 +427,11 @@
   .tt-app .tt-foot .tt-small { max-width: none; margin: 0; font-size: var(--tt-fs-xs); }
   .tt-app .tt-foot a { color: var(--tt-primary-strong); text-underline-offset: .15em; }
   .tt-app .tt-footer { white-space: pre-line; } /* one sentence per line */
+  /* The footer shows only the author. The other notes open from "About". */
+  .tt-app .tt-about-toggle { justify-self: center; min-height: 1.5rem; margin: 0; padding: 0 .25rem; border: 0; background: none; color: var(--tt-primary-strong); font: inherit; font-size: var(--tt-fs-xs); font-weight: 600; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+  .tt-app .tt-about-toggle .tt-ico { vertical-align: -.2em; }
+  @media (pointer: coarse) { .tt-app .tt-about-toggle { min-height: var(--tt-target); } }
+  .tt-app .tt-about { display: grid; gap: var(--tt-2); padding: var(--tt-2) 0; }
   .tt-app .tt-old p + p { margin-top: var(--tt-2); }
   /* The app was running when it broke, so the language is known: show only that one. */
   .tt-app[lang="fil"] #tt-old-broke [lang="en"], .tt-app:not([lang="fil"]) #tt-old-broke [lang="fil"] { display: none; }
@@ -501,6 +506,7 @@
   <!-- Icons: Tabler Icons (https://tabler.io/icons), outline set, MIT licence, Copyright (c) 2020-2026 Pawel Kuna.
        Inlined as a sprite so the page works offline. Each icon is decorative and sits next to text or has an aria-label. -->
   <svg class="tt-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tt-i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
     <symbol id="tt-i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
     <symbol id="tt-i-receipt-2" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2"/><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5"/></symbol>
     <symbol id="tt-i-help-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 16v.01"/><path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol>
@@ -848,9 +854,12 @@
 
 
   <footer class="tt-foot">
-    <p class="tt-small tt-footer" id="tt-footer">This browser couldn’t save your entries.
-They may be lost when you reload.
-TropaTyme does not send payments.</p>
+    <p class="tt-small tt-footer" id="tt-nosave">This browser couldn’t save your entries.
+They may be lost when you reload.</p>
+    <button class="tt-about-toggle" type="button" id="tt-about-toggle" aria-expanded="false" aria-controls="tt-about" hidden><svg class="tt-ico" aria-hidden="true" focusable="false"><use href="#tt-i-info"/></svg> <span id="tt-about-text">About TropaTyme</span></button>
+    <div class="tt-about" id="tt-about" hidden>
+      <p class="tt-small tt-footer" id="tt-footer"></p>
+    </div>
     <p class="tt-small">Made by <a class="tt-author" href="https://fjgtalampas.github.io" target="_blank" rel="noopener noreferrer">fjgtalampas</a></p>
   </footer>
 </div>
@@ -1167,7 +1176,10 @@ TropaTyme does not send payments.</p>
     "The additional fees follow how much each one pays.": "Ang mga dagdag na bayad ay ayon sa laki ng babayaran ng bawat isa.",
     "Who pays whom": "Sino ang magbabayad kanino",
     "Here’s one way to settle up so everyone covers their share.": "Ito ang isang paraan ng pagbabayaran para mabuo ang parte ng bawat isa.",
-    "This browser couldn’t save your entries.\nThey may be lost when you reload.\nTropaTyme does not send payments.": "Hindi mai-save sa browser na ito ang inilagay mo.\nMaaaring mawala ito kapag binuksan mo ulit ang pahina.\nHindi nagpapadala ng bayad ang TropaTyme.",
+    "This browser couldn’t save your entries.\nThey may be lost when you reload.": "Hindi mai-save sa browser na ito ang inilagay mo.\nMaaaring mawala ito kapag binuksan mo ulit ang pahina.",
+    "TropaTyme does not send payments.": "Hindi nagpapadala ng bayad ang TropaTyme.",
+    "About TropaTyme": "Tungkol sa TropaTyme",
+    "Hide details": "Itago ang detalye",
     "Your entries are saved in this browser.\nUse Start over to clear them, especially on a shared device.\nTropaTyme does not send payments.": "Naka-save sa browser na ito ang inilagay mo.\nPindutin ang Magsimula ulit para burahin ito, lalo na kung may iba pang gumagamit ng device.\nHindi nagpapadala ng bayad ang TropaTyme.",
     "Replace your current bill with this example?": "Palitan ng halimbawang ito ang kasalukuyang bayarin?",
     "Clear this bill and start over?": "Burahin ang bayaring ito at magsimula ulit?",
@@ -2171,7 +2183,7 @@ TropaTyme does not send payments.</p>
   // The fixed text on the page, remembered in English so it can be swapped.
   var fixedText = [];
   (function collect(node) {
-    if (node.matches(".tt-lang, .tt-author, .tt-step, .tt-icon, .tt-emoji, #tt-footer, #tt-said, #tt-sheet-hint, .tt-title, noscript, #tt-selftest, #tt-receipt, #tt-people, #tt-people-intro, #tt-hint, #tt-errors, #tt-result-head, #tt-result-body, #tt-below, #tt-payments, #tt-old, #tt-h-payments, #tt-suggest-note, #tt-undo-text, #tt-collector")) return;
+    if (node.matches(".tt-lang, .tt-author, .tt-step, .tt-icon, .tt-emoji, #tt-footer, #tt-said, #tt-sheet-hint, .tt-title, noscript, #tt-nosave, #tt-about-toggle, #tt-selftest, #tt-receipt, #tt-people, #tt-people-intro, #tt-hint, #tt-errors, #tt-result-head, #tt-result-body, #tt-below, #tt-payments, #tt-old, #tt-h-payments, #tt-suggest-note, #tt-undo-text, #tt-collector")) return;
     var onlyBold = [].every.call(node.childNodes, function (c) { return c.nodeType === 3 || c.nodeName === "B"; });
     function clean(text) { return text.replace(/\s+/g, " ").trim(); }
     if (onlyBold && clean(node.textContent)) {
@@ -2612,10 +2624,21 @@ TropaTyme does not send payments.</p>
 
   var canStore = true;
 
+  function showAbout() {
+    var shut = byId("tt-about").hidden;
+    byId("tt-about-toggle").hidden = false; // hidden in the markup, so nothing inactive shows without the script
+    byId("tt-about-toggle").setAttribute("aria-expanded", shut ? "false" : "true");
+    byId("tt-about-text").textContent = t(shut ? "About TropaTyme" : "Hide details");
+  }
+
+  // A browser that can't save says so without being asked. The other notes are under "About".
   function showFooter() {
+    byId("tt-nosave").textContent = t("This browser couldn’t save your entries.\nThey may be lost when you reload.");
+    byId("tt-nosave").hidden = canStore;
     byId("tt-footer").textContent = t(canStore
       ? "Your entries are saved in this browser.\nUse Start over to clear them, especially on a shared device.\nTropaTyme does not send payments."
-      : "This browser couldn’t save your entries.\nThey may be lost when you reload.\nTropaTyme does not send payments.");
+      : "TropaTyme does not send payments.");
+    showAbout();
   }
 
   function save() {
@@ -3212,6 +3235,11 @@ TropaTyme does not send payments.</p>
   });
 
   byId("tt-language").addEventListener("change", function () { setLanguage(byId("tt-language").value); });
+  byId("tt-about-toggle").addEventListener("click", function () {
+    byId("tt-about").hidden = !byId("tt-about").hidden;
+    showAbout();
+    if (!byId("tt-about").hidden) byId("tt-about").parentNode.scrollIntoView({ block: "nearest" }); // it opens at the very end of the page
+  });
 
   start();
   byId("tt-app").setAttribute("data-ready", "true"); // tells the browser check above that the app is running

@@ -267,6 +267,10 @@
   }
 
   .jl-app .jl-foot { display: grid; gap: 2px; text-align: center; }
+  /* The footer shows only the author. The other notes open from "About". */
+  .jl-app .jl-foot .jl-link { justify-self: center; min-height: 1.5rem; font-size: var(--jl-fs-xs); }
+  .jl-app .jl-foot .jl-link .jl-ico { vertical-align: -.2em; }
+  .jl-app .jl-about { display: grid; gap: var(--jl-2); padding: var(--jl-2) 0; }
   .jl-app .jl-alert { margin: 0 0 var(--jl-2); padding: var(--jl-3); border: 1px solid var(--jl-error); border-left-width: 5px; border-radius: var(--jl-r-sm); background: var(--jl-error-soft); }
 
   /* Self-test (only shown at #selftest) */
@@ -328,7 +332,7 @@
     </div>
     <div class="jl-head-tools" id="jl-head-tools" hidden>
       <label class="jl-lang"><svg class="jl-ico" aria-hidden="true"><use href="#jl-i-world"/></svg><span class="jl-sr" data-i18n="language">Language</span><select class="jl-lang-select" id="jl-lang"><option value="en" lang="en">English</option><option value="fil" lang="fil">Filipino</option></select></label>
-      <button class="jl-button" type="button" id="jl-hour24">12-hour</button>
+      <button class="jl-button" type="button" id="jl-hour24">24-hour</button>
       <button class="jl-button" type="button" id="jl-reset"><svg class="jl-ico" aria-hidden="true"><use href="#jl-i-rotate"/></svg><span data-i18n="startOver">Start over</span></button>
     </div>
   </header>
@@ -432,10 +436,13 @@
     </section>
 
     <footer class="jl-foot">
-      <p class="jl-small" id="jl-foot-saved" data-i18n="footSaved"></p>
       <p class="jl-small" id="jl-foot-nosave" hidden data-i18n="footNoSave"></p>
-      <p class="jl-small" data-i18n="footPrivacy"></p>
-      <p class="jl-small" id="jl-foot-sources"></p>
+      <button class="jl-link jl-small" type="button" id="jl-about-toggle" aria-expanded="false" aria-controls="jl-about"><svg class="jl-ico" aria-hidden="true"><use href="#jl-i-info"/></svg> <span id="jl-about-text">About JettoLaggo</span></button>
+      <div class="jl-about" id="jl-about" hidden>
+        <p class="jl-small" id="jl-foot-saved" data-i18n="footSaved"></p>
+        <p class="jl-small" data-i18n="footPrivacy"></p>
+        <p class="jl-small" id="jl-foot-sources"></p>
+      </div>
       <p class="jl-small" id="jl-foot-credit"></p>
     </footer>
   </div>
@@ -561,7 +568,7 @@
       shareIntro: 'When it\u2019s {time} in {city}:', shareLine: '{city}: {time}', copied: 'Copied. Paste it in your chat.', copyFailed: 'Couldn\u2019t copy. Try again.',
       footSaved: 'Your cities are saved in this browser.', footNoSave: 'This browser is not saving anything. Your cities are erased when you reload.',
       footPrivacy: 'The page only asks for the current time. What you type is sent out only when you choose to search the whole world.',
-      footSources: 'Time from {a}, or {b} or {c} if it does not answer. Place search by {d}, with data from {e}. Map from {f}.', footCredit: 'Made by {author}'
+      footSources: 'Time from {a}, or {b} or {c} if it does not answer. Place search by {d}, with data from {e}. Map from {f}.', footCredit: 'Made by {author}', about: 'About JettoLaggo', hideAbout: 'Hide details'
     },
     fil: {
       docTitle: 'JettoLaggo \u2013 Orasan ng mundo', subtitle: 'Orasan ng mundo \u00b7 oras sa Manila ang una', tagline: 'Magandang umaga ang bati mo, kahit hatinggabi na.', language: 'Wika', hour24: '24 oras', hour12: '12 oras', to24: 'Lumipat sa 24 oras', to12: 'Lumipat sa 12 oras', startOver: 'Magsimula ulit',
@@ -599,7 +606,7 @@
       shareIntro: 'Kapag {time} sa {city}:', shareLine: '{city}: {time}', copied: 'Nakopya. I-paste sa chat mo.', copyFailed: 'Hindi makopya. Subukan ulit.',
       footSaved: 'Naka-save sa browser na ito ang mga lungsod mo.', footNoSave: 'Hindi nagse-save ang browser na ito. Mabubura ang mga lungsod mo kapag ni-reload.',
       footPrivacy: 'Kasalukuyang oras lang ang hinihingi ng page. Ipinapadala lang ang tina-type mo kapag pinili mong maghanap sa buong mundo.',
-      footSources: 'Oras mula sa {a}, o sa {b} o {c} kapag hindi ito sumagot. Paghahanap ng lugar mula sa {d}, gamit ang data ng {e}. Mapa mula sa {f}.', footCredit: 'Gawa ni {author}'
+      footSources: 'Oras mula sa {a}, o sa {b} o {c} kapag hindi ito sumagot. Paghahanap ng lugar mula sa {d}, gamit ang data ng {e}. Mapa mula sa {f}.', footCredit: 'Gawa ni {author}', about: 'Tungkol sa JettoLaggo', hideAbout: 'Itago ang detalye'
     }
   };
   var LOCALE = { en: 'en-PH', fil: 'fil-PH' };
@@ -1175,6 +1182,11 @@
     $('check').setAttribute('aria-disabled', clock.status === 'loading' ? 'true' : 'false');
   }
 
+  function renderAbout() {
+    var shut = $('about').hidden;
+    $('about-toggle').setAttribute('aria-expanded', shut ? 'false' : 'true');
+    put($('about-text'), t(shut ? 'about' : 'hideAbout'));
+  }
   function renderFootSaved() { $('foot-saved').hidden = !storage.ok(); $('foot-nosave').hidden = storage.ok(); }
   function applyStaticText() {
     Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
@@ -1182,6 +1194,7 @@
     fill($('foot-sources'), 'footSources', { a: link('Time.now', SOURCES[0].url), b: link('aisenseapi.com', SOURCES[1].url), c: link('TimeAPI', SOURCES[2].url),
       d: link('Open-Meteo', 'https://open-meteo.com'), e: link('GeoNames', 'https://www.geonames.org'), f: link('Natural Earth', 'https://www.naturalearthdata.com') });
     fill($('foot-credit'), 'footCredit', { author: link(AUTHOR.name, AUTHOR.url) });
+    renderAbout();
     APP.setAttribute('lang', lang);
     if (STANDALONE) { document.documentElement.lang = lang; document.title = t('docTitle'); }
   }
@@ -1192,7 +1205,7 @@
     put($('leg-sleep'), t('legSleep', { a: hour(22), b: hour(7) })); put($('leg-work'), t('legWork', { a: hour(9), b: hour(18) }));
     put($('leg-path'), t('legPath', { city: CITIES[state.base].name }));
     put($('strip-help'), t('stripHelp', { city: CITIES[state.base].name }));
-    put($('hour24'), t(state.hour24 ? 'hour24' : 'hour12'));   // the format on screen now
+    put($('hour24'), t(state.hour24 ? 'hour12' : 'hour24'));   // the format a press switches to
     $('hour24').title = t(state.hour24 ? 'to12' : 'to24');
   }
   function renderTime() { renderHero(); renderBest(); if (built !== shape() && !drag) { buildRows(); } updateRows(); renderPick(); drawSoon(); }           // the time moved
@@ -1821,7 +1834,11 @@
     hideToast(); state.sorted = true; menuFor = null; persist(); buildRows(); updateRows(); fillBaseList();
     announce(t('sortedNow')); if (state.cities.length) { focusRow(listed()[0], 'grip'); }
   });
-  $('hour24').addEventListener('click', function () { state.hour24 = !state.hour24; persist(); renderTicks(); renderTime(); announce($('hour24').textContent); });
+  $('about-toggle').addEventListener('click', function () {
+    $('about').hidden = !$('about').hidden; renderAbout();
+    if (!$('about').hidden) { $('about').parentNode.scrollIntoView({ block: 'nearest' }); }   // it opens at the very end of the page
+  });
+  $('hour24').addEventListener('click', function () { state.hour24 = !state.hour24; persist(); renderTicks(); renderTime(); announce(t(state.hour24 ? 'hour24' : 'hour12')); });
   $('lang').addEventListener('change', function () {
     lang = $('lang').value === 'fil' ? 'fil' : 'en'; storage.set(KEY_LANG, lang);
     whenNote(''); applyStaticText(); renderStatus(); renderAll(); renderFound();

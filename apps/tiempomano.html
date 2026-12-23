@@ -131,7 +131,8 @@
   .tm-app .tm-views .tm-button:first-child { margin-left: 0; border-radius: var(--tm-r-sm) 0 0 var(--tm-r-sm); }
   .tm-app .tm-views .tm-button:last-child { border-radius: 0 var(--tm-r-sm) var(--tm-r-sm) 0; }
   .tm-app .tm-views :focus-visible { position: relative; z-index: 1; }
-  .tm-app .tm-goto { display: flex; align-items: center; gap: var(--tm-2); margin-left: auto; }
+  .tm-app .tm-jump { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tm-2); margin-left: auto; }   /* stays at the right, also on its own row */
+  .tm-app .tm-goto { display: flex; align-items: center; gap: var(--tm-2); }
   .tm-app .tm-goto .tm-input { width: auto; min-height: var(--tm-target); }
   .tm-app .tm-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--tm-2); }
   .tm-app .tm-bar .tm-button { width: 2.75rem; padding: 0; }
@@ -239,15 +240,14 @@
 
   /* Countries */
   .tm-app .tm-countries li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--tm-2); align-items: center; padding: var(--tm-1) 0; border-top: 1px solid var(--tm-line); }
-  .tm-app .tm-add { display: grid; gap: var(--tm-1); }
+  .tm-app .tm-panel { display: flex; flex-direction: column; gap: var(--tm-3); min-width: 0; padding: var(--tm-3); border: 1px solid var(--tm-line); border-radius: var(--tm-r-sm); }
+  .tm-app .tm-add { display: grid; gap: var(--tm-1); max-width: 28rem; }
   .tm-app .tm-add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--tm-2); align-items: center; }
 
-  /* With room, the countries sit in columns, and the status beside "Add a country" */
+  /* With room, the countries sit in columns */
   @container tm-app (min-width: 46rem) {
     .tm-app .tm-countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 0 var(--tm-4); }
-    .tm-app .tm-country-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--tm-4); align-items: end; }
   }
-  .tm-app .tm-country-tools { display: grid; gap: var(--tm-3); }
 
   /* Status: meaning always comes from the words and the icon, never colour alone */
   .tm-app .tm-status { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tm-1) var(--tm-2); align-items: center; padding: var(--tm-1) var(--tm-2); border: 1px solid var(--tm-line); border-left: 5px solid var(--tm-info); border-radius: var(--tm-r-sm); background: var(--tm-field); font-size: var(--tm-fs-sm); }
@@ -260,9 +260,9 @@
 
   /* Very narrow, or a phone with large text: everything stacks instead of running off the side */
   @container tm-app (max-width: 19rem) {
-    .tm-app .tm-card { padding: .5rem; }
+    .tm-app .tm-card, .tm-app .tm-panel { padding: .5rem; }
     .tm-app .tm-year, .tm-app .tm-add-row, .tm-app .tm-days > li { grid-template-columns: minmax(0, 1fr); }
-    .tm-app .tm-goto { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-left: 0; }
+    .tm-app .tm-jump, .tm-app .tm-goto { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-left: 0; }
     .tm-app .tm-goto .tm-input { width: 100%; }
     .tm-app .tm-views { flex-wrap: wrap; } .tm-app .tm-head-tools { margin-left: 0; }
     .tm-app .tm-button { max-width: 100%; }
@@ -275,6 +275,9 @@
 
   .tm-app .tm-foot { display: grid; gap: 2px; text-align: center; }
   .tm-app .tm-foot p { white-space: pre-line; }   /* one sentence per line */
+  .tm-app .tm-foot .tm-link { justify-self: center; font-size: var(--tm-fs-xs); }   /* the same size as the lines around it */
+  .tm-app .tm-foot .tm-link .tm-ico { vertical-align: -.2em; }
+  .tm-app .tm-about { display: grid; gap: var(--tm-2); padding: var(--tm-2) 0; }
   .tm-app .tm-alert { margin: 0 0 var(--tm-2); padding: var(--tm-3); border: 1px solid var(--tm-error); border-left-width: 5px; border-radius: var(--tm-r-sm); background: var(--tm-error-soft); }
 
   /* Self-test (only shown at #selftest) */
@@ -350,7 +353,6 @@ Plan your leave before everyone else does.</p>
     </div>
     <div class="tm-head-tools" id="tm-head-tools" hidden>
       <label class="tm-lang"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-world"/></svg><span class="tm-sr" data-i18n="language">Language</span><select class="tm-lang-select" id="tm-lang"><option value="en" lang="en">English</option><option value="fil" lang="fil">Filipino</option></select></label>
-      <button class="tm-button" type="button" id="tm-monday" aria-pressed="false" data-i18n="mondayFirst">Monday first</button>
       <button class="tm-button" type="button" id="tm-reset"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-rotate"/></svg><span data-i18n="startOver">Start over</span></button>
     </div>
   </header>
@@ -373,8 +375,11 @@ Plan your leave before everyone else does.</p>
           <button class="tm-button" type="button" id="tm-as-month" aria-pressed="true" data-i18n="month">Month</button>
           <button class="tm-button" type="button" id="tm-as-year" aria-pressed="false" data-i18n="year">Year</button>
         </div>
-        <button class="tm-button" type="button" id="tm-today" data-i18n="today">Today</button>
-        <label class="tm-goto"><span class="tm-label" data-i18n="goTo">Go to date</span><input class="tm-input" id="tm-date" type="date" min="2000-01-01" max="2050-12-31" autocomplete="off"></label>
+        <button class="tm-button" type="button" id="tm-week-start">Start on Monday</button>
+        <div class="tm-jump">
+          <button class="tm-button" type="button" id="tm-today" data-i18n="today">Today</button>
+          <label class="tm-goto"><span class="tm-label" data-i18n="goTo">Go to date</span><input class="tm-input" id="tm-date" type="date" min="2000-01-01" max="2050-12-31" autocomplete="off"></label>
+        </div>
       </div>
       <p class="tm-note" id="tm-date-note" hidden data-i18n="badDate"></p>
       <div class="tm-bar">
@@ -393,7 +398,22 @@ Plan your leave before everyone else does.</p>
       <div class="tm-picked" id="tm-picked"></div>
       <div class="tm-legend tm-small">
         <span id="tm-legend"></span>
-        <button class="tm-link" type="button" id="tm-to-countries" data-i18n="changeCountries">Change countries</button>
+        <button class="tm-link" type="button" id="tm-to-countries" aria-expanded="false" aria-controls="tm-countries-panel">Change countries</button>
+      </div>
+      <section class="tm-panel" id="tm-countries-panel" aria-labelledby="tm-h-countries" hidden>
+        <h3 class="tm-h3" id="tm-h-countries" data-i18n="countries">Countries</h3>
+        <ul class="tm-countries" id="tm-countries"></ul>
+        <p class="tm-small" id="tm-no-countries" hidden data-i18n="noCountries"></p>
+        <div class="tm-add" id="tm-add">
+          <label class="tm-label" for="tm-add-pick" data-i18n="addCountry">Add a country</label>
+          <div class="tm-add-row"><select class="tm-select" id="tm-add-pick"></select><button class="tm-button" type="button" id="tm-add-go" data-i18n="add">Add</button></div>
+        </div>
+      </section>
+      <!-- Shown with the panel, and without it when a list could not be loaded -->
+      <div class="tm-status" id="tm-status" data-kind="info" hidden>
+        <svg class="tm-ico" aria-hidden="true"><use id="tm-status-icon" href="#tm-i-refresh"/></svg>
+        <p id="tm-status-text" role="status"></p>
+        <button class="tm-button" type="button" id="tm-check"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-refresh"/></svg><span id="tm-check-text"></span></button>
       </div>
     </section>
 
@@ -408,29 +428,15 @@ Plan your leave before everyone else does.</p>
       <p class="tm-small" id="tm-days-empty" hidden></p>
     </section>
 
-    <section class="tm-card" aria-labelledby="tm-h-countries">
-      <h2 class="tm-h2" id="tm-h-countries" tabindex="-1" data-i18n="countries">Countries</h2>
-      <ul class="tm-countries" id="tm-countries"></ul>
-      <p class="tm-small" id="tm-no-countries" hidden data-i18n="noCountries"></p>
-      <div class="tm-country-tools">
-      <div class="tm-add" id="tm-add">
-        <label class="tm-label" for="tm-add-pick" data-i18n="addCountry">Add a country</label>
-        <div class="tm-add-row"><select class="tm-select" id="tm-add-pick"></select><button class="tm-button" type="button" id="tm-add-go" data-i18n="add">Add</button></div>
-      </div>
-      <div class="tm-status" id="tm-status" data-kind="info">
-        <svg class="tm-ico" aria-hidden="true"><use id="tm-status-icon" href="#tm-i-refresh"/></svg>
-        <p id="tm-status-text" role="status"></p>
-        <button class="tm-button" type="button" id="tm-check"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-refresh"/></svg><span id="tm-check-text"></span></button>
-      </div>
-      </div>
-    </section>
-
     <footer class="tm-foot">
-      <p class="tm-small" data-i18n="footScope"></p>
-      <p class="tm-small" id="tm-foot-saved" data-i18n="footSaved"></p>
       <p class="tm-small" id="tm-foot-nosave" hidden data-i18n="footNoSave"></p>
-      <p class="tm-small" data-i18n="footPrivacy"></p>
-      <p class="tm-small" id="tm-foot-sources"></p>
+      <button class="tm-link tm-small" type="button" id="tm-about-toggle" aria-expanded="false" aria-controls="tm-about"><svg class="tm-ico" aria-hidden="true"><use href="#tm-i-info"/></svg> <span id="tm-about-text">About TiempoMano</span></button>
+      <div class="tm-about" id="tm-about" hidden>
+        <p class="tm-small" data-i18n="footScope"></p>
+        <p class="tm-small" id="tm-foot-saved" data-i18n="footSaved"></p>
+        <p class="tm-small" data-i18n="footPrivacy"></p>
+        <p class="tm-small" id="tm-foot-sources"></p>
+      </div>
       <p class="tm-small" id="tm-foot-credit"></p>
     </footer>
   </div>
@@ -463,7 +469,7 @@ Plan your leave before everyone else does.</p>
   var COUNTRY_LINES = ['PH|Philippines', 'JP|Japan', 'TH|Thailand', 'MY|Malaysia', 'US|U.S.A.', 'FR|France', 'SG|Singapore', 'ID|Indonesia', 'VN|Vietnam', 'CN|China', 'HK|Hong Kong', 'TW|Taiwan', 'KR|South Korea',
     'CA|Canada', 'AU|Australia', 'NZ|New Zealand', 'GB|U.K.', 'CH|Switzerland', 'KW|Kuwait', 'BH|Bahrain', 'OM|Oman', 'QA|Qatar', 'AE|U.A.E.', 'SA|Saudi Arabia', 'IN|India'];
   // The starting list, the home country first.
-  var DEFAULTS = ['PH', 'JP', 'TH', 'MY', 'FR'];
+  var DEFAULTS = ['PH', 'JP', 'TH', 'FR'];
   var COUNTRIES = {}, CODES = [];
   COUNTRY_LINES.forEach(function (line) { var p = line.split('|'); COUNTRIES[p[0]] = p[1]; CODES.push(p[0]); });
   var SAME_NAME = { HK: 1, AE: 1, GB: 1, US: 1 };   // written the same way in Filipino
@@ -537,16 +543,16 @@ Plan your leave before everyone else does.</p>
      ========================================================================================== */
   var TEXT = {
     en: {
-      docTitle: 'TiempoMano \u2013 Holiday calendar', subtitle: 'Holidays at hand, by week, month or year.\nPlan your leave before everyone else does.', language: 'Language', mondayFirst: 'Monday first', startOver: 'Start over',
+      docTitle: 'TiempoMano \u2013 Holiday calendar', subtitle: 'Holidays at hand, by week, month or year.\nPlan your leave before everyone else does.', language: 'Language', startSunday: 'Start on Sunday', startMonday: 'Start on Monday', nowSunday: 'Weeks now start on Sunday', nowMonday: 'Weeks now start on Monday', startOver: 'Start over',
       undo: 'Undo', dismiss: 'Dismiss', viewLabel: 'Calendar view', week: 'Week', month: 'Month', year: 'Year', today: 'Today', goTo: 'Go to date', badDate: 'Choose a date from 2000 to 2050.',
       prev_week: 'Previous week', next_week: 'Next week', prev_month: 'Previous month', next_month: 'Next month', prev_year: 'Previous year', next_year: 'Next year',
       gridHelp: 'Arrow keys move by day and week. Page Up and Page Down change the month.', more: '+{n} more',
       noneDay: 'No holidays on this day.', noneIn: 'No holidays in {period}.', noneShort: 'No holidays', listTitle: 'Holidays in {period}', miniLabel: '{month}. Days with holidays: {n}.', miniWait: '{month}. Holidays not loaded.',
       share: 'Share', nextTitle: 'Next holiday', tomorrow: 'Tomorrow', inDays: 'In {n} days',
-      keyMain: 'Day off: {country}', keyOther: 'Day off in another country', keyMonth: 'Holidays in the calendar are non-working days unless marked.', countries: 'Countries', changeCountries: 'Change countries', addCountry: 'Add a country', add: 'Add', remove: 'Remove', removeLabel: 'Remove {country}', perYear: 'Days off in {year}: {n}', notLoaded: 'Not loaded',
+      keyMain: 'Day off: {country}', keyOther: 'Day off in another country', keyMonth: 'Holidays in the calendar are non-working days unless marked.', countries: 'Countries', changeCountries: 'Change countries', hideCountries: 'Hide countries', addCountry: 'Add a country', add: 'Add', remove: 'Remove', removeLabel: 'Remove {country}', perYear: 'Days off in {year}: {n}', notLoaded: 'Not loaded',
       noCountries: 'No countries yet. Add one below.', pickCountry: 'Add a country to see its holidays.', added: '{country} added.', removed: '{country} removed.',
       startedOver: 'Started over: this month, with the starting countries.', undone: 'Undone.',
-      regular: 'Regular holiday', special: 'Special non-working day', working: 'Special working day', statusOff: 'Non-working day', statusSome: 'Non-working for some', statusWorking: 'Working day', est: 'Date may change',
+      regular: 'Regular holiday', special: 'Special holiday', working: 'Special holiday', statusOff: 'Non-working day', statusSome: 'Non-working for some', statusWorking: 'Working day', est: 'Date may change',
       projected: 'Dates for {year} are worked out in advance. Governments can still add or move holidays.',
       shortIN: 'After 2035, India\u2019s list is missing most festival dates.',
       loading: 'Loading the holidays\u2026', loadFail: 'Couldn\u2019t load the holidays for {names}. Check your connection and try again.', stale: 'Couldn\u2019t check for changes. Showing the lists saved on {date}.',
@@ -555,19 +561,19 @@ Plan your leave before everyone else does.</p>
       footScope: 'Nationwide holidays only, without state, province or city holidays.\nNon-working means an official day off, but some employers may stay open.\nCheck the official announcement before you book or file a leave.',
       footSaved: 'Your countries and view are saved in this browser.', footNoSave: 'This browser is not saving anything.\nYour countries are reset when you reload.',
       footPrivacy: 'The page only downloads public holiday lists, one per country you choose.\nNothing else is sent.',
-      footSources: 'Holidays from {a}, free and open data (MIT), through {b}, or {c} if it does not answer.', footCredit: 'Made by {author}'
+      footSources: 'Holidays from {a}, free and open data (MIT), through {b}, or {c} if it does not answer.', footCredit: 'Made by {author}', about: 'About TiempoMano', hideAbout: 'Hide details'
     },
     fil: {
-      docTitle: 'TiempoMano \u2013 Kalendaryo ng mga holiday', subtitle: 'Mga holiday, abot-kamay: kada linggo, buwan o taon.\nPlanuhin ang leave mo bago ka maunahan ng iba.', language: 'Wika', mondayFirst: 'Lunes ang una', startOver: 'Magsimula ulit',
+      docTitle: 'TiempoMano \u2013 Kalendaryo ng mga holiday', subtitle: 'Mga holiday, abot-kamay: kada linggo, buwan o taon.\nPlanuhin ang leave mo bago ka maunahan ng iba.', language: 'Wika', startSunday: 'Simula sa Linggo', startMonday: 'Simula sa Lunes', nowSunday: 'Simula na ng linggo ang Linggo', nowMonday: 'Simula na ng linggo ang Lunes', startOver: 'Magsimula ulit',
       undo: 'Ibalik', dismiss: 'Isara', viewLabel: 'Ayos ng kalendaryo', week: 'Linggo', month: 'Buwan', year: 'Taon', today: 'Ngayon', goTo: 'Pumunta sa petsa', badDate: 'Pumili ng petsa mula 2000 hanggang 2050.',
       prev_week: 'Nakaraang linggo', next_week: 'Susunod na linggo', prev_month: 'Nakaraang buwan', next_month: 'Susunod na buwan', prev_year: 'Nakaraang taon', next_year: 'Susunod na taon',
       gridHelp: 'Gamitin ang arrow keys para lumipat ng araw at linggo. Page Up at Page Down para sa ibang buwan.', more: '+{n} pa',
       noneDay: 'Walang holiday sa araw na ito.', noneIn: 'Walang holiday sa {period}.', noneShort: 'Walang holiday', listTitle: 'Mga holiday sa {period}', miniLabel: '{month}. Mga araw na may holiday: {n}.', miniWait: '{month}. Hindi pa na-load ang mga holiday.',
       share: 'I-share', nextTitle: 'Susunod na holiday', tomorrow: 'Bukas', inDays: '{n} araw na lang',
-      keyMain: 'Walang pasok: {country}', keyOther: 'Walang pasok sa ibang bansa', keyMonth: 'Walang pasok ang mga holiday sa kalendaryo maliban kung may marka.', countries: 'Mga bansa', changeCountries: 'Palitan ang mga bansa', addCountry: 'Magdagdag ng bansa', add: 'Idagdag', remove: 'Tanggalin', removeLabel: 'Tanggalin ang {country}', perYear: 'Mga araw na walang pasok sa {year}: {n}', notLoaded: 'Hindi na-load',
+      keyMain: 'Walang pasok: {country}', keyOther: 'Walang pasok sa ibang bansa', keyMonth: 'Walang pasok ang mga holiday sa kalendaryo maliban kung may marka.', countries: 'Mga bansa', changeCountries: 'Palitan ang mga bansa', hideCountries: 'Itago ang mga bansa', addCountry: 'Magdagdag ng bansa', add: 'Idagdag', remove: 'Tanggalin', removeLabel: 'Tanggalin ang {country}', perYear: 'Mga araw na walang pasok sa {year}: {n}', notLoaded: 'Hindi na-load',
       noCountries: 'Wala pang bansa. Magdagdag sa ibaba.', pickCountry: 'Magdagdag ng bansa para makita ang mga holiday nito.', added: 'Idinagdag ang {country}.', removed: 'Tinanggal ang {country}.',
       startedOver: 'Nagsimula ulit: ngayong buwan, kasama ang mga panimulang bansa.', undone: 'Ibinalik.',
-      regular: 'Regular holiday', special: 'Special non-working day', working: 'Special working day', statusOff: 'Walang pasok', statusSome: 'Walang pasok ang ilan', statusWorking: 'May pasok', est: 'Puwedeng magbago ang petsa',
+      regular: 'Regular holiday', special: 'Special holiday', working: 'Special holiday', statusOff: 'Walang pasok', statusSome: 'Walang pasok ang ilan', statusWorking: 'May pasok', est: 'Puwedeng magbago ang petsa',
       projected: 'Tantiya pa lang ang mga petsa para sa {year}. Puwede pang magdagdag o maglipat ng holiday ang mga pamahalaan.',
       shortIN: 'Pagkatapos ng 2035, kulang ang karamihan ng petsa ng mga pista sa listahan ng India.',
       loading: 'Nilo-load ang mga holiday\u2026', loadFail: 'Hindi ma-load ang mga holiday para sa {names}. Tingnan ang koneksiyon at subukan ulit.', stale: 'Hindi matingnan kung may nagbago. Ipinapakita ang mga listahang na-save noong {date}.',
@@ -576,7 +582,7 @@ Plan your leave before everyone else does.</p>
       footScope: 'Mga pambansang holiday lang, hindi kasama ang sa estado, probinsiya o lungsod.\nOpisyal na araw ng pahinga ang "walang pasok", pero puwedeng bukas pa rin ang ilang kompanya.\nTingnan ang opisyal na anunsiyo bago mag-book o mag-file ng leave.',
       footSaved: 'Naka-save sa browser na ito ang mga bansa at ayos na pinili mo.', footNoSave: 'Hindi nagse-save ang browser na ito.\nBabalik sa dati ang mga bansa kapag ni-reload.',
       footPrivacy: 'Mga pampublikong listahan ng holiday lang ang dina-download ng page, isa sa bawat bansang pinili mo.\nWala nang ibang ipinapadala.',
-      footSources: 'Mga holiday mula sa {a}, libre at bukas na data (MIT), sa pamamagitan ng {b}, o ng {c} kapag hindi ito sumagot.', footCredit: 'Gawa ni {author}'
+      footSources: 'Mga holiday mula sa {a}, libre at bukas na data (MIT), sa pamamagitan ng {b}, o ng {c} kapag hindi ito sumagot.', footCredit: 'Gawa ni {author}', about: 'Tungkol sa TiempoMano', hideAbout: 'Itago ang detalye'
     }
   };
   var LOCALE = { en: 'en-PH', fil: 'fil-PH' };
@@ -997,7 +1003,7 @@ Plan your leave before everyone else does.</p>
       $(x[0]).setAttribute('aria-label', t(x[0] + '_' + state.view)); $(x[0]).title = t(x[0] + '_' + state.view);
       $(x[0]).setAttribute('aria-disabled', landing(state.view, state.day, x[1], state.monday) === null ? 'true' : 'false');
     });
-    $('monday').setAttribute('aria-pressed', state.monday ? 'true' : 'false');
+    put($('week-start'), t(state.monday ? 'startSunday' : 'startMonday'));   // what a click does, not the first day on screen now
     if (act !== $('date') && $('date').value !== isoOf(state.day)) { $('date').value = isoOf(state.day); }   // a field being typed in is left alone
   }
   function focusBody(month) {
@@ -1053,6 +1059,9 @@ Plan your leave before everyone else does.</p>
     var legend = $('legend');
     legend.textContent = '';
     state.countries.forEach(function (cc) { legend.appendChild(whoNode(cc, countryName(cc))); });
+    var shut = $('countries-panel').hidden;
+    $('to-countries').setAttribute('aria-expanded', shut ? 'false' : 'true');
+    put($('to-countries'), t(shut ? 'changeCountries' : 'hideCountries'));
   }
 
   var note = '';   // a key of the words, shown after the status for a few seconds
@@ -1067,6 +1076,8 @@ Plan your leave before everyone else does.</p>
     else if (some(function (x) { return x.failed; })) { kind = 'warn'; ic = 'alert'; text = t('stale', { date: when }); }
     else { text = t('upToDate', { date: when }); }
     $('status').setAttribute('data-kind', kind);
+    // A warning shows even with the panel shut. It also stays while the keyboard is on it, so Try again does not vanish.
+    $('status').hidden = $('countries-panel').hidden && kind !== 'warn' && !$('status').contains(document.activeElement);
     $('status-icon').setAttribute('href', '#tm-i-' + ic);
     put($('status-text'), text + (note ? ' ' + t(note) : ''));
     put($('check-text'), t(kind === 'warn' ? 'tryAgain' : 'check'));
@@ -1075,12 +1086,18 @@ Plan your leave before everyone else does.</p>
   }
   function localDate(ms) { var d = new Date(ms); return dateText(dayOf(d.getFullYear(), d.getMonth(), d.getDate()), true); }
 
+  function renderAbout() {
+    var shut = $('about').hidden;
+    $('about-toggle').setAttribute('aria-expanded', shut ? 'false' : 'true');
+    put($('about-text'), t(shut ? 'about' : 'hideAbout'));
+  }
   function renderFootSaved() { $('foot-saved').hidden = !storage.ok(); $('foot-nosave').hidden = storage.ok(); }
   function applyStaticText() {
     Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
     Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n-attr]'), function (n) { var kv = n.getAttribute('data-i18n-attr').split(':'); n.setAttribute(kv[0], t(kv[1])); });
     fill($('foot-sources'), 'footSources', { a: link(SOURCE.name, SOURCE.url), b: link(HOSTS[0].name, HOSTS[0].url), c: link(HOSTS[1].name, HOSTS[1].url) });
     fill($('foot-credit'), 'footCredit', { author: link(AUTHOR.name, AUTHOR.url) });
+    renderAbout();
     APP.setAttribute('lang', lang);
     if (STANDALONE) { document.documentElement.lang = lang; document.title = t('docTitle'); }
   }
@@ -1145,8 +1162,13 @@ Plan your leave before everyone else does.</p>
     var b = e.target.closest('.tm-days [data-day]');
     if (b) { goTo(+b.getAttribute('data-day'), 'month'); focusBody(); announce($('picked').textContent); }
   });
-  $('monday').addEventListener('click', function () { state.monday = !state.monday; persist(); renderCalendar(); renderList(); });
-  $('to-countries').addEventListener('click', function () { $('h-countries').scrollIntoView({ block: 'start' }); $('add-pick').focus({ preventScroll: true }); });
+  $('week-start').addEventListener('click', function () { state.monday = !state.monday; persist(); renderCalendar(); renderList(); announce(t(state.monday ? 'nowMonday' : 'nowSunday')); });
+  $('to-countries').addEventListener('click', function () { $('countries-panel').hidden = !$('countries-panel').hidden; renderCountries(); renderStatus(); });
+
+  $('about-toggle').addEventListener('click', function () {
+    $('about').hidden = !$('about').hidden; renderAbout();
+    if (!$('about').hidden) { $('about').parentNode.scrollIntoView({ block: 'nearest' }); }   // it opens at the very end of the page
+  });
 
   // --- countries
   $('add-go').addEventListener('click', function () {
@@ -1472,6 +1494,7 @@ Plan your leave before everyone else does.</p>
     });
     tc('TC-67', 'A day is read out with its status', function () {
       yes(dayLabel(d('2026-12-25'), readEntry('PH', d('2026-12-25'), 'Christmas Day')).indexOf('Christmas Day, non-working day: Philippines') > 0);
+      yes(dayLabel(d('2027-02-25'), readEntry('PH', d('2027-02-25'), 'EDSA People Power Revolution Anniversary')).indexOf(', working day: Philippines \u00b7 Special holiday') > 0);   // the status is said once
     });
     tc('TC-68', 'Check again and Try again do not ask twice in a row', function () {
       var all = { PH: { tried: 100000, failed: false }, JP: { tried: 100000, failed: false } }, get = getter(all), due = function (ms) { return toCheck(BOTH, get, 100000 + ms).join(); };

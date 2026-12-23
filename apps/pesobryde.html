@@ -159,6 +159,10 @@
   .pb-app .pb-layout { display: grid; gap: var(--pb-3); align-items: start; }
   .pb-app .pb-results { container: pb-res / inline-size; display: flex; flex-direction: column; gap: var(--pb-3); }
   .pb-app .pb-foot { display: grid; gap: 2px; text-align: center; }
+  /* The footer shows only the author. The other notes open from "About". */
+  .pb-app .pb-foot .pb-link { justify-self: center; min-height: 1.5rem; font-size: var(--pb-fs-xs); }
+  .pb-app .pb-foot .pb-link .pb-ico { vertical-align: -.2em; }
+  .pb-app .pb-about { display: grid; gap: var(--pb-2); padding: var(--pb-2) 0; }
   .pb-app .pb-card { min-width: 0; padding: var(--pb-3); border: 1px solid var(--pb-line); border-radius: var(--pb-r-md); background: var(--pb-surface); }
   @container pb-app (min-width: 46rem) { .pb-app .pb-card { padding: var(--pb-4); } }
 
@@ -514,11 +518,14 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     </section>
 
     <footer class="pb-foot">
-      <p class="pb-small" id="pb-foot-saved" data-i18n="footSaved">Your entries are saved in this browser.</p>
-      <p class="pb-small" data-i18n="footDownloads">The page only downloads public exchange rates.</p>
-      <p class="pb-small" id="pb-foot-sources"></p>
-      <p class="pb-small" data-i18n="footNoMoney">PesoBryde does not move money.</p>
       <p class="pb-small pb-storage-note" id="pb-storage-note" hidden data-i18n="storageNote">This browser is not saving anything. Your amount is erased when you reload.</p>
+      <button class="pb-link pb-small" type="button" id="pb-about-toggle" aria-expanded="false" aria-controls="pb-about" hidden><svg class="pb-ico" aria-hidden="true"><use href="#pb-i-info-circle"/></svg> <span id="pb-about-text">About PesoBryde</span></button>
+      <div class="pb-about" id="pb-about" hidden>
+        <p class="pb-small" id="pb-foot-saved" data-i18n="footSaved">Your entries are saved in this browser.</p>
+        <p class="pb-small" data-i18n="footDownloads">The page only downloads public exchange rates.</p>
+        <p class="pb-small" id="pb-foot-sources"></p>
+        <p class="pb-small" data-i18n="footNoMoney">PesoBryde does not move money.</p>
+      </div>
       <p class="pb-small" id="pb-foot-credit"></p>
     </footer>
   </div>
@@ -643,6 +650,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       undone: 'Undone. Your previous settings are back.',
       dismiss: 'Dismiss',
       footCredit: 'Made by {author}',
+      about: 'About PesoBryde', hideAbout: 'Hide details',
     },
     fil: {
       docTitle: 'PesoBryde – Palitan ng pera',
@@ -734,6 +742,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       undone: 'Na-undo na. Bumalik na ang dati mong settings.',
       dismiss: 'Isara',
       footCredit: 'Gawa ni {author}',
+      about: 'Tungkol sa PesoBryde', hideAbout: 'Itago ang detalye',
     },
     ja: {
       docTitle: 'PesoBryde – 通貨換算',
@@ -825,6 +834,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       undone: '元に戻しました。',
       dismiss: '閉じる',
       footCredit: '制作：{author}',
+      about: 'PesoBryde について', hideAbout: '詳細を隠す',
     },
     th: {
       docTitle: 'PesoBryde – แปลงสกุลเงิน',
@@ -916,6 +926,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       undone: 'ย้อนกลับแล้ว การตั้งค่าก่อนหน้ากลับมาแล้ว',
       dismiss: 'ปิด',
       footCredit: 'จัดทำโดย {author}',
+      about: 'เกี่ยวกับ PesoBryde', hideAbout: 'ซ่อนรายละเอียด',
     },
     ms: {
       docTitle: 'PesoBryde – Penukar mata wang',
@@ -1007,6 +1018,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
       undone: 'Sudah dibuat asal. Tetapan anda yang terdahulu dipulihkan.',
       dismiss: 'Tutup',
       footCredit: 'Dibuat oleh {author}',
+      about: 'Mengenai PesoBryde', hideAbout: 'Sembunyikan butiran',
     }
   };
   var KEY_LANG = 'pesobryde-lang';
@@ -2038,6 +2050,13 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     elLang.value = lang;
   }
 
+  function renderAbout() {
+    var shut = $('pb-about').hidden;
+    $('pb-about-toggle').hidden = false;   // hidden in the markup, so nothing inactive shows without the script
+    $('pb-about-toggle').setAttribute('aria-expanded', shut ? 'false' : 'true');
+    $('pb-about-text').textContent = t(shut ? 'about' : 'hideAbout');
+  }
+
   // Every fixed text on the page, in the current language (F-03).
   function applyStaticText() {
     Array.prototype.forEach.call(APP.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
@@ -2050,6 +2069,7 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     var fc = $('pb-foot-credit');
     fc.textContent = '';
     fc.appendChild(tNodes('footCredit', { author: link(AUTHOR.name, AUTHOR.url) }));
+    renderAbout();
     APP.setAttribute('lang', lang);
     $('pb-selftest').setAttribute('lang', 'en');
     if (STANDALONE) { document.documentElement.lang = lang; document.title = t('docTitle'); }
@@ -2129,6 +2149,10 @@ Swap the base, reshuffle the rest: ₱ ฿ RM ¥ US$ €</p>
     applyStaticText(); fillBaseList(); renderStatus();
     if (LANG_CURRENCY[lang] !== state.base) { setBase(LANG_CURRENCY[lang]); } else { persistForm(); renderAll(); }
   }
+  $('pb-about-toggle').addEventListener('click', function () {
+    $('pb-about').hidden = !$('pb-about').hidden; renderAbout();
+    if (!$('pb-about').hidden) { $('pb-about').parentNode.scrollIntoView({ block: 'nearest' }); }   // it opens at the very end of the page
+  });
   elLang.addEventListener('change', function () { setLang(elLang.value); });
 
   // The toast: one message at a time, with Undo when there is something to undo. It stays while the keyboard is on it.
